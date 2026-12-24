@@ -1,0 +1,1 @@
+Use the current study only. Prior work, background, hypotheses and planned outcomes are not results. Distinguish actual treatment and comparator, sample and subgroup, age range and mean, dose per fraction and total, minimum and median follow-up. Never use the criterion itself as evidence. Do not infer unreported facts.

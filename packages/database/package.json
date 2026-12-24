@@ -1,0 +1,12 @@
+{
+  "name": "@metascreen/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "@metascreen/literature-parser": "0.1.0",
+    "@metascreen/moonbit-core": "0.1.0",
+    "@metascreen/shared-schema": "0.1.0"
+  }
+}

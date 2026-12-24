@@ -1,0 +1,1 @@
+Use uncertain for ambiguous statements, conflicting for contradictory observations. Both use exactly {"id":"...","reason":"brief specific explanation","evidence":[]} with 0-3 citations and 1-500 characters of explanation. Keep every distinct observation. Do not supply guessed quantities, placeholders or extra keys.

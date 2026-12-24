@@ -1,0 +1,144 @@
+{
+  "noteexpress_get_ref": {
+    "required": [
+      "uid"
+    ],
+    "properties": {
+      "uid": {
+        "description": "Reference GUID. May be passed with or without braces, e.g. \"5F4A2B8C-...\" or \"{5F4A2B8C-...}\". Required.",
+        "type": "string"
+      },
+      "main_fields_only": {
+        "description": "Default true. fields{} is keyed by template display Title (sparse values). Star/Priority/Read always shown (yes/no or English label). When true, only Main Fields; auto-fallback sets main_fields_fallback=true and main_fields_only=false. Use false for all template fields with values.",
+        "type": "boolean"
+      },
+      "library_id": {
+        "description": "Optional. Database UID of an already-opened library, without braces. Defaults to the active library.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "noteexpress_list_categories": {
+    "properties": {
+      "max_depth": {
+        "description": "Maximum recursion depth. Omit for unlimited (-1). 0 returns only the root node without children.",
+        "type": "integer"
+      },
+      "library_id": {
+        "description": "Optional. Database UID of an already-opened library, without braces. Defaults to the active library.",
+        "type": "string"
+      },
+      "root": {
+        "description": "Folder ID to use as the tree root. Omit or 0 to start at the references root (-3, the top-level \"References\" container). You may pass -3 explicitly; any other negative value is rejected.",
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "noteexpress_list_libraries": {
+    "properties": {
+      "library_id": {
+        "description": "Optional. Database UID of an already-opened library, without braces, e.g. \"A1B2C3D4E5F6\". When supplied, NE activates that library before returning the list.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "noteexpress_list_refs": {
+    "properties": {
+      "order": {
+        "description": "Sort direction. Default: desc.",
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "main_fields_only": {
+        "description": "Default true. When false (full record, not summary_mode), fields{} uses template display Titles (sparse). Star/Priority/Read always shown. When true, only Main Fields; auto-fallback sets main_fields_fallback=true and main_fields_only=false. Ignored when summary_mode is true.",
+        "type": "boolean"
+      },
+      "order_by": {
+        "description": "Sort field. Default: modified.",
+        "type": "string",
+        "enum": [
+          "created",
+          "modified",
+          "year",
+          "title"
+        ]
+      },
+      "library_id": {
+        "description": "Optional. Database UID of an already-opened library, without braces. Defaults to the active library.",
+        "type": "string"
+      },
+      "recursive": {
+        "description": "Include items from descendant folders. Default: false (only the specified folder).",
+        "type": "boolean"
+      },
+      "page": {
+        "description": "1-based page number. Default 1.",
+        "type": "integer"
+      },
+      "category_id": {
+        "description": "Folder ID under references root (-3), or a smart_leaf id from list_smart_folders. Omit or 0 to list from the references root (-3). You may pass -3 explicitly; any other negative value is rejected. node_kind=group ids return empty items (use smart_leaf child ids).",
+        "type": "integer"
+      },
+      "page_size": {
+        "description": "Items per page. Default 20, maximum 500.",
+        "type": "integer"
+      },
+      "summary_mode": {
+        "description": "If true, each item returns only uid, id, title, author, year, and _doi. id is the reference DB integer (same as get_ref.id), NEVER attachment_id. Default false. Use get_ref for attachments[].id and full detail.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "noteexpress_ping": {
+    "properties": {},
+    "type": "object"
+  },
+  "noteexpress_update_ref": {
+    "required": [
+      "action",
+      "uid"
+    ],
+    "properties": {
+      "action": {
+        "description": "list_editable returns agent-editable fields for one uid (title, type, optional allowed_values/allowed_labels/hint/suggestions) plus read_only_titles. update applies a Title-keyed patch using titles from list_editable.",
+        "type": "string",
+        "enum": [
+          "list_editable",
+          "update"
+        ]
+      },
+      "dry_run": {
+        "description": "For action=update only. If true, validate only (validated=true); does not save or return a patched full record.",
+        "type": "boolean"
+      },
+      "uid": {
+        "description": "Reference GUID. Required.",
+        "type": "string"
+      },
+      "fields": {
+        "description": "For action=update only. Partial map keyed by field display Title from list_editable (e.g. Author, DOI, Keywords). Case-insensitive.",
+        "type": "object"
+      },
+      "main_fields_only": {
+        "description": "Default true. When true, list/update only Main Fields (Author, Title, DOI, etc.). Set false for all agent-editable fields outside Main Fields (excludes impact factor, system timestamps, custom fields). When list_editable auto-fallbacks (no Main Fields template), response main_fields_only is false.",
+        "type": "boolean"
+      },
+      "library_id": {
+        "description": "Optional. Database UID of an already-opened library, without braces. Defaults to the active library.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "noteexpress_version": {
+    "properties": {},
+    "type": "object"
+  }
+}

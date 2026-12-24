@@ -1,0 +1,14 @@
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+function Build-MetaScreenModule($dir,$module,$output) {
+  Push-Location (Join-Path $root $dir)
+  try {
+    & moon test --target js
+    if ($LASTEXITCODE) { throw 'MoonBit tests failed' }
+    & moon build --target js
+    if ($LASTEXITCODE) { throw 'MoonBit compilation failed' }
+    Copy-Item -LiteralPath "_build/js/debug/build/$module.js" -Destination (Join-Path $root $output)
+  } finally { Pop-Location }
+}
+Build-MetaScreenModule 'scripts/phase_01/moon' 'phase01' 'scripts/phase_01/rules.generated.mjs'
+Build-MetaScreenModule 'packages/moonbit-core/moon' 'screening' 'packages/moonbit-core/screening.generated.mjs'

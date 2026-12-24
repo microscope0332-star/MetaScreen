@@ -1,0 +1,24 @@
+{
+  "name": "metascreen",
+  "version": "0.9.0-rc.12",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.18 <25"
+  },
+  "scripts": {
+    "build": "npm run build -w @metascreen/web",
+    "start": "node --env-file-if-exists=.env apps/server/main.mjs",
+    "test": "node --test tests/phase_09/*.test.mjs",
+    "build:core": "pwsh -NoProfile -File scripts/build-core.ps1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  },
+  "description": "Local research workbench for title and abstract screening",
+  "license": "UNLICENSED"
+}

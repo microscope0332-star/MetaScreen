@@ -1,0 +1,16 @@
+{
+  "name": "@metascreen/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@metascreen/noteexpress-adapter": "0.1.0",
+    "fastify": "5.12.8",
+    "@fastify/static": "11.0.0",
+    "@metascreen/llm-adapter": "0.1.0",
+    "@metascreen/database": "0.1.0",
+    "@metascreen/shared-schema": "0.1.0",
+    "@metascreen/moonbit-core": "0.1.0",
+    "@metascreen/literature-parser": "0.1.0"
+  }
+}

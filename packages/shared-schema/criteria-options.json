@@ -1,0 +1,45 @@
+{
+  "fields": [
+    "age",
+    "dose",
+    "count",
+    "duration",
+    "proportion",
+    "concept",
+    "design",
+    "language",
+    "publication",
+    "subgroup",
+    "reporting",
+    "other"
+  ],
+  "operators": [
+    "equals",
+    "not_equals",
+    "contains_concept",
+    "not_contains_concept",
+    "in_set",
+    "not_in_set",
+    "greater_than",
+    "greater_or_equal",
+    "less_than",
+    "less_or_equal",
+    "between",
+    "exists",
+    "semantic_match"
+  ],
+  "categories": [
+    "population",
+    "intervention",
+    "exposure",
+    "comparator",
+    "outcome",
+    "design",
+    "sample",
+    "followup",
+    "language",
+    "duplicate",
+    "analysis",
+    "other"
+  ]
+}

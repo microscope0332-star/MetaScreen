@@ -1,0 +1,13 @@
+{
+  "name": "@metascreen/literature-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "entities": "9.0.0",
+    "saxes": "6.0.0",
+    "@metascreen/moonbit-core": "0.1.0",
+    "@metascreen/shared-schema": "0.1.0"
+  }
+}
