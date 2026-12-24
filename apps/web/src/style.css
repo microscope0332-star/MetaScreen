@@ -763,3 +763,14 @@ section h2 svg {
   vertical-align: -3px;
   color: var(--teal);
 }
+.welcome {padding:0;overflow:hidden}
+.welcome .intro {padding:32px 36px 30px;background:radial-gradient(ellipse at 95% -70%,#2e9688,transparent 70%),linear-gradient(110deg,#14384b,#0c5759);color:white}
+.welcome .intro span {letter-spacing:.12em;font-size:12px;color:#94e8d7;font-weight:600}
+.welcome .intro h2 {font-size:28px;letter-spacing:.04em;margin:10px 0 6px}
+.welcome .intro p {margin:0;line-height:1.85;color:#d5e7ec}
+.steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px;padding:24px 30px}
+.steps div {display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:center}
+.steps svg {color:var(--teal);width:20px;height:20px}
+.steps span {font-size:13px;color:var(--muted);grid-column:1/-1}
+#projects form label {flex:1;max-width:460px}
+#projects form input {width:100%}

@@ -16,6 +16,8 @@ export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,
   const fail=(reply,status,code)=>reply.code(status).send({error:{code,requestId:reply.request.id}});
   app.addHook('onRequest',async(req,reply)=>{
     reply.header('x-request-id',req.id).header('x-content-type-options','nosniff');
+    if(runtime?.desktopSession && req.headers['x-metascreen-session']!==runtime.desktopSession)
+      return fail(reply,403,'desktop_session_required');
     const host=req.headers.host??'';
     if(!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))return fail(reply,403,'invalid_host');
     if(req.method==='POST'&&req.headers.origin!=='http://'+host)return fail(reply,403,'invalid_origin');

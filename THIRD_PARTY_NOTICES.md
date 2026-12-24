@@ -1,4 +1,8 @@
 # Third-party notices
+
+The Windows executable bundles Node.js v24.18.0 x64 and the Microsoft.Web.WebView2 1.0.4402.50 SDK loader and managed controls. Their licenses are included in the extracted application under `licenses/Node-LICENSE.txt`, `licenses/WebView2-LICENSE.txt` and `licenses/WebView2-NOTICE.txt`. The WebView2 browser runtime itself is provided separately by Microsoft.
+
+
 MoonBit core · Apache-2.0 · https://github.com/moonbitlang/core
 See licenses/ for bundled notices. npm dependency licenses also accompany installed modules.
 |Dependency|Version|License|

@@ -5,7 +5,9 @@ import {fileURLToPath} from 'node:url';
 const reader=fileURLToPath(new URL('./read-docx.ps1',import.meta.url));
 function word(bytes) {
   return new Promise((resolve,reject)=>{
-    const child=execFile('pwsh',['-NoProfile','-File',reader],{
+    const native=process.env.METASCREEN_NATIVE_DOCX==='1';
+    const command=native?fileURLToPath(new URL('./DocxReader.exe',import.meta.url)):'pwsh';
+    const child=execFile(command,native?[]:['-NoProfile','-NonInteractive','-File',reader],{
       env:{SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,TEMP:process.env.TEMP},
       windowsHide:true,timeout:20000,maxBuffer:4*1024*1024,encoding:'utf8'
     },(error,stdout)=>{

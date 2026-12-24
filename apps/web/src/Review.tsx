@@ -116,9 +116,9 @@ function Evidence({ s, highlight }: { s: Row; highlight: (v: Span) => void }) {
             <p>原始标准 · {r?.quote}</p>
             <b>机器规则 · {r?.description}</b>
             <p>
-              {tag?.labelZh}　{explain(e.reason)}
+              {tag?.labelZh}　{e.reason==='verified_fact' && ['model_direct','model_support'].includes(s.clinical?.validation) ? '模型判断 · 已定位原句' : explain(e.reason)}
             </p>
-            {d.facts
+            {!['model_direct','model_support'].includes(s.clinical?.validation) && d.facts
               .filter((f: Row) => f.criterionId === e.criterionId)
               .map((f: Row, i: number) => (
                 <small key={i}>

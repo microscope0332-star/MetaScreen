@@ -1,6 +1,6 @@
 {
   "name": "metascreen",
-  "version": "0.9.0-rc.12",
+  "version": "0.9.0-rc.13",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -14,6 +14,7 @@
     "build": "npm run build -w @metascreen/web",
     "start": "node --env-file-if-exists=.env apps/server/main.mjs",
     "test": "node --test tests/phase_09/*.test.mjs",
+    "build:desktop": "python desktop/build.py",
     "build:core": "pwsh -NoProfile -File scripts/build-core.ps1"
   },
   "devDependencies": {

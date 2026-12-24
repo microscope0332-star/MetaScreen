@@ -165,8 +165,7 @@ function Config({ cfg }: { cfg: Row }) {
         　运行目录上限 {cfg.limit} tokens
       </p>
       <p>
-        DeepSeek 凭据仅在 Windows
-        本地配置。双击项目目录下的“配置模型密钥.cmd”，随后用“启用模型.cmd”启动。标准解析仅使用 DeepSeek。
+        {cfg.desktop ? '在窗口顶部的「模型密钥」中配置 DeepSeek，保存后重启应用。' : '双击项目目录下的“配置模型密钥.cmd”，随后用“启用模型.cmd”启动。'}标准解析仅使用 DeepSeek。
       </p>
       <div className="bar">
         <label>

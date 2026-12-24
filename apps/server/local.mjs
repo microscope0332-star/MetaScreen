@@ -42,6 +42,7 @@ export function localRoutes(app, { db, runtime, adapter, limit }) {
   const fixed = runtime?.noteexpress || process.env.METASCREEN_NOTEEXPRESS_URL;
   const address = () => endpoint(fixed || (dir && preferences(dir).port) || 49527);
   app.get('/api/local', () => ({
+    desktop:!!runtime?.desktopSession,
     mcpFixed: !!fixed,
     mcpAddress: (() => {
       try {

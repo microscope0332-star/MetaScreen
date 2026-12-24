@@ -19,6 +19,10 @@ coverage/
 *.pem
 *.key
 *.dpapi
+*.exe
+*.dll
+*.nupkg
+__pycache__/
 *.bib
 *.ris
 *.docx

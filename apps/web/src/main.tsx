@@ -317,6 +317,20 @@ function Overview({
       )}
       {a.notice}
       {p && <Dashboard base={'/api/projects/' + p.id} />}
+      {!p && <section className="welcome">
+        <div className="intro"><span>METASCREEN　/　文献初筛</span>
+          <h2>从一个研究问题开始</h2>
+          <p>为每个项目保存独立的文献库、筛选标准和复核记录。<br/>数据保存在本机，在线模型按需启用。</p>
+        </div>
+        <div className="steps">
+          {([
+            [NotebookTabs,'核对纳排标准','导入研究方案，确认规则和标签。'],
+            [LibraryBig,'导入题录','读取 RIS 或连接 NoteExpress。'],
+            [ScanLine,'运行初筛','按题名和摘要判断，查看排除原因。'],
+            [BookOpenCheck,'复核与导出','检查未决题录，导出分组结果。']
+          ] as const).map(([Icon,title,detail])=><div key={title}><Icon/><b>{title}</b><span>{detail}</span></div>)}
+        </div>
+      </section>}
       <section id="projects">
         <h2>{p ? '项目管理' : '创建第一个研究项目'}</h2>
         <form
@@ -334,7 +348,7 @@ function Overview({
           <label>
             项目名称
             <input
-              placeholder="输入项目名称"
+              placeholder="例如：运动干预与睡眠质量"
               value={newName}
               onChange={(e) => setName(e.target.value)}
               maxLength={160}

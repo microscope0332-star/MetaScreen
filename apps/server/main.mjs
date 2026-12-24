@@ -11,6 +11,12 @@ import {importDocument} from '../../packages/database/criteria.mjs';
 import {buildApp} from './app.mjs';
 
 const config=desktop(settings());
+const session=process.env.METASCREEN_DESKTOP_SESSION;
+if(session){
+  if(!/^[a-f0-9]{64}$/.test(session))throw Error('invalid_desktop_session');
+  Object.defineProperty(config,'desktopSession',{value:session});
+  delete process.env.METASCREEN_DESKTOP_SESSION;
+}
 const db=openDatabase(config.file);
 let app;
 async function close(){
@@ -32,11 +38,23 @@ try {
   const budget=ledger(path.join(config.runDir,'usage.json'),limit);
   const extract=key?(source,observe)=>generateDraft(source,{key,budget},observe):null;
   const refine=key?(source,ir)=>refineQuestions(source,ir,{key,budget}):null;
-  app=buildApp({db,runtime:config,adapter:await localAdapter(config,budget,screeningModel),extract,refine,limit,reviewUrl:null,log:true});
-  const address=await app.listen({port:config.port,host:config.host});
+  app=buildApp({db,runtime:config,adapter:await localAdapter(config,budget,screeningModel),extract,refine,limit,reviewUrl:null,log:!session});
+  let address;
+  try {address=await app.listen({port:config.port,host:config.host});}
+  catch(e){
+    if(!session||e.code!=='EADDRINUSE')throw e;
+    address=await app.listen({port:0,host:config.host});
+  }
   process.send?.({address});
   let closing=false;
   const stop=()=>{if(!closing){closing=true;close().catch(()=>{process.exitCode=1;});}};
+  if(session){
+    process.stdout.write(address+'\n');
+    // A pipe owned by the desktop host also closes if the host crashes.
+    process.stdin.once('end',stop);
+    process.stdin.once('error',stop);
+    process.stdin.resume();
+  }
   process.once('SIGINT',stop);process.once('SIGTERM',stop);
 }catch(error){
   console.error('工作台启动失败',error.code??'configuration_or_storage');
