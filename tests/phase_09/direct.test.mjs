@@ -73,4 +73,15 @@ test('batch, queue, overview and RIS agree on direct outcomes without creating h
  assert.match(await download('exclude'),/MetaScreen_AUTO_EXCLUDE/);
  assert.doesNotMatch(await download('review'),/SYNTHETIC/);
  assert.equal(h.db.prepare('SELECT count(*) n FROM human_reviews').get().n,0);
+ const selection=async()=>{const [{id,run,revision}]=(await h.get(h.base+'/records?state=EXCLUDE_SUGGESTED&queue=1')).items;return [{id,run,revision}];};
+ const manual=async(action,extra={},status=200)=>h.post(h.base+'/decide',{items:await selection(),reviewer:'Tester',reason:'Synthetic audit',action,...extra},status);
+ await manual('exclude',{primary:'gate_G2'},400);
+ await manual('exclude',{useMachine:true});
+ assert.equal((await h.get(h.base+'/report')).exclude,1);
+ await manual('undo');
+ await manual('keep');
+ assert.match(await download('keep'),/SYNTHETIC/);
+ assert.doesNotMatch(await download('exclude'),/SYNTHETIC/);
+ await manual('undo');
+ assert.equal((await h.get(h.base+'/report')).autoExclude,1);
 });

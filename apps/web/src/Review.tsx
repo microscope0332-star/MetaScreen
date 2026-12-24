@@ -213,7 +213,8 @@ function Reader({
     a = useAction();
   const tags: Tag[] = s?.version.ir.tags ?? [],
     enabled = tags.filter((t) => t.status === 'enabled').sort((a, b) => a.priority - b.priority);
-  const label = (code: string) => tags.find((t) => t.reasonCode === code)?.labelZh || code || '未指定';
+  const group = s?.machineTags?.find((t:Row)=>t.reasonCode===row.main && t.reasonCode==='gate_'+t.criterionId);
+  const label = (code: string) => tags.find((t) => t.reasonCode === code)?.labelZh || s?.machineTags?.find((t:Row)=>t.reasonCode===code)?.display || code || '未指定';
   const active = run === row.run,
     prior = reviews.data?.at(-1);
   const submit = (action: string) => {
@@ -327,6 +328,7 @@ function Reader({
                 }}
               >
                 <option value="">未指定 · 可填写说明</option>
+                {group && !enabled.some(t=>t.reasonCode===group.reasonCode) && <option value={group.reasonCode}>{group.display}</option>}
                 {enabled.map((t) => (
                   <option key={t.reasonCode} value={t.reasonCode}>
                     {t.labelZh}

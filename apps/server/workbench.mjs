@@ -212,7 +212,7 @@ function decide(db, p, body) {
       check(text(item?.id, 64));
       const row = db
         .prepare(
-          `SELECT w.*,d.job_id,v.payload->'$.ir.tags' tags FROM work_records w
+          `SELECT w.*,d.job_id,v.payload->'$.ir.tags' tags,d.snapshot->'$.machineTags' machineTags FROM work_records w
  JOIN screening_decisions d ON d.id=w.run JOIN criteria_versions v ON v.id=w.vid WHERE w.project_id=? AND w.id=?`,
         )
         .get(p, item.id);
@@ -223,6 +223,10 @@ function decide(db, p, body) {
         check(!active && (action !== 'exclude' || row.machine === 'EXCLUDE_SUGGESTED'), 'review_changed');
       const code = action === 'exclude' && body.useMachine ? row.main : primary;
       const tags = JSON.parse(row.tags).filter((t) => t.status === 'enabled');
+      // A generated group code is valid only on the decision that produced it.
+      if(code && code===row.main && /^gate_(?:[PICODN]|G[1-9][0-9]?)$/.test(code) &&
+        JSON.parse(row.machineTags??'[]').some(t=>t.reasonCode===code&&'gate_'+t.criterionId===code))
+        tags.push({reasonCode:code});
       check(
         [...(code === null ? [] : [code]), ...secondary].every((c) => tags.some((t) => t.reasonCode === c)) &&
           !secondary.includes(code),

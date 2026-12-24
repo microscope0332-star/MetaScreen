@@ -250,7 +250,7 @@ function Dashboard({ base, stats = false }: { base: string; stats?: boolean }) {
                 return (
                   <tr key={i}>
                     <td>{v && ver(v)}</td>
-                    <td>{v?.tags.find((t) => t.reasonCode === x.code)?.labelZh ?? '未指定标签'}</td>
+                    <td>{v?.tags.find((t) => t.reasonCode === x.code)?.labelZh ?? r.initialLabels?.find((item:Row)=>item.vid===x.vid && item.code.startsWith(x.vid+'/'+x.code+'/'))?.label ?? '未指定标签'}</td>
                     <td>{x.machine}</td>
                     <td>{x.human}</td>
                   </tr>
