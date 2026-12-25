@@ -8,7 +8,7 @@ const codes={
   missing_key:503,document_size:413,unsupported_format:415,invalid_extraction:422,invalid_json:502,network:502,timeout:504
 };
 const bad=new Set(['invalid_request','invalid_ir','invalid_rule','invalid_tree','invalid_questions','invalid_tags','invalid_filename','invalid_text_encoding','unreadable_docx','empty_document']);
-export function criteriaRoutes(app,{db,extract,refine,limit}){
+export function criteriaRoutes(app,{db,extract,refine,limit,quota}){
   app.setErrorHandler((err,req,reply)=>{
     let code=err.message;
     if(/^HTTP_\d+$/.test(code))code='provider_failed';
@@ -30,7 +30,7 @@ export function criteriaRoutes(app,{db,extract,refine,limit}){
     const id=importDocument(db,req.params.project,bytes,parsed,draft(parsed));
     return reply.code(201).send({id});
   });
-  app.get(base,req=>({source:source(req),versions:versions(db,req.params.doc),live:!!extract,limit}));
+  app.get(base,req=>({source:source(req),versions:versions(db,req.params.doc),live:!!extract,limit:quota?.read()??limit}));
   app.get(base+'/original',(req,reply)=>{
     const doc=source(req);
     const row=db.prepare('SELECT original FROM criteria_sources WHERE document_id=?').get(doc.id);

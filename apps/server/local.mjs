@@ -17,6 +17,20 @@ function save(dir, changes) {
   writeFileSync(file + '.tmp', JSON.stringify({ ...preferences(dir), ...changes }), { mode: 0o600 });
   renameSync(file + '.tmp', file);
 }
+// The desktop session may opt in to a higher shared cap. Never override a deployment policy.
+export function desktopQuota(dir, initial) {
+  const saved = preferences(dir).confirmedTokenLimit;
+  let current = Number.isSafeInteger(saved) && saved > initial ? saved : initial;
+  return {
+    read: () => current,
+    raise(previous, next) {
+      if (previous !== current || !Number.isSafeInteger(next) || next <= current ||
+          next - current > 1_000_000_000_000) throw Error('invalid_request');
+      save(dir, { confirmedTokenLimit: next });
+      current = next;
+    },
+  };
+}
 export function desktop(config) {
   const options = preferences(config.runDir),
     defaultFile = config.file;
@@ -56,7 +70,8 @@ export function localRoutes(app, { db, runtime, adapter, limit, usage }) {
     provider: adapter?.provider,
     model: adapter?.model,
     ready: !!adapter?.ready,
-    limit,
+    limit: runtime?.quota?.read() ?? limit,
+    canRaiseLimit: !!runtime?.desktopSession && !!runtime.quota,
     usage: (()=>{try{return usage?.() ?? null;}catch{return null;}})(),
     configurable: !!dir,
     preferences: dir ? preferences(dir) : {},
@@ -68,6 +83,14 @@ export function localRoutes(app, { db, runtime, adapter, limit, usage }) {
             .reverse()
         : [],
   }));
+  app.post('/api/local/token-limit', (req) => {
+    const { confirmed, previous, next, needed } = req.body ?? {};
+    if (!runtime?.desktopSession || !runtime.quota || confirmed !== true ||
+        !Number.isSafeInteger(needed) || needed <= 0 || needed > 1_000_000_000_000 ||
+        next !== usage?.()?.charged + needed) throw Error('invalid_request');
+    runtime.quota.raise(previous, next);
+    return { limit: runtime.quota.read() };
+  });
   app.post('/api/local/config', (req) => {
     const { model, endpoint, port } = req.body ?? {};
     if (

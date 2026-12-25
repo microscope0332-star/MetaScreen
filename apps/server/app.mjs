@@ -54,7 +54,7 @@ export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,
   app.post('/api/core/tbi',{schema:{body:{type:'object',additionalProperties:false,required:['doseGy'],
     properties:{doseGy:{anyOf:[{type:'number',minimum:0},{type:'null'}]}}}}},
     req=>({truth:['FALSE','UNKNOWN','TRUE'][tbiDose(req.body.doseGy!==null,req.body.doseGy??0)],clause:'tbi_total_gy_gte_12'}));
-  app.register(async scope=>criteriaRoutes(scope,{db,extract,refine,limit}));
+  app.register(async scope=>criteriaRoutes(scope,{db,extract,refine,limit,quota:runtime?.quota}));
   app.register(workbench,{db,runtime,adapter,limit,usage});
   app.register(literatureRoutes,{db});
   app.register(screeningRoutes,{db,adapter});

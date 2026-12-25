@@ -10,6 +10,7 @@ export function tokenLimit(value = process.env.METASCREEN_TOKEN_LIMIT ?? 6_000_0
 // Reserve before network I/O. Unknown usage (including a timeout) retains the reservation.
 export function ledger(file, limit = tokenLimit()) {
   fs.mkdirSync(path.dirname(file), {recursive:true});
+  const ceiling=typeof limit==='function'?limit:()=>limit;
   function read() {
     const state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8')) : {charged:0,calls:0,reported:0};
     if (![state.charged,state.calls,state.reported].every(n=>Number.isSafeInteger(n) && n>=0)) throw Error('invalid_ledger');
@@ -28,9 +29,9 @@ export function ledger(file, limit = tokenLimit()) {
   return {
     usage() {
       const {charged}=read();
-      return {charged,remaining:Math.max(0,limit-charged)};
+      return {charged,remaining:Math.max(0,ceiling()-charged)};
     },
-    reserve(n) {change(s => {if (s.charged+n > limit) throw Error('quota'); s.charged+=n; s.calls++;});},
+    reserve(n) {change(s => {if (s.charged+n > ceiling()) throw Error('quota'); s.charged+=n; s.calls++;});},
     settle(n,used) {change(s => {s.charged+=used-n; s.reported+=used;});}
   };
 }

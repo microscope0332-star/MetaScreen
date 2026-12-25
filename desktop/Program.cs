@@ -13,8 +13,8 @@ using System.Runtime.InteropServices;
 [assembly:AssemblyTitle("MetaScreen")]
 [assembly:AssemblyProduct("MetaScreen")]
 [assembly:AssemblyDescription("MetaScreen 文献初筛工作台")]
-[assembly:AssemblyVersion("0.9.0.17")]
-[assembly:AssemblyInformationalVersion("0.9.0-rc.17")]
+[assembly:AssemblyVersion("0.9.0.18")]
+[assembly:AssemblyInformationalVersion("0.9.0-rc.18")]
 
 internal static class Program {
     internal static string Home, Runtime;

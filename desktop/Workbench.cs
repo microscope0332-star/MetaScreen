@@ -39,7 +39,7 @@ internal sealed class Workbench : Form {
             if(loading.Visible)await OpenHome(browser.CoreWebView2);
             else browser.Reload();
         });
-        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.17   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
+        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.18   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
         Controls.Add(browser);Controls.Add(loading);Controls.Add(menu);MainMenuStrip=menu;
         loading.BringToFront();
         Shown+=async (s,e)=>{try{await StartAsync();}catch(Exception ex){

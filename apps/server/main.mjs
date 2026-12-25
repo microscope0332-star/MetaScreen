@@ -1,4 +1,4 @@
-import {desktop,localAdapter} from './local.mjs';
+import {desktop,desktopQuota,localAdapter} from './local.mjs';
 import path from 'node:path';
 import {refineQuestions} from '../../packages/document-parser/refine-questions.mjs';
 import {generateDraft} from '../../packages/document-parser/extraction.mjs';
@@ -35,7 +35,9 @@ try {
     }
   }
   const key=process.env.METASCREEN_DEEPSEEK_API_KEY, limit=tokenLimit();
-  const budget=ledger(path.join(config.runDir,'usage.json'),limit);
+  if(session && process.env.METASCREEN_TOKEN_LIMIT === undefined)
+    config.quota=desktopQuota(config.runDir,limit);
+  const budget=ledger(path.join(config.runDir,'usage.json'),config.quota?.read ?? limit);
   const extract=key?(source,observe)=>generateDraft(source,{key,budget},observe):null;
   const refine=key?(source,ir)=>refineQuestions(source,ir,{key,budget}):null;
   app=buildApp({db,runtime:config,adapter:await localAdapter(config,budget,screeningModel),extract,refine,limit,usage:budget.usage,reviewUrl:null,log:!session});

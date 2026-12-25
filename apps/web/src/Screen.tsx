@@ -1,6 +1,7 @@
 import { triageScope, roleScope, trialRule } from '../../../packages/shared-schema/trial-eligibility.mjs';
 import { isComparisonRule, populationDesign, procedureRule } from '../../../packages/shared-schema/design.mjs';
 import { useEffect, useState } from 'react';
+import { batchDefaults, batchTotals, trialBudget } from './screenBudget';
 import { Play, RefreshCw } from 'lucide-react';
 import {
   api,
@@ -297,6 +298,45 @@ function ScopeForm({
     </>
   );
 }
+const fmt = (n: number) => n.toLocaleString('en-US');
+function useQuota(needed: number, enabled: boolean) {
+  const local = useData(enabled ? '/api/local' : '', enabled ? 15000 : 0);
+  const [optIn, select] = useState('');
+  const previous = local.data?.limit;
+  const left = local.data?.usage?.remaining;
+  const short = typeof left === 'number' && left < needed;
+  const next = local.data?.usage?.charged + needed;
+  const offer = short && local.data?.canRaiseLimit && Number.isSafeInteger(next)
+    ? [previous, next, needed].join('/') : '';
+  useEffect(() => { select(''); }, [offer]);
+  const raise = !!offer && optIn === offer;
+  const summary = raise
+    ? '同时确认将本机累计上限从 ' + fmt(previous) + ' 提至 ' + fmt(next) + ' tokens，保留已用量，所有项目共享，重启后仍生效。'
+    : short ? '本机剩余 ' + fmt(left) + ' tokens，未提高累计上限，用尽前任务可能暂停。' : '';
+  async function apply() {
+    if (!raise) return;
+    try {
+      await api('/api/local/token-limit', {confirmed: true, previous, next, needed});
+    } catch {
+      throw Error('未能确认本机额度，任务未启动。请核对最新用量后再试。');
+    } finally {
+      select('');
+      local.reload();
+    }
+  }
+  const info = enabled && <div>
+    <p>{typeof left === 'number' ? <>
+      本机剩余 {fmt(left)} tokens，所有项目共享。
+      {short && <strong>比本任务剩余预算少 {fmt(needed - left)} tokens，可能提前暂停。</strong>}
+    </> : '请在系统设置核对本机剩余额度。'}
+    每次请求先预留额度，长摘要、二次核对或重试会增加用量。</p>
+    {offer && <label>
+      <input type="checkbox" checked={raise} onChange={e => select(e.target.checked ? offer : '')} />
+      启动时将本机累计上限从 {fmt(previous)} 提至 {fmt(next)} tokens（已用及预留 + 本任务剩余预算）。确认后长期生效。
+    </label>}
+  </div>;
+  return {info, summary, apply};
+}
 function Job({ base, id, changed }: Props & { id: string; changed: () => void }) {
   const root = base + '/screening-jobs/' + id;
   const [poll, tick] = useState(1200),
@@ -305,6 +345,8 @@ function Job({ base, id, changed }: Props & { id: string; changed: () => void })
     a = useAction(),
     [page, to] = useState(0),
     [budget, set] = useState<Row>({});
+  const quota = useQuota(Math.max(0, (budget.tokenBudget ?? j?.tokenBudget ?? 0) - (j?.charged ?? 0)),
+    !!j?.config.allowModel && ['QUEUED', 'PAUSED', 'FAILED', 'COMPLETED_WITH_ERRORS'].includes(j.status));
   const errors = useData<Row[]>(
     j?.failed ? root + '/items?status=FAILED&limit=20&offset=' + page * 20 : '',
     poll,
@@ -371,8 +413,12 @@ function Job({ base, id, changed }: Props & { id: string; changed: () => void })
               />
             </label>
           ))}
+          <button type="button" onClick={() => set(batchTotals(
+            budget.callBudget ?? j.callBudget, budget.tokenBudget ?? j.tokenBudget
+          ))}>填入大批量预算</button>
         </div>
       )}
+      {quota.info}
       <div className="bar">
         {Object.entries(actions).map(
           ([key, states], i) =>
@@ -386,11 +432,13 @@ function Job({ base, id, changed }: Props & { id: string; changed: () => void })
                     !confirm(
                       key === 'cancel'
                         ? '取消未处理项？已完成结果保留。'
-                        : '继续可能产生调用费用，确认预算并继续？',
+                        : '本任务总上限为 ' + fmt(budget.callBudget ?? j.callBudget) + ' 次、' +
+                          fmt(budget.tokenBudget ?? j.tokenBudget) + ' tokens，含已用额度。' + quota.summary + '调用可能产生费用，确认继续？',
                     )
                   )
                     return;
                   void a.run(async () => {
+                    if (j.config.allowModel && ['start','resume','retry'].includes(key)) await quota.apply();
                     await api(root + '/' + key, ['resume', 'retry'].includes(key) ? budget : {});
                     job.reload();
                     changed();
@@ -439,10 +487,11 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
     [confirmedVersion, confirmVersion] = useState(''),
     [workflow, setWorkflow] = useState('direct'),
     [concurrency, setC] = useState(Number(localStorage.getItem('ms:concurrency') || 2)),
-    [calls, setCalls] = useState(10),
-    [tokens, setTokens] = useState(60000),
+    [calls, setCalls] = useState<number>(batchDefaults.callBudget),
+    [tokens, setTokens] = useState<number>(batchDefaults.tokenBudget),
     [cache, setCache] = useState('use'),
     [truth, show] = useState('');
+  const quota = useQuota(tokens, allowModel);
   const locked = catalog.data?.filter((x) => x.status === 'locked') ?? [],
     v = locked.find((x) => x.id === vid) ?? locked[0],
     active = jobs.data?.find((j) => j.id === id)?.id ?? jobs.data?.[0]?.id;
@@ -454,10 +503,10 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
         (workflow === 'legacy' ? '将题名、摘要、关键词、主题词、年份、语言、出版类型、适用的纳排标准及已启用的原因标签发送到 ' : workflow === 'direct' ? '模型建议排除将直接归入排除，可能误排。将题名、摘要、适用的纳排标准、对应问题的答复和标签发送到 ' : '将题名、摘要、题录编号、适用的纳排标准和标签发送到 ') +
           model.data?.provider +
           '，最多 ' +
-          calls +
+          fmt(calls) +
           ' 次，预算 ' +
-          tokens +
-          ' tokens。确认启动？',
+          fmt(tokens) +
+          ' tokens。' + quota.summary + '在线调用可能产生费用，确认启动？',
       )
     )
       return;
@@ -484,10 +533,13 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
         timeoutMs: 90000,
         requestsPerSecond: 4,
       });
-      await api(root + '/' + result.id + '/start', {}).finally(() => {
+      try {
+        if (allowModel) await quota.apply();
+        await api(root + '/' + result.id + '/start', {});
+      } finally {
         setJob(result.id);
         jobs.reload();
-      });
+      }
       window.scrollTo(0, 0);
     });
   }
@@ -572,11 +624,19 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
             {workflow !== 'legacy' && <p>先匹配启用的标签，满足任一独立排除标准即排除。
               {workflow !== 'exclude' ? '全部初筛必要条件满足才建议纳入。全文条件留待复筛。' : '本模式不自动纳入。'}
               缺少信息的记录保留待全文核查，证据冲突的记录优先人工复核。两者均计入未决总数。{allowModel && (workflow === 'direct' ? '未决题录再调用 API。模型命中一项并返回有效的题名或摘要句子编号即归入排除，不再独立核验医学判断，可能误排。移植项目的纳入判断可能调用两次，按次计费。' : '未决题录再调用 API，部分候选排除需二次核对，两次分别计费。')}</p>}
-            <p>
-              {allowModel
-                ? '下方调用上限与 Token 预算只适用于本次任务。本机累计额度见「系统设置」。每次请求会先预留额度，不足时任务暂停。'
-                : '离线模式仅在本地核验，不调用模型。'}
-            </p>
+            {allowModel ? <>
+              <div className="bar">
+                <strong>任务预算</strong>
+                <button type="button" onClick={() => {
+                  setCalls(batchDefaults.callBudget); setTokens(batchDefaults.tokenBudget);
+                }}>大批量 · 默认</button>
+                <button type="button" onClick={() => {
+                  setCalls(trialBudget.callBudget); setTokens(trialBudget.tokenBudget);
+                }}>小样本试跑</button>
+                <span>最多 {fmt(calls)} 次 · {fmt(tokens)} tokens</span>
+              </div>
+              {quota.info}
+            </> : <p>离线模式仅在本地核验，不调用模型。</p>}
             <div className="bar">
               <label>
                 并发数
@@ -594,7 +654,7 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
                   type="number"
                   min="0"
                   disabled={!allowModel}
-                  value={calls}
+                  value={allowModel ? calls : 0}
                   onChange={(e) => setCalls(+e.target.value)}
                 />
               </label>
@@ -604,7 +664,7 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
                   type="number"
                   min="0"
                   disabled={!allowModel}
-                  value={tokens}
+                  value={allowModel ? tokens : 0}
                   onChange={(e) => setTokens(+e.target.value)}
                 />
               </label>

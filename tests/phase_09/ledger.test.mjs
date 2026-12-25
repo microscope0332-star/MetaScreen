@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {ledger,tokenLimit} from '@metascreen/llm-adapter';
 import {openDatabase} from '@metascreen/database';
+import {desktopQuota} from '../../apps/server/local.mjs';
 import {buildApp} from '../../apps/server/app.mjs';
 
 test('the cumulative cap accepts an override, retains previous usage and enforces reservations',async t=>{
@@ -31,4 +32,31 @@ test('the cumulative cap accepts an override, retains previous usage and enforce
   budget.settle(5958000,20000);
   assert.deepEqual((await local()).usage,{charged:62000,remaining:5938000});
   assert.equal(JSON.parse(readFileSync(file)).calls,2);
+});
+
+test('desktop shared limit changes only on explicit current approval and survives restart',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'ms-quota-')), db=openDatabase(':memory:');
+  const quota=desktopQuota(dir,6000000);
+  const budget=ledger(join(dir,'usage.json'),quota.read);
+  const runtime={runDir:dir,quota,desktopSession:'local-test'};
+  const app=buildApp({db,runtime,usage:budget.usage});
+  t.after(async()=>{await app.close();db.close();rmSync(dir,{recursive:true,force:true})});
+  const headers={host:'localhost',origin:'http://localhost','x-metascreen-session':'local-test'};
+  const payload={previous:6000000,next:30012000,needed:30000000,confirmed:true};
+  const post=(args,auth=headers)=>app.inject({method:'POST',url:'/api/local/token-limit',headers:auth,payload:args});
+  budget.reserve(12000);budget.settle(12000,12000);
+  assert.equal((await post(payload,{})).statusCode,403);
+  assert.equal((await post({...payload,confirmed:false})).statusCode,400);
+  assert.equal((await post({...payload,next:30012001})).statusCode,400);
+  assert.equal((await post({...payload,previous:10000})).statusCode,400);
+  assert.equal(quota.read(),6000000);
+  assert.throws(()=>budget.reserve(6000000),/quota/);
+  assert.equal((await post(payload)).statusCode,200);
+  assert.equal((await post(payload)).statusCode,400);
+  const cfg=(await app.inject({url:'/api/local',headers})).json();
+  assert.equal(cfg.limit,payload.next);
+  assert.deepEqual(cfg.usage,{charged:12000,remaining:30000000});
+  assert.equal(desktopQuota(dir,6000000).read(),payload.next);
+  budget.reserve(30000000);
+  assert.throws(()=>budget.reserve(1),/quota/);
 });
