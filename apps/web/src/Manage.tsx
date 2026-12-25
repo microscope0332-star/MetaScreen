@@ -162,7 +162,12 @@ function Config({ cfg }: { cfg: Row }) {
       <h2>LLM 与任务配置</h2>
       <p>
         当前筛选模型 · {cfg.provider} / {cfg.model} · {cfg.ready ? '已配置，未验证连通性' : '离线'}
-        　运行目录上限 {cfg.limit} tokens
+        　运行目录累计上限 {cfg.limit.toLocaleString('en-US')} tokens
+      </p>
+      <p>
+        {cfg.usage ? '已计入（含预留） '+cfg.usage.charged.toLocaleString('en-US')+
+          ' · 剩余 '+cfg.usage.remaining.toLocaleString('en-US')+' tokens。' : '暂无累计用量信息。'}
+        所有项目共用本机额度，单次任务另设预算。重新进入本页可更新用量。
       </p>
       <p>
         {cfg.desktop ? '在窗口顶部的「模型密钥」中配置 DeepSeek，保存后重启应用。' : '双击项目目录下的“配置模型密钥.cmd”，随后用“启用模型.cmd”启动。'}标准解析仅使用 DeepSeek。

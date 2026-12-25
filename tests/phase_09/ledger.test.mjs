@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {ledger,tokenLimit} from '@metascreen/llm-adapter';
+import {openDatabase} from '@metascreen/database';
+import {buildApp} from '../../apps/server/app.mjs';
+
+test('the cumulative cap accepts an override, retains previous usage and enforces reservations',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'ms-limit-'));
+  const file=join(dir,'usage.json');
+  const db=openDatabase(':memory:');
+  const old=ledger(file,60000);
+  old.reserve(50000);old.settle(50000,42000);
+  assert.throws(()=>old.reserve(20000),/quota/);
+  assert.equal(tokenLimit('1000'),1000);
+  assert.throws(()=>tokenLimit('-1'),/invalid_token_limit/);
+  const prior=process.env.METASCREEN_TOKEN_LIMIT;
+  delete process.env.METASCREEN_TOKEN_LIMIT;
+  const budget=ledger(file);
+  const app=buildApp({db,usage:budget.usage});
+  if(prior!==undefined)process.env.METASCREEN_TOKEN_LIMIT=prior;
+  t.after(async()=>{await app.close();db.close();rmSync(dir,{recursive:true,force:true})});
+  const local=async()=>(await app.inject('/api/local')).json();
+  assert.equal((await local()).limit,6000000);
+  assert.deepEqual((await local()).usage,{charged:42000,remaining:5958000});
+  budget.reserve(5958000);
+  assert.equal((await local()).usage.remaining,0);
+  assert.throws(()=>budget.reserve(1),/quota/);
+  budget.settle(5958000,20000);
+  assert.deepEqual((await local()).usage,{charged:62000,remaining:5938000});
+  assert.equal(JSON.parse(readFileSync(file)).calls,2);
+});

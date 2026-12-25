@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export function tokenLimit(value = process.env.METASCREEN_TOKEN_LIMIT ?? 60000) {
+export function tokenLimit(value = process.env.METASCREEN_TOKEN_LIMIT ?? 6_000_000) {
   const limit = Number(value);
   if (!Number.isSafeInteger(limit) || limit < 0) throw Error('invalid_token_limit');
   return limit;
@@ -10,18 +10,26 @@ export function tokenLimit(value = process.env.METASCREEN_TOKEN_LIMIT ?? 60000) 
 // Reserve before network I/O. Unknown usage (including a timeout) retains the reservation.
 export function ledger(file, limit = tokenLimit()) {
   fs.mkdirSync(path.dirname(file), {recursive:true});
+  function read() {
+    const state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8')) : {charged:0,calls:0,reported:0};
+    if (![state.charged,state.calls,state.reported].every(n=>Number.isSafeInteger(n) && n>=0)) throw Error('invalid_ledger');
+    return state;
+  }
   function change(fn) {
     const lock = file + '.lock';
     const fd = fs.openSync(lock, 'wx');
     try {
-      const state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8')) : {charged:0,calls:0,reported:0};
-      if (!Object.values(state).every(n => Number.isSafeInteger(n) && n >= 0)) throw Error('invalid_ledger');
+      const state=read();
       fn(state);
       fs.writeFileSync(file+'.tmp',JSON.stringify(state));
       fs.renameSync(file+'.tmp',file);
     } finally { fs.closeSync(fd); fs.unlinkSync(lock); }
   }
   return {
+    usage() {
+      const {charged}=read();
+      return {charged,remaining:Math.max(0,limit-charged)};
+    },
     reserve(n) {change(s => {if (s.charged+n > limit) throw Error('quota'); s.charged+=n; s.calls++;});},
     settle(n,used) {change(s => {s.charged+=used-n; s.reported+=used;});}
   };

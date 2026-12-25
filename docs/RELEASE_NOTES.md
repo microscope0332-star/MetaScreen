@@ -1,8 +1,12 @@
-# MetaScreen 0.9.0-rc.16 · Windows 桌面预览
+# MetaScreen 0.9.0-rc.17 · Windows 桌面预览
 
-**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.16/MetaScreen-0.9.0-rc.16-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.16/MetaScreen-0.9.0-rc.16-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.16/docs/USER_MANUAL.md)
+**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.17/MetaScreen-0.9.0-rc.17-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.17/MetaScreen-0.9.0-rc.17-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.17/docs/USER_MANUAL.md)
 
-**旧版空规则草稿现在会在打开时自动建树。** 旧版请先退出，再用本版 EXE 替换旧文件。原桌面版项目和设置会保留，无需清空数据目录。启动时会检查界面是否实际显示，加载失败时自动重试。
+**本机累计上限已提高到 6,000,000 tokens。** 在「系统设置」查看已计入和剩余额度。升级保留已用额度、原任务预算和暂停状态。需要续跑时请选回原任务，核对剩余额度和调用费用后再点「继续」。
+
+[图文使用教程](https://github.com/microscope0332-star/MetaScreen/blob/main/docs/USER_MANUAL.md) · [六条合成题录](https://github.com/microscope0332-star/MetaScreen/blob/main/examples/screening-demo.ris)
+
+旧版请先退出，再用本版 EXE 替换旧文件。原桌面版项目和设置会保留，无需清空数据目录。启动时会检查界面是否实际显示，加载失败时自动重试。
 
 首次使用只需下载上面的 EXE。双击打开图形工作台，输入项目名称即可开始。GitHub 自动生成的 Source code 压缩包供开发者使用。
 
@@ -16,4 +20,4 @@
 
 **使用前请注意**　需要 .NET Framework 4.8 和 [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。此预览版本未做代码签名。旧 ZIP 工作目录不会自动迁移，请保留原库和备份。直接模式可能误排，应抽查自动排除的研究。
 
-![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.16/docs/images/library.png)
+![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.17/docs/images/library.png)

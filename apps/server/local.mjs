@@ -35,7 +35,7 @@ export async function localAdapter(config, budget, screeningModel) {
   }
   return screeningModel({ env, budget });
 }
-export function localRoutes(app, { db, runtime, adapter, limit }) {
+export function localRoutes(app, { db, runtime, adapter, limit, usage }) {
   const dir = runtime?.runDir,
     folder = dir && path.join(dir, 'backups');
   // Only the service operator can authorize a non-loopback origin. No URL from an MCP response or project file.
@@ -57,6 +57,7 @@ export function localRoutes(app, { db, runtime, adapter, limit }) {
     model: adapter?.model,
     ready: !!adapter?.ready,
     limit,
+    usage: (()=>{try{return usage?.() ?? null;}catch{return null;}})(),
     configurable: !!dir,
     preferences: dir ? preferences(dir) : {},
     backups:

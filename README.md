@@ -2,9 +2,23 @@
 
 面向系统综述和 Meta 分析团队的 Windows 桌面应用。导入题录与研究方案，按项目设置纳排标准，在同一窗口完成**题名与摘要初筛、原因标注、人工复核和分组导出**。
 
-**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.16/MetaScreen-0.9.0-rc.16-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.16/MetaScreen-0.9.0-rc.16-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.16)　·　[操作手册](docs/USER_MANUAL.md)
+**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.17/MetaScreen-0.9.0-rc.17-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.17/MetaScreen-0.9.0-rc.17-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.17)　·　[操作手册](docs/USER_MANUAL.md)
 
-**0.9.0-rc.16 · 研究预览**　自动为旧版空规则草稿建立逻辑树。关闭旧版再替换 EXE，无需删除项目和设置。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+**0.9.0-rc.17 · 研究预览**　本机累计额度已提高到 6,000,000 tokens，保留既有用量。单个任务的预算另设。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+
+## 从这里开始
+
+**[完整图文教程 · 从下载安装到结果导出](docs/USER_MANUAL.md)**
+
+第一次使用可以先做[六条文献离线练习](docs/USER_MANUAL.md#practice)。用[示例题录](examples/screening-demo.ris)跑完筛选，再手动改判一条并导出 CSV。全程无需密钥。想练习处理有歧义的条件，可以接着试用[分组标准示例](examples/criteria-groups.txt)。
+
+| 操作阶段 | 分步教程 |
+| --- | --- |
+| 准备工作 | [下载与升级](docs/USER_MANUAL.md#install) · [创建项目](docs/USER_MANUAL.md#project) |
+| 整理材料 | [自动建立逻辑树与确认歧义](docs/USER_MANUAL.md#criteria) · [导入文件、NoteExpress 跨页全选与去重](docs/USER_MANUAL.md#import) |
+| 启动筛选 | [配置 DeepSeek](docs/USER_MANUAL.md#model) · [选择流程并试跑](docs/USER_MANUAL.md#run) · [检查调用和继续暂停的任务](docs/USER_MANUAL.md#budget) |
+| 核对结果 | [人工复核与改判](docs/USER_MANUAL.md#review) · [统计与导出](docs/USER_MANUAL.md#export) · [回写 NoteExpress](docs/USER_MANUAL.md#sync) |
+| 收尾与维护 | [备份与恢复](docs/USER_MANUAL.md#backup) · [常见问题排查](docs/USER_MANUAL.md#trouble) · [交付前检查](docs/USER_MANUAL.md#finish) |
 
 ![MetaScreen 文献库中每条题录的初筛分组与排除原因](docs/images/library.png)
 
@@ -27,7 +41,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ## 首次使用
 
-1. 下载上方的 `MetaScreen-0.9.0-rc.16-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
+1. 下载上方的 `MetaScreen-0.9.0-rc.17-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
 2. 在「项目概览」输入项目名称并创建项目。每个项目单独保存题录、标准版本、标签和筛选记录。
 3. 打开「纳排标准」，导入 DOCX、TXT 或 Markdown。核对规则来源、适用阶段、单位、阈值和例外，处理歧义并锁定版本。
 4. 在「文献库 → 导入文献」选择 RIS、BibTeX、PubMed XML、CSV 或 TSV。检查重复组后，选择全部、指定批次或勾选的题录。
@@ -66,7 +80,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ### 可以核对的结果
 
-在 0.9.0-rc.16 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
+在 0.9.0-rc.17 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
 
 第三条的摘要明确写出回顾性查阅病历，与本练习的设计限制冲突。末条只有题名，无法确认研究设计。其余未决题录中也包含人眼容易判断的综述和试验，说明离线规则只能覆盖部分表述。这个例子用于验证操作流程，不能推算真实项目的筛选准确率。页面顶部的文献库截图使用另一组合成数据和模拟回复，两组数字不同。
 
@@ -167,6 +181,21 @@ MetaScreen 先匹配当前项目启用的本地排除标签。得到明确结果
 ## 批量任务与费用控制
 
 大批量运行前，建议挑选一批覆盖不同情况的文献。除了明显无关的题录，还应放入已知应保留的研究、摘要不完整的研究、标题容易误导的研究，以及指标只在次要结局中出现的研究。先检查有没有误排，再比较复核工作量。
+
+### 如何确认 DeepSeek 已经参与筛选
+
+1. 在[官方密钥管理页](https://platform.deepseek.com/api_keys)取得密钥，在桌面程序顶部「模型密钥」中保存。暂停运行中的任务，退出整个程序后重新打开。
+2. 在「系统设置 → LLM 与任务配置」核对密钥状态、服务商、模型名和本机剩余额度。显示已配置只能说明程序读到了密钥。
+3. 在「智能筛选」新建任务，选几条规则无法判断、允许发送的题录，将「筛选模型」从「仅 MoonBit 规则」切换为在线模型。核对预算和发送内容后再启动。
+4. 在任务卡查看 API 次数、输入输出用量和失败原因。若调用仍为零，逐一检查离线模式、规则已解决、缓存命中和预算暂停。详见[任务卡读法与排查步骤](docs/USER_MANUAL.md#budget)。
+
+| 限制 | 桌面版默认值 | 作用范围 |
+| --- | ---: | --- |
+| 本机累计上限 | 6,000,000 tokens | 同一运行目录内的项目共享，升级保留已用量 |
+| 任务 Token 预算 | 60,000 tokens | 新建在线筛选任务，可按需要调整 |
+| 任务调用上限 | 10 次 | 新建在线筛选任务，每次请求前检查 |
+
+**续跑时选回原任务。** 先看暂停原因，核对剩余次数和预算，再点「继续」。例如已经调用 10 次，还计划允许 5 次，就将调用总上限设为 15。每次请求前还需预留足够的 tokens。软件额度与服务商账户余额分开计算，在线调用可能产生费用。
 
 ### 运行前检查
 
@@ -317,10 +346,10 @@ MetaScreen 先匹配当前项目启用的本地排除标签。得到明确结果
 
 **如何校验下载的 EXE？**
 
-在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.16/MetaScreen-0.9.0-rc.16-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
+在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.17/MetaScreen-0.9.0-rc.17-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
 
 ```powershell
-Get-FileHash .\MetaScreen-0.9.0-rc.16-win-x64.exe -Algorithm SHA256
+Get-FileHash .\MetaScreen-0.9.0-rc.17-win-x64.exe -Algorithm SHA256
 ```
 
 ## 开发与测试

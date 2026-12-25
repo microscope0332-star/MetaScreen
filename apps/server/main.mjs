@@ -38,7 +38,7 @@ try {
   const budget=ledger(path.join(config.runDir,'usage.json'),limit);
   const extract=key?(source,observe)=>generateDraft(source,{key,budget},observe):null;
   const refine=key?(source,ir)=>refineQuestions(source,ir,{key,budget}):null;
-  app=buildApp({db,runtime:config,adapter:await localAdapter(config,budget,screeningModel),extract,refine,limit,reviewUrl:null,log:!session});
+  app=buildApp({db,runtime:config,adapter:await localAdapter(config,budget,screeningModel),extract,refine,limit,usage:budget.usage,reviewUrl:null,log:!session});
   let address;
   try {address=await app.listen({port:config.port,host:config.host});}
   catch(e){

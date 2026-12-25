@@ -1,3 +1,4 @@
+import {tokenLimit} from '@metascreen/llm-adapter';
 import {workbench} from './workbench.mjs';
 import {batchRoutes} from './batches.mjs';
 import {screeningRoutes} from './screenings.mjs';
@@ -10,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {createProject,listProjects,renameProject} from '@metascreen/database';
 import {tbiDose} from '@metascreen/moonbit-core';
 
-export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,extract=null,refine=null,limit=60000}) {
+export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,extract=null,refine=null,limit=tokenLimit(),usage=null}) {
   const app=Fastify({logger:log,logController:new LogController({disableRequestLogging:true}),requestIdHeader:false,genReqId:()=>randomUUID(),bodyLimit:16384,
     ajv:{customOptions:{coerceTypes:false,removeAdditional:false}}});
   const fail=(reply,status,code)=>reply.code(status).send({error:{code,requestId:reply.request.id}});
@@ -54,7 +55,7 @@ export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,
     properties:{doseGy:{anyOf:[{type:'number',minimum:0},{type:'null'}]}}}}},
     req=>({truth:['FALSE','UNKNOWN','TRUE'][tbiDose(req.body.doseGy!==null,req.body.doseGy??0)],clause:'tbi_total_gy_gte_12'}));
   app.register(async scope=>criteriaRoutes(scope,{db,extract,refine,limit}));
-  app.register(workbench,{db,runtime,adapter,limit});
+  app.register(workbench,{db,runtime,adapter,limit,usage});
   app.register(literatureRoutes,{db});
   app.register(screeningRoutes,{db,adapter});
   app.register(batchRoutes,{db,adapter});
