@@ -1,6 +1,8 @@
-# MetaScreen 0.9.0-rc.14 · Windows 桌面预览
+# MetaScreen 0.9.0-rc.15 · Windows 桌面预览
 
-**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.14/MetaScreen-0.9.0-rc.14-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.14/MetaScreen-0.9.0-rc.14-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.14/docs/USER_MANUAL.md)
+**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.15/MetaScreen-0.9.0-rc.15-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.15/MetaScreen-0.9.0-rc.15-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.15/docs/USER_MANUAL.md)
+
+**修复升级后只显示菜单、主界面空白的问题。** 旧版请先退出，再用本版 EXE 替换旧文件。原桌面版项目和设置会保留，无需清空数据目录。启动时会检查界面是否实际显示，加载失败时自动重试。
 
 首次使用只需下载上面的 EXE。双击打开图形工作台，输入项目名称即可开始。GitHub 自动生成的 Source code 压缩包供开发者使用。
 
@@ -14,4 +16,4 @@
 
 **使用前请注意**　需要 .NET Framework 4.8 和 [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。此预览版本未做代码签名。旧 ZIP 工作目录不会自动迁移，请保留原库和备份。直接模式可能误排，应抽查自动排除的研究。
 
-![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.14/docs/images/library.png)
+![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.15/docs/images/library.png)

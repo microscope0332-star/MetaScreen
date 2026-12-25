@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState } from 'react';
 import {
   Layers,
   LayoutDashboard,
@@ -488,4 +488,18 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById('root')!).render(<App />);
+class WorkspaceBoundary extends Component {
+  state={failed:false};
+  static getDerivedStateFromError(){return {failed:true};}
+  render(){
+    if(this.state.failed)return (
+      <section role="alert">
+        <h2>工作台暂时无法显示</h2>
+        <p>请重新打开项目概览。尚未保存的编辑可能丢失。</p>
+        <button className="primary" onClick={()=>location.replace('/?reload='+Date.now())}>重新打开项目概览</button>
+      </section>
+    );
+    return <App />;
+  }
+}
+createRoot(document.getElementById('root')!).render(<WorkspaceBoundary />);

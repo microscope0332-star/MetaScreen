@@ -16,7 +16,7 @@ internal sealed class Workbench : Form {
     readonly bool restart;
     readonly string keyFile=Path.Combine(Program.Home,"deepseek.dpapi");
     Process service;
-    bool stopping;
+    bool stopping,opening;
     string origin;
     readonly string session=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
     public Workbench(bool second) {
@@ -34,8 +34,12 @@ internal sealed class Workbench : Form {
         var menu=new MenuStrip {BackColor=Color.White,Font=Font};
         menu.Items.Add("模型密钥",null,(s,e)=>ConfigureKey());
         menu.Items.Add("数据目录",null,(s,e)=>Process.Start("explorer.exe","\""+Program.Home+"\""));
-        menu.Items.Add("重新加载",null,(s,e)=>{if(browser.CoreWebView2!=null)browser.Reload();});
-        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.14   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
+        menu.Items.Add("重新加载",null,async (s,e)=>{
+            if(browser.CoreWebView2==null || opening)return;
+            if(loading.Visible)await OpenHome(browser.CoreWebView2);
+            else browser.Reload();
+        });
+        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.15   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
         Controls.Add(browser);Controls.Add(loading);Controls.Add(menu);MainMenuStrip=menu;
         loading.BringToFront();
         Shown+=async (s,e)=>{try{await StartAsync();}catch(Exception ex){
@@ -120,9 +124,39 @@ internal sealed class Workbench : Form {
             if(Local(e.Request.Uri))e.Request.Headers.SetHeader("X-MetaScreen-Session",session);
             else e.Response=engine.CreateWebResourceResponse(null,403,"Blocked","");
         };
-        core.NavigationCompleted+=(s,e)=>{if(e.IsSuccess)loading.Visible=false;else loading.Text="无法加载工作台，请重新启动。";};
-        core.Navigate(origin+"/");
-        if(Program.Test)await Exercise(core);
+        await OpenHome(core);
+        if(Program.Test && !stopping)await Exercise(core);
+    }
+    async Task OpenHome(CoreWebView2 core){
+        opening=true;
+        try{
+            for(int attempt=0;attempt<2 && !stopping;attempt++){
+                loading.Text=attempt==0?"正在打开项目概览…":"正在重新加载工作台…";
+                string url=origin+"/?build="+Uri.EscapeDataString(Build.Id);
+                if(attempt>0)url+="&retry="+Guid.NewGuid().ToString("N");
+                core.Navigate(url);
+                for(int n=0;n<80 && !stopping;n++){
+                    await Task.Delay(150);
+                    if(stopping)return;
+                    string ready=await core.ExecuteScriptAsync(
+                        "!!(document.querySelector('nav a') && document.querySelector('main h1') && "+
+                        "(document.querySelector('#projects input') || document.querySelector('main [role=alert]')))");
+                    if(stopping)return;
+                    if(ready=="true"){
+                        loading.Visible=false;
+                        Text="MetaScreen  ·  文献初筛工作台  ·  "+Application.ProductVersion;
+                        return;
+                    }
+                }
+            }
+            if(!stopping){
+                loading.Text="未能显示工作台，请点击上方「重新加载」。如仍失败，请关闭窗口后重新打开。";
+                if(Program.Test)throw new TimeoutException("Workspace did not render");
+            }
+        }catch(Exception){
+            if(Program.Test)throw;
+            if(!stopping)loading.Text="工作台加载失败，请点击上方「重新加载」。";
+        }finally{opening=false;}
     }
     bool Local(string value){
         Uri u;

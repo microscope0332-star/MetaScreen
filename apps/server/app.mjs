@@ -58,7 +58,15 @@ export function buildApp({db,runtime=null,adapter=null,reviewUrl=null,log=false,
   app.register(literatureRoutes,{db});
   app.register(screeningRoutes,{db,adapter});
   app.register(batchRoutes,{db,adapter});
-  app.register(serveStatic,{root:fileURLToPath(new URL('../web/dist/',import.meta.url))});
+  registerWeb(app,fileURLToPath(new URL('../web/dist/',import.meta.url)));
   return app;
+}
+
+// Desktop bundles have deterministic timestamps. Two different entry pages
+// can have the same byte length and therefore the same weak static ETag.
+export function registerWeb(app,root) {
+  app.register(serveStatic,{root,etag:false,lastModified:false,cacheControl:false,
+    setHeaders(reply){reply.header('Cache-Control','no-store');}
+  });
 }
 

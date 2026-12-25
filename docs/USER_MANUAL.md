@@ -2,7 +2,7 @@
 
 ## Windows 桌面版
 
-在 [GitHub Releases](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.14) 下载 `MetaScreen-0.9.0-rc.14-win-x64.exe`。双击后，程序首次运行会将组件解压到当前用户的 `%LOCALAPPDATA%\MetaScreen\runtime`，然后显示桌面工作台。此后可直接打开同一个文件。无需 npm、Node.js、Office 或手动启动浏览器。
+在 [GitHub Releases](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.15) 下载 `MetaScreen-0.9.0-rc.15-win-x64.exe`。双击后，程序首次运行会将组件解压到当前用户的 `%LOCALAPPDATA%\MetaScreen\runtime`，然后显示桌面工作台。此后可直接打开同一个文件。无需 npm、Node.js、Office 或手动启动浏览器。
 
 - 适用于 Windows x64，需 .NET Framework 4.8 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
 - 首次使用可以离线创建项目。若未显示主界面，请检查可用磁盘空间、当前账户对本地数据目录的写入权限和 WebView2 运行时。请勿关闭系统安全防护。
