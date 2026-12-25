@@ -39,7 +39,7 @@ internal sealed class Workbench : Form {
             if(loading.Visible)await OpenHome(browser.CoreWebView2);
             else browser.Reload();
         });
-        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.15   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
+        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.16   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
         Controls.Add(browser);Controls.Add(loading);Controls.Add(menu);MainMenuStrip=menu;
         loading.BringToFront();
         Shown+=async (s,e)=>{try{await StartAsync();}catch(Exception ex){
@@ -131,20 +131,21 @@ internal sealed class Workbench : Form {
         opening=true;
         try{
             for(int attempt=0;attempt<2 && !stopping;attempt++){
-                loading.Text=attempt==0?"正在打开项目概览…":"正在重新加载工作台…";
+                loading.Text=attempt==0?"正在打开工作台…":"正在重新加载工作台…";
                 string url=origin+"/?build="+Uri.EscapeDataString(Build.Id);
                 if(attempt>0)url+="&retry="+Guid.NewGuid().ToString("N");
-                core.Navigate(url);
+                core.Navigate(url+(Program.ShowCriteria?"#/criteria":""));
                 for(int n=0;n<80 && !stopping;n++){
                     await Task.Delay(150);
                     if(stopping)return;
                     string ready=await core.ExecuteScriptAsync(
                         "!!(document.querySelector('nav a') && document.querySelector('main h1') && "+
-                        "(document.querySelector('#projects input') || document.querySelector('main [role=alert]')))");
+                        (Program.ShowCriteria?"document.querySelector('main form'))":
+                        "(document.querySelector('#projects input') || document.querySelector('main [role=alert]')))"));
                     if(stopping)return;
                     if(ready=="true"){
                         loading.Visible=false;
-                        Text="MetaScreen  ·  文献初筛工作台  ·  "+Application.ProductVersion;
+                        Text="MetaScreen  ·  "+(Program.ShowCriteria?"纳排标准":"文献初筛工作台")+"  ·  "+Application.ProductVersion;
                         return;
                     }
                 }

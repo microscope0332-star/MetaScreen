@@ -13,15 +13,16 @@ using System.Runtime.InteropServices;
 [assembly:AssemblyTitle("MetaScreen")]
 [assembly:AssemblyProduct("MetaScreen")]
 [assembly:AssemblyDescription("MetaScreen 文献初筛工作台")]
-[assembly:AssemblyVersion("0.9.0.15")]
-[assembly:AssemblyInformationalVersion("0.9.0-rc.15")]
+[assembly:AssemblyVersion("0.9.0.16")]
+[assembly:AssemblyInformationalVersion("0.9.0-rc.16")]
 
 internal static class Program {
     internal static string Home, Runtime;
-    internal static bool Test;
+    internal static bool Test,ShowCriteria;
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
     [DllImport("kernel32.dll")] static extern bool SetDllDirectory(string path);
     [STAThread] public static int Main(string[] args) {
+        ShowCriteria = args.Length == 1 && args[0] == "--criteria";
         Test = args.Length == 1 && args[0] == "--self-test";
         SetProcessDPIAware();
         SetDllDirectory("");

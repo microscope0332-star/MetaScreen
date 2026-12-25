@@ -3,6 +3,8 @@
 const any = /至少(?:符合|满足|报告|包含)?(?:以下|下列|其中)?[一1]项|任[一意]|任选|其中之一|二选一|至少一个|any (?:one )?of|at least one/i;
 const every = /均需|同时|所有|全部|均须|须全部|all of|both of/i;
 const bullet = /^\s*(?:[-*•·]|[a-zA-Z][.)、]|\(\d+\)|（\d+）)/;
+export const legacyConflict = '旧版将原文中的筛选条件标为背景。如何处理这些条目？';
+export const legacyChoices = ['按原文纳排方向使用这些条件','沿用旧版选择，仅作背景'];
 export const grouping = '下列条目是满足任意一项，还是必须全部满足？';
 export const groupingChoices = ['任意一项即可','全部必须满足'];
 export function direction(block) {
@@ -114,7 +116,18 @@ export function reconcile(tree, rules) {
   return combine('AND',[...(kept.op==='AND'?kept.children:[kept]),...[...remaining.values()].map(leaf)]);
 }
 export function answerDecision(ir, source, q, value) {
-  const questions=ir.questions.map(x=>x.id===q.id?{...x,answer:value}:x);
+  const isConflict=q.text===legacyConflict;
+  const questions=ir.questions.map(x=>x.id===q.id || (isConflict && x.text===legacyConflict)?{...x,answer:value}:x);
+  if(isConflict && legacyChoices.includes(value)){
+    const positions=new Set(questions.filter(x=>x.text===legacyConflict).map(x=>x.p));
+    const include=value===legacyChoices[0];
+    const rules=ir.rules.map(r=>{
+      if(!positions.has(r.p))return r;
+      const type=include?direction(source.blocks[r.p]):'context';
+      return {...r,type,required:type!=='context'};
+    });
+    return {...ir,questions,rules,tree:autoTree(rules,questions)};
+  }
   let rules=ir.rules,tree=ir.tree;
   if(q.text===grouping) tree=autoTree(rules,questions);
   else {

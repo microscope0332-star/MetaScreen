@@ -1,6 +1,6 @@
 import {parseSource} from '../../packages/document-parser/source.mjs';
 import {validateCriteria} from '@metascreen/moonbit-core';
-import {draft,reviewDraft,annotate} from '../../packages/document-parser/rules.mjs';
+import {draft,reviewDraft,annotate,recoverLegacyDraft} from '../../packages/document-parser/rules.mjs';
 import {projectDocuments,documentInfo,importDocument,versions,readVersion,appendVersion,differences} from '../../packages/database/criteria.mjs';
 
 const codes={
@@ -46,6 +46,16 @@ export function criteriaRoutes(app,{db,extract,refine,limit}){
     return {from:a.version,to:b.version,status:[a.status,b.status],changes:differences(a.ir,b.ir)};
   });
   const pending=new Map();
+  // Explicit POST on opening the current document. Historical GETs remain read-only.
+  app.post(base+'/prepare',req=>{
+    const doc=source(req), head=versions(db,doc.id)[0];
+    if(head.status!=='draft'||pending.has(doc.id))return {changed:false};
+    const previous=readVersion(db,doc.id,head.version).ir;
+    const ir=recoverLegacyDraft(doc,previous);
+    if(!ir)return {changed:false};
+    const saved=appendVersion(db,doc.id,head.version,'local',()=>ir);
+    return {changed:true,version:saved.version};
+  });
   app.get(base+'/progress',req=>{
     const id=source(req).id;
     return {phase:pending.get(id)??null,version:versions(db,id)[0].version};

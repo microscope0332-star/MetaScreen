@@ -4,7 +4,7 @@ import {exclusionKind} from '../shared-schema/exclusions.mjs';
 import {initialLabels} from '../shared-schema/screening-tags.mjs';
 import {trialParagraph} from './trial-eligibility.mjs';
 import {directedList} from './directed-list.mjs';
-import {structuredDraft,autoTree,grouping,groupingChoices} from './eligibility.mjs';
+import {structuredDraft,autoTree,grouping,groupingChoices,legacyConflict,legacyChoices,direction,answerDecision} from './eligibility.mjs';
 import {questionReview} from './question-review.mjs';
 
 const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
@@ -174,6 +174,36 @@ export function draft(source,raw=null,method='manual',{repairPending=false}={}){
   if(!validIR(ir))throw Error('invalid_extraction');
   return ir;
 }
+// Pre-structured drafts stored the answers separately from the placeholder rules.
+// Upgrade only an untouched placeholder set. Never rewrite a historical version.
+export function recoverLegacyDraft(source,previous){
+  if(previous.method!=='manual'||previous.tree||previous.tags.length||!previous.rules.length)return null;
+  const rows=source.blocks.filter(b=>!(b.sectionTitle??b.heading));
+  if(rows.length!==previous.rules.length || rows.some((b,i)=>{
+    const original=manual(b);
+    return Object.keys(original).some(k=>previous.rules[i][k]!==original[k]);
+  }))return null;
+  let next=draft(source);
+  if(next.method==='manual')return null;
+  const prior=new Map(previous.questions.map(q=>[q.id,q]));
+  for(const q of next.questions){
+    const old=prior.get(q.id);
+    if(old?.answer.trim() && old.text===q.text && old.p===q.p){
+      if(q.text.startsWith('请人工拆解本段') && old.answer==='用作筛选条件' &&
+         direction(source.blocks[q.p])==='context')continue;
+      next=answerDecision(next,source,q,old.answer);
+    }
+  }
+  const conflicts=new Set(previous.questions.filter(q=>q.text.startsWith('请人工拆解本段') &&
+    q.answer==='仅作背景或后续提取').map(q=>q.p));
+  for(const p of conflicts){
+    if(next.rules.some(r=>r.required && r.p===p && r.type===direction(source.blocks[p])))
+      next.questions.push(question(p,legacyConflict));
+  }
+  if(!next.tree || treeError(next) || !validIR(next))return null;
+  next.tags=next.rules.filter(r=>r.required||r.type==='exclude').map(tagFor);
+  return reviewDraft(structuredClone(next),next,source);
+}
 export function reviewDraft(input,previous,source,lock=false){
   if(!validIR(input)||input.method!==previous.method)throw Error('invalid_ir');
   // Presentation hints belong to the saved interpretation. A client cannot insert
@@ -209,10 +239,12 @@ export function reviewDraft(input,previous,source,lock=false){
     }
     return {...base,labelZh:edit.labelZh,labelEn:edit.labelEn,priority:edit.priority,status:changed?'suggested':edit.status};
   });
-  if(lock && input.questions.some(q=>q.text===grouping&&!groupingChoices.includes(q.answer)))throw Error('unresolved_review');
+  if(lock && input.questions.some(q=>q.text===legacyConflict&&!legacyChoices.includes(q.answer)))throw Error('unresolved_review');
   if(input.tree&&treeError(input))throw Error('invalid_tree');
   const cards=questionReview(input,source);
   for(const card of cards){
+    const lead=answers.get(card.id);
+    if(lock && card.kind==='decision' && lead.text===grouping && !groupingChoices.includes(lead.answer))throw Error('unresolved_review');
     for(const id of card.ids){
       answers.get(id).review={kind:card.kind==='case'?'case_review':card.kind==='decision'&&id!==card.id?'linked':card.kind,decisionId:card.id,summary:card.title};
     }

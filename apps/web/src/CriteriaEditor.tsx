@@ -1,4 +1,4 @@
-import { autoTree, answerDecision, grouping, reconcile } from '../../../packages/document-parser/eligibility.mjs';
+import { autoTree, answerDecision, grouping, legacyConflict, reconcile } from '../../../packages/document-parser/eligibility.mjs';
 import { InitialLabels } from './InitialLabels';
 import { questionReview, type ReviewCard } from '../../../packages/document-parser/question-review.mjs';
 import { useEffect, useState } from 'react';
@@ -356,11 +356,18 @@ function DocumentReview({ url }: { url: string }) {
     return () => window.removeEventListener('beforeunload', warnBeforeExit);
   }, [dirty]);
   async function load(v?: number) {
+    const prepared = v===undefined ? await api<{changed:boolean}>(url+'/prepare',{}) : null;
     const d = await api<Info>(url),
       n = v ?? d.versions[0].version,
       r = await api<{ ir: IR }>(url + '/versions/' + n);
     setInfo(d);
     setActivate(true);
+    const rules = r.ir.rules;
+    if (v===undefined && d.versions[0].status==='draft' && !r.ir.tree && rules.some(x=>x.required)) {
+      r.ir.tree=autoTree(rules,r.ir.questions);
+      setMsg('已根据必需条件自动恢复逻辑树。');
+    }
+    if(prepared?.changed)setMsg('已从原文生成第 '+n+' 版草稿，已匹配的答复自动沿用。旧版完整保留。');
     setIR(r.ir);
     setVer(n);
     setDirty(false);
@@ -396,7 +403,7 @@ function DocumentReview({ url }: { url: string }) {
             {source.blocks[p].location} · {source.blocks[p].text}
           </blockquote>
         ))}
-        {card.ids.map((id) => {
+        {card.ids.filter((id)=>questions.get(id)?.text!==legacyConflict || id===card.id).map((id) => {
           const q = questions.get(id)!;
           return (
             <p key={id}>
@@ -411,6 +418,14 @@ function DocumentReview({ url }: { url: string }) {
   const readonly = ver !== head.version || selected.status === 'locked';
   const missing=decisions.filter(c=>!questions.get(c.id)?.answer.trim()).length;
   const required=ir.rules.filter(r=>r.required);
+  const activeTags=ir.tags.filter(t=>t.relatedCriterionIds.some(id=>required.some(r=>r.id===id)));
+  const labelsByRule=new Map(required.map(r=>[r.id,r.description]));
+  function treePreview(node: Tree): import('react').ReactNode {
+    if ('atom' in node) return labelsByRule.get(node.atom) ?? '请检查此条件';
+    if (node.op==='NOT') return <><b>排除　</b>{treePreview(node.child)}</>;
+    return <><b>{node.op==='OR'?'至少满足一项':'全部满足'}</b>
+      <ul>{node.children.map((child,i)=><li key={i}>{treePreview(child)}</li>)}</ul></>;
+  }
   const blank=ir.rules.some(r=>!r.quote.trim()||!r.description.trim()||r.value==='');
   function changeRules(rules: Rule[]) {
     if (!ir) return;
@@ -564,11 +579,16 @@ function DocumentReview({ url }: { url: string }) {
                 <input value={ir.framework} onChange={(e) => edit({ ...ir, framework: e.target.value })} />
               </label>
               <div className="criteria-status" role="status">
-                <strong>{ir.tree?'已建立逻辑树':'尚无可用逻辑树'}</strong>
-                <p>纳入 {required.filter(r=>r.type==='include').length} 项 · 排除 {required.filter(r=>r.type==='exclude').length} 项 · 待确认 {missing} 项</p>
+                <strong data-tree-ready={!!ir.tree}>{ir.tree?'已建立逻辑树':'尚无可用逻辑树'}</strong>
+                <p>纳入 {required.filter(r=>r.type==='include').length} 项 · 排除 {required.filter(r=>r.type==='exclude').length} 项 · 跨题录核对 {ir.rules.filter(r=>r.stage==='cross_record').length} 项 · 待确认 {missing} 项</p>
                 {ir.tree ? <small>{summarizeTree(ir.tree)}。独立排除项命中任一项即可排除。组合关系可在下方高级设置中检查。</small>
                   : <p>{required.length?'请在高级设置中恢复自动逻辑树。':'请先从原文重新解析，或在下方确认哪些段落用于纳入或排除。'}</p>}
               </div>
+              {ir.tree && <details className="tree-preview"><summary>查看已生成的逻辑树</summary>
+                {treePreview(ir.tree)}
+              </details>}
+              {ir.questions.some(q=>q.text===legacyConflict && !q.answer) && <p>旧版答复与部分原文不一致，已保留历史版本。请在下方确认这些条件是否参与初筛。</p>}
+              {ir.questions.some(q=>q.text===legacyConflict && q.answer) && !required.some(r=>r.type==='exclude') && <p role="alert">当前选择下没有独立排除条件，请核对是否要沿用旧版背景标记。</p>}
               <h3>待确认问题</h3>
               {!readonly && info.live && ir.questions.length > 0 && (
                 <button disabled={dirty} onClick={() => save('refine')}>
@@ -582,7 +602,7 @@ function DocumentReview({ url }: { url: string }) {
               {decisions.map((card) => {
                 const q = questions.get(card.id)!;
                 const answer = (value: string) => edit(answerDecision(ir,source,q,value));
-                const fixed = card.choices.length>0 && (q.text===grouping || /^请人工拆解本段|^该比较条件对所有研究/.test(q.text));
+                const fixed = card.choices.length>0 && (q.text===legacyConflict || q.text===grouping || /^请人工拆解本段|^该比较条件对所有研究/.test(q.text));
                 return (
                   <div className="question" key={q.id}>
                     <h4>{card.title}</h4>
@@ -736,20 +756,19 @@ function DocumentReview({ url }: { url: string }) {
                     onChange={(tree) => edit({ ...ir, tree })}
                   />
                 ) : (
-                  <p>{required.length?'点击下方按钮按分组恢复。':'尚无必需条件。请设置纳排方向并勾选必需条件。'}</p>
+                  <p>{required.length?'按当前条件自动恢复。':'未识别到必需条件。可从原文自动建树，或在待确认问题中指定纳排方向。'}</p>
                 )}
-                <button disabled={!required.length} onClick={() => {
+                {!required.length?<button className="primary" onClick={()=>save('local')}>从原文自动建立逻辑树</button>:<button onClick={() => {
                   if(!ir.tree || window.confirm('按原文分组和当前必需条件重建？这会替换手工调整的逻辑。'))
                     edit({ ...ir, tree: autoTree(ir.rules,ir.questions) });
                 }}>
                   按当前条件和分组重建逻辑树
-                </button>{' '}
-                <button onClick={() => edit({ ...ir, tree: null })}>清空逻辑树</button>
+                </button>}
               </details>
               </details>
               {!readonly && <label><input type="checkbox" checked={activate} onChange={e=>setActivate(e.target.checked)}/>锁定时启用建议标签，保留手动停用项</label>}
-              <h3>排除标签（{ir.tags.length}）</h3>
-              {ir.tags.map((t) => (
+              <h3>排除标签（{activeTags.length}）</h3>
+              {activeTags.map((t) => (
                 <details key={t.reasonCode}>
                   <summary>
                     {t.labelZh} · {t.origin === 'explicit' ? '原文排除' : '反向推导'}

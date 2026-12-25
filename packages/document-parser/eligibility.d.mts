@@ -1,3 +1,4 @@
+export const legacyConflict:string;
 export const grouping:string;
 export const groupingChoices:string[];
 export function autoTree(rules:unknown[],questions?:unknown[]):any;

@@ -1,4 +1,4 @@
-import {grouping,groupingChoices,direction} from './eligibility.mjs';
+import {grouping,groupingChoices,direction,legacyConflict,legacyChoices} from './eligibility.mjs';
 // A card may reference several original checks. Only interchangeable decisions share an answer.
 // Deferrals stay explicit in locked IR so downstream screening can retain human review.
 export function questionReview(ir,source){
@@ -19,9 +19,13 @@ export function questionReview(ir,source){
     cards.push({kind,id:lead.id,ids:members.map(q=>q.id),title:spec.title,example:spec.example??'',
       sources:[...new Set([...(spec.sources??[]),...members.map(q=>q.p)])],choices:spec.choices??[]});
   }
+  const conflicts=ir.questions.filter(q=>q.text===legacyConflict);
+  if(conflicts.length)add('decision',{ids:conflicts.map(q=>q.id),title:legacyConflict,
+    example:'以下 '+conflicts.length+' 条已按原文预览。请确认是否保留这些条件。旧版本和原答复仍可查看。',
+    choices:legacyChoices});
   // Decisions with executable choices must retain their exact local choices.
   for(const card of ir.reviewCards??[]){
-    if(!card.ids.some(id=>byId.get(id)?.text===grouping||/^请人工拆解本段|^该比较条件对所有研究/.test(byId.get(id)?.text??'')))add(card.kind,card);
+    if(!card.ids.some(id=>byId.get(id)?.text===legacyConflict||byId.get(id)?.text===grouping||/^请人工拆解本段|^该比较条件对所有研究/.test(byId.get(id)?.text??'')))add(card.kind,card);
   }
   const rulesAt=p=>ir.rules.filter(r=>r.p===p);
   const textAt=p=>source.blocks[p]?.text?.trim()??'';
@@ -57,6 +61,9 @@ export function questionReview(ir,source){
     }
     if(q.text===grouping){
       const siblings=ir.rules.filter(r=>r.id.startsWith('list_'+q.p+'_'));
+      if(siblings.filter(r=>r.required).length<2){
+        add('note',{...spec,title:'当前组不足两项必需条件，无需确认分组。'});continue;
+      }
       add('decision',{...spec,choices:groupingChoices,sources:[q.p,...siblings.map(r=>r.p)],
         example:'请选择原文中这组条件的关系，选择后将自动更新逻辑树。'});continue;
     }
