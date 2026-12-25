@@ -451,7 +451,7 @@ export function Screen({ base, reviewUrl }: Props & { reviewUrl?: string }) {
     if (
       allowModel &&
       !confirm(
-        (workflow === 'legacy' ? '将题名、摘要、关键词、主题词、年份、语言、出版类型、适用的纳排标准及已启用的原因标签发送到 ' : workflow === 'direct' ? '模型建议排除将直接归入排除，可能误排。将题名、摘要、适用的纳排标准和标签发送到 ' : '将题名、摘要、题录编号、适用的纳排标准和标签发送到 ') +
+        (workflow === 'legacy' ? '将题名、摘要、关键词、主题词、年份、语言、出版类型、适用的纳排标准及已启用的原因标签发送到 ' : workflow === 'direct' ? '模型建议排除将直接归入排除，可能误排。将题名、摘要、适用的纳排标准、对应问题的答复和标签发送到 ' : '将题名、摘要、题录编号、适用的纳排标准和标签发送到 ') +
           model.data?.provider +
           '，最多 ' +
           calls +

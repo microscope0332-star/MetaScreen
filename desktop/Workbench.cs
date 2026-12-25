@@ -35,7 +35,7 @@ internal sealed class Workbench : Form {
         menu.Items.Add("模型密钥",null,(s,e)=>ConfigureKey());
         menu.Items.Add("数据目录",null,(s,e)=>Process.Start("explorer.exe","\""+Program.Home+"\""));
         menu.Items.Add("重新加载",null,(s,e)=>{if(browser.CoreWebView2!=null)browser.Reload();});
-        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.13   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
+        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.14   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\n第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
         Controls.Add(browser);Controls.Add(loading);Controls.Add(menu);MainMenuStrip=menu;
         loading.BringToFront();
         Shown+=async (s,e)=>{try{await StartAsync();}catch(Exception ex){

@@ -68,7 +68,30 @@ function makeRecord(row, projectId, importBatchId, at) {
   check(validate('LiteratureRecord', r), 'mcp_data');
   return r;
 }
-export async function importSelected(db, p, m, { key, category, page, selected }) {
+// Freeze the requested scope before the first write. Only page digests cross
+// the HTTP boundary. Every batch still verifies membership, title and library.
+export async function planImport(m, { key, category, total }) {
+  check(Number.isSafeInteger(total) && total > 0, 'mcp_count');
+  const pages = [], seen = new Set();
+  for (let page = 1; page <= Math.ceil(total / 50); page++) {
+    const data = await m.page(key, category, page);
+    check(data.total === total && data.items.length === Math.min(50, total - seen.size), 'mcp_count');
+    for (const { uid } of data.items) {
+      check(!seen.has(uid.toLowerCase()), 'mcp_identity');
+      seen.add(uid.toLowerCase());
+    }
+    pages.push(digest([key, category, page, data]));
+  }
+  check(seen.size === total, 'mcp_count');
+  return { pages };
+}
+export async function importSelected(db, p, m, { key, category, page, selected, pageDigest }) {
+  const lib = await m.guard(key);
+  const current = await m.page(key, category, page);
+  if (pageDigest !== undefined) {
+    check(pageDigest === digest([key, category, page, current]), 'mcp_selection');
+    selected = current.items.map(x => x.uid);
+  }
   check(
     Array.isArray(selected) &&
       selected.length &&
@@ -76,8 +99,6 @@ export async function importSelected(db, p, m, { key, category, page, selected }
       new Set(selected).size === selected.length,
     'mcp_selection',
   );
-  const lib = await m.guard(key);
-  const current = await m.page(key, category, page);
   const rows = [];
   for (const uid of selected) {
     const match = current.items.find((x) => x.uid === uid);

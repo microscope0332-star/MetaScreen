@@ -45,6 +45,8 @@ function explicitList(blocks){
 }
 
 export function directedList(source){
+ // List introductions supply grouping, not independent predicates.
+ if(source.blocks.some(b=>!b.sectionTitle && /[:：]\s*$/.test(b.text)))return null;
  const result=parseOriginal(source,text=>exclusionKind(text)||numericClause(text))??explicitList(source.blocks);
  if(!result)return null;
  for(const r of result.rules){

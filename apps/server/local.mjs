@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { backup } from '../../packages/database/maintenance.mjs';
 import { connect, endpoint, check } from '@metascreen/noteexpress-adapter';
-import { importSelected } from './ne-import.mjs';
+import { importSelected, planImport } from './ne-import.mjs';
 import { execute, preview, loadJob } from './ne-sync.mjs';
 
 const snapshot = /^backup-\d+-[a-f0-9-]{36}\.sqlite$/;
@@ -111,6 +111,7 @@ export function localRoutes(app, { db, runtime, adapter, limit }) {
     };
   });
   const ne = '/api/projects/:project/noteexpress';
+  app.post(ne + '/plan', async (req) => planImport(await client(req), req.body ?? {}));
   app.post(ne + '/groups', async (req) => ({ items: await (await client(req)).groups(req.body?.key) }));
   app.post(ne + '/page', async (req) => {
     const { key, category, page } = req.body ?? {};

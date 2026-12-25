@@ -1,3 +1,4 @@
+import { autoTree, answerDecision, grouping, reconcile } from '../../../packages/document-parser/eligibility.mjs';
 import { InitialLabels } from './InitialLabels';
 import { questionReview, type ReviewCard } from '../../../packages/document-parser/question-review.mjs';
 import { useEffect, useState } from 'react';
@@ -161,11 +162,10 @@ function Select({
     </label>
   );
 }
-function group(rules: Rule[]): Tree | null {
-  const nodes = rules
-    .filter((r) => r.required)
-    .map((r): Tree => (r.type === 'exclude' ? { op: 'NOT', child: { atom: r.id } } : { atom: r.id }));
-  return nodes.length > 1 ? { op: 'AND', children: nodes } : (nodes[0] ?? null);
+function summarizeTree(node:Tree): string {
+  if ('atom' in node) return '1 项条件';
+  if (node.op==='NOT') return '排除 1 组';
+  return node.op==='OR' ? '任选 1 项（共 '+node.children.length+' 项）' : '同时满足 '+node.children.length+' 项';
 }
 function Branch({ node, onChange, rules }: { node: Tree; onChange: (n: Tree) => void; rules: Rule[] }) {
   const leaf = () => ({ atom: rules[0]?.id ?? '' });
@@ -338,6 +338,8 @@ function DocumentReview({ url }: { url: string }) {
     if (el?.parentElement) el.parentElement.scrollTop = el.offsetTop - 35;
   }
   const [dirty, setDirty] = useState(false);
+  const [advanced, expand] = useState(false);
+  const [activate, setActivate] = useState(true);
   function edit(next: IR) {
     if (ir && (next.rules !== ir.rules || next.tree !== ir.tree)) delete next.reviewCards;
     setIR(next);
@@ -358,6 +360,7 @@ function DocumentReview({ url }: { url: string }) {
       n = v ?? d.versions[0].version,
       r = await api<{ ir: IR }>(url + '/versions/' + n);
     setInfo(d);
+    setActivate(true);
     setIR(r.ir);
     setVer(n);
     setDirty(false);
@@ -386,7 +389,7 @@ function DocumentReview({ url }: { url: string }) {
   const questions = new Map(ir.questions.map((q) => [q.id, q]));
   function evidence(card: ReviewCard) {
     return (
-      <details>
+      <details open>
         <summary>查看依据和原始问题</summary>
         {card.sources.map((p) => (
           <blockquote key={p}>
@@ -406,8 +409,27 @@ function DocumentReview({ url }: { url: string }) {
     );
   }
   const readonly = ver !== head.version || selected.status === 'locked';
-  const patch = (r: Rule, part: Partial<Rule>) =>
-    edit({ ...ir, rules: ir.rules.map((x) => (x.id === r.id ? { ...r, ...part } : x)) });
+  const missing=decisions.filter(c=>!questions.get(c.id)?.answer.trim()).length;
+  const required=ir.rules.filter(r=>r.required);
+  const blank=ir.rules.some(r=>!r.quote.trim()||!r.description.trim()||r.value==='');
+  function changeRules(rules: Rule[]) {
+    if (!ir) return;
+    if (rules.length===ir.rules.length && rules.every((r,i)=>r.type===ir.rules[i].type && r.required===ir.rules[i].required)){
+      edit({...ir,rules});return;
+    }
+    const generated = autoTree(ir.rules,ir.questions);
+    const tree = !ir.tree || JSON.stringify(ir.tree)===JSON.stringify(generated)
+      ? autoTree(rules,ir.questions) : reconcile(ir.tree,rules);
+    edit({...ir,rules,tree});
+  }
+  const patch = (r: Rule, part: Partial<Rule>) => {
+    if (part.type) {
+      part.required = part.type !== 'context';
+      if(part.required && ['cross_record','extraction'].includes(r.stage))part.stage='abstract';
+    }
+    if (part.stage && ['cross_record','extraction'].includes(part.stage)) part.required=false;
+    changeRules(ir.rules.map((x) => (x.id === r.id ? { ...r, ...part } : x)));
+  };
   async function save(action: string) {
     if (
       action === 'extract' &&
@@ -428,6 +450,7 @@ function DocumentReview({ url }: { url: string }) {
     )
       return;
     if (action === 'lock' && !window.confirm('已核对原文、逻辑、问题答复及标签，锁定当前规则版本？')) return;
+    if(action==='local' && !window.confirm('按原文重新生成本地草稿和逻辑树？旧版及其答复会保留在版本历史中。')) return;
     op(action);
     await run(async () => {
       const saved = await api<Head>(url + '/versions', {
@@ -435,6 +458,7 @@ function DocumentReview({ url }: { url: string }) {
         action,
         confirmed: true,
         ir: ['lock', 'save'].includes(action) ? ir : undefined,
+        activate: action==='lock' && activate,
       });
       await load(saved.version);
       setMsg('版本 ' + saved.version + ' 已保存');
@@ -442,12 +466,12 @@ function DocumentReview({ url }: { url: string }) {
   }
   function addRule() {
     if (!ir) return;
-    const b = source.blocks.find((b) => !b.heading) ?? source.blocks[0];
+    expand(true);
     const rule: Rule = {
       id: 'u_' + crypto.randomUUID(),
-      p: b.index,
-      quote: b.text,
-      description: b.text,
+      p: -1,
+      quote: '',
+      description: '',
       category: 'other',
       type: 'include',
       stage: 'abstract',
@@ -455,14 +479,15 @@ function DocumentReview({ url }: { url: string }) {
       required: false,
       field: 'concept',
       op: 'semantic_match',
-      value: b.text,
+      value: '',
       unit: '',
       en: 'Criterion not satisfied',
       reasonCode: 'pending',
       unknownPolicy: 'review',
       ambiguityFlags: [],
     };
-    edit({ ...ir, rules: [...ir.rules, rule] });
+    changeRules([...ir.rules, rule]);
+    requestAnimationFrame(()=>document.getElementById(rule.id)?.scrollIntoView({block:'center'}));
   }
   return (
     <section className="protocol">
@@ -525,34 +550,39 @@ function DocumentReview({ url }: { url: string }) {
               </button>
             )}
             {diff && <pre>{diff}</pre>}
+            {!readonly && <button className={!ir.tree?'primary':''} disabled={dirty}
+              onClick={()=>save('local')}>从原文重新解析并自动建树</button>}
             {!readonly && (
               <button disabled={!info.live || dirty} onClick={() => save('extract')}>
                 DeepSeek 解析全文
               </button>
             )}
-            {!info.live && <p>当前为离线模式，可人工整理规则。启用模型解析请用 -WithDeepSeek 启动工作台。</p>}
+            {!info.live && <p>当前使用本地解析。可直接核对歧义并锁定，模型解析为可选功能。</p>}
             <fieldset disabled={readonly}>
               <label>
                 研究框架
                 <input value={ir.framework} onChange={(e) => edit({ ...ir, framework: e.target.value })} />
               </label>
+              <div className="criteria-status" role="status">
+                <strong>{ir.tree?'已建立逻辑树':'尚无可用逻辑树'}</strong>
+                <p>纳入 {required.filter(r=>r.type==='include').length} 项 · 排除 {required.filter(r=>r.type==='exclude').length} 项 · 待确认 {missing} 项</p>
+                {ir.tree ? <small>{summarizeTree(ir.tree)}。独立排除项命中任一项即可排除。组合关系可在下方高级设置中检查。</small>
+                  : <p>{required.length?'请在高级设置中恢复自动逻辑树。':'请先从原文重新解析，或在下方确认哪些段落用于纳入或排除。'}</p>}
+              </div>
               <h3>待确认问题</h3>
               {!readonly && info.live && ir.questions.length > 0 && (
                 <button disabled={dirty} onClick={() => save('refine')}>
                   重新整理审核问题
                 </button>
               )}
-              <p>
+              {decisions.length===0?<p>没有待确认的歧义，核对标准后即可锁定。</p>:<p>
                 已答 {decisions.filter((c) => questions.get(c.id)?.answer.trim()).length} / {decisions.length}{' '}
-                题。可直接选一个口径，也可填写自己的决定。保存草稿后可继续修改。
-              </p>
+                题。请选择适用的口径，部分问题可补充说明。保存草稿后可继续修改。
+              </p>}
               {decisions.map((card) => {
                 const q = questions.get(card.id)!;
-                const answer = (value: string) =>
-                  edit({
-                    ...ir,
-                    questions: ir.questions.map((x) => (x.id === q.id ? { ...x, answer: value } : x)),
-                  });
+                const answer = (value: string) => edit(answerDecision(ir,source,q,value));
+                const fixed = card.choices.length>0 && (q.text===grouping || /^请人工拆解本段|^该比较条件对所有研究/.test(q.text));
                 return (
                   <div className="question" key={q.id}>
                     <h4>{card.title}</h4>
@@ -568,7 +598,7 @@ function DocumentReview({ url }: { url: string }) {
                         {choice}
                       </label>
                     ))}
-                    <label>
+                    {!fixed && <label>
                       本研究采用的口径
                       <textarea
                         value={q.answer}
@@ -576,13 +606,13 @@ function DocumentReview({ url }: { url: string }) {
                         placeholder="选择上面的选项，或直接填写"
                         onChange={(e) => answer(e.target.value)}
                       />
-                    </label>
+                    </label>}
                     {evidence(card)}
                   </div>
                 );
               })}
               {decisions.length > 0 && (
-                <p>答复会随版本保存。若选择的口径与下方规则不同，请在锁定前同步修改规则。</p>
+                <p>方向和分组选择会同步更新规则。文字答复随版本保存，模型直判时作为对应条件的补充口径。</p>
               )}
               {(['case', 'note'] as const).map((kind) => {
                 const rows = cards.filter((c) => c.kind === kind);
@@ -602,11 +632,13 @@ function DocumentReview({ url }: { url: string }) {
                   )
                 );
               })}
+              <details open={advanced} onToggle={e=>expand(e.currentTarget.open)}>
+              <summary>高级设置 · 原子条件（{ir.rules.length}）与逻辑树</summary>
               <h3>原子条件（{ir.rules.length}）</h3>
               {ir.rules.map((r, i) => (
-                <details key={r.id} onClick={() => point(r.p)}>
+                <details key={r.id} id={r.id} open={r.p<0 || undefined} onClick={() => point(r.p)}>
                   <summary>
-                    {i + 1}. {r.description}{' '}
+                    {i + 1}. {r.description || '新条件 · 请选择来源'}{' '}
                     <small>
                       {' '}
                       · {labels[r.category]} / {labels[r.stage]} · § {r.p + 1}
@@ -620,9 +652,10 @@ function DocumentReview({ url }: { url: string }) {
                       onChange={(e) => {
                         const b = source.blocks[+e.target.value];
                         point(b.index);
-                        patch(r, { p: b.index, quote: b.text });
+                        patch(r, { p: b.index, quote: b.text, description:b.text, value:b.text, field:'concept',op:'semantic_match',mode:'semantic',unit:'',required:r.p<0||r.required });
                       }}
                     >
+                      {r.p<0 && <option value={-1} disabled>请选择对应的标准原文</option>}
                       {source.blocks.map((b) => (
                         <option key={b.index} value={b.index}>
                           {b.location} · {b.text.slice(0, 40)}
@@ -630,7 +663,7 @@ function DocumentReview({ url }: { url: string }) {
                       ))}
                     </select>
                   </label>
-                  <blockquote>{source.blocks[r.p].text}</blockquote>
+                  <blockquote>{source.blocks[r.p]?.text}</blockquote>
                   <label>
                     逐字引文
                     <textarea value={r.quote} onChange={(e) => patch(r, { quote: e.target.value })} />
@@ -665,7 +698,7 @@ function DocumentReview({ url }: { url: string }) {
                   <label>
                     比较值（区间和集合用 | 分隔，存在性取 true 或 false）
                     <input
-                      key={ver + ':' + r.op}
+                      key={ver + ':' + r.op + ':' + r.p}
                       defaultValue={Array.isArray(r.value) ? r.value.join('|') : String(r.value)}
                       onBlur={(e) => {
                         if (e.target.value !== String(Array.isArray(r.value) ? r.value.join('|') : r.value))
@@ -680,12 +713,13 @@ function DocumentReview({ url }: { url: string }) {
                   <label>
                     <input
                       type="checkbox"
+                      disabled={r.type==='context'||['cross_record','extraction'].includes(r.stage)}
                       checked={r.required}
                       onChange={(e) => patch(r, { required: e.target.checked })}
                     />
                     必需条件
                   </label>
-                  <button onClick={() => edit({ ...ir, rules: ir.rules.filter((x) => x.id !== r.id) })}>
+                  <button onClick={() => changeRules(ir.rules.filter((x) => x.id !== r.id))}>
                     移除条件
                   </button>
                 </details>
@@ -702,13 +736,18 @@ function DocumentReview({ url }: { url: string }) {
                     onChange={(tree) => edit({ ...ir, tree })}
                   />
                 ) : (
-                  <p>待建立逻辑树。</p>
+                  <p>{required.length?'点击下方按钮按分组恢复。':'尚无必需条件。请设置纳排方向并勾选必需条件。'}</p>
                 )}
-                <button onClick={() => edit({ ...ir, tree: group(ir.rules) })}>
-                  用当前必需条件建立 AND 草稿
+                <button disabled={!required.length} onClick={() => {
+                  if(!ir.tree || window.confirm('按原文分组和当前必需条件重建？这会替换手工调整的逻辑。'))
+                    edit({ ...ir, tree: autoTree(ir.rules,ir.questions) });
+                }}>
+                  按当前条件和分组重建逻辑树
                 </button>{' '}
                 <button onClick={() => edit({ ...ir, tree: null })}>清空逻辑树</button>
               </details>
+              </details>
+              {!readonly && <label><input type="checkbox" checked={activate} onChange={e=>setActivate(e.target.checked)}/>锁定时启用建议标签，保留手动停用项</label>}
               <h3>排除标签（{ir.tags.length}）</h3>
               {ir.tags.map((t) => (
                 <details key={t.reasonCode}>
@@ -743,15 +782,14 @@ function DocumentReview({ url }: { url: string }) {
               ))}
             </fieldset>
             <div className="actions">
-              {!readonly && (!ir.tree || decisions.some((c) => !questions.get(c.id)?.answer.trim())) && (
-                <p>无法锁定 · 请完成逻辑树并答复全部待确认问题。新发现的问题请保存草稿后核对。</p>
-              )}
+              {!readonly && (blank || !ir.tree || missing>0) && <p role="status">
+                {blank?'请在高级设置中补全新条件或移除空白条件。':!ir.tree?'缺少逻辑树，请重新解析或确认筛选方向。':'还有 '+missing+' 个问题待确认。'}</p>}
               {!readonly && (
                 <>
-                  <button onClick={() => save('save')}>保存草稿</button>
+                  <button disabled={blank} onClick={() => save('save')}>保存草稿</button>
                   <button
                     className="primary"
-                    disabled={!ir.tree || decisions.some((c) => !questions.get(c.id)?.answer.trim())}
+                    disabled={blank || !ir.tree || missing>0}
                     onClick={() => save('lock')}
                   >
                     确认并锁定版本

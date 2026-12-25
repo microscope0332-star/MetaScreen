@@ -1,8 +1,10 @@
 import {createHash} from 'node:crypto';
 import {validIR,validRule} from '../shared-schema/criteria-ir-v2.mjs';
+import {exclusionKind} from '../shared-schema/exclusions.mjs';
 import {initialLabels} from '../shared-schema/screening-tags.mjs';
 import {trialParagraph} from './trial-eligibility.mjs';
 import {directedList} from './directed-list.mjs';
+import {structuredDraft,autoTree,grouping,groupingChoices} from './eligibility.mjs';
 import {questionReview} from './question-review.mjs';
 
 const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
@@ -77,7 +79,7 @@ function issues(ir,source){
     for(const r of rules.toSorted((a,b)=>b.quote.length-a.quote.length))remainder=remainder.replaceAll(r.quote,' ');
     const residual=remainder.replace(/^[\s\d.)、#*-]+/,'').replace(/[\s\p{P}\p{S}]/gu,'');
     if(residual.length>=4)add(b.index,'本段仍有未被引文覆盖的文字，请核对是否遗漏条件：'+remainder.trim().slice(0,120));
-    if(rules.some(r=>r.category==='comparator'&&r.required))add(b.index,'该比较条件对所有研究均为硬性要求吗？');
+    if(rules.some(r=>r.category==='comparator'&&r.required&&!r.id.startsWith('list_')))add(b.index,'该比较条件对所有研究均为硬性要求吗？');
     if(/无论剂量|不限剂量|regardless of dose/i.test(b.text)&&source.blocks.some(other=>other.index!==b.index&&/成分或剂量|report.{0,16}dose/i.test(other.text)))add(b.index,'剂量强度不限与方案剂量须报告如何同时适用？');
     const t=b.text;
     if(rules.some(r=>r.field==='age'&&r.op==='semantic_match'&&/\d/.test(r.quote)))
@@ -105,11 +107,12 @@ function issues(ir,source){
   }
   return found;
 }
-export function draft(source,raw=null,method='manual'){
+export function draft(source,raw=null,method='manual',{repairPending=false}={}){
   if(!raw){
     raw=directedList(source);
     if(raw)method='directed-list.v1';
     else if((raw=trialParagraph(source)))method='trial-eligibility.v1';
+    else if((raw=structuredDraft(source)))method='structured.v1';
   }
   if(raw&&(!Array.isArray(raw.rules)||!raw.rules.length||raw.rules.length>1500||!Array.isArray(raw.questions)||typeof raw.framework!=='string'))throw Error('invalid_extraction');
   const ir={schemaVersion:2,framework:raw?.framework||'待分类',method,rules:[],questions:[],tags:[],tree:raw?.tree??null};
@@ -120,6 +123,10 @@ export function draft(source,raw=null,method='manual'){
       continue;
     }
     const r=annotate(item);
+    if(method==='structured.v1' && r.type==='exclude' && r.required && r.id.startsWith('line_')){
+      const clause=r.quote.replace(/^(?:\d+[.)、]|[-*•])\s*/,'');
+      if(exclusionKind(clause)) Object.assign(r,{mode:'hybrid',op:'contains_concept',quote:clause,value:clause,description:clause});
+    }
     // A model may copy the field name ("age") as a unit. Preserve the
     // verbatim threshold for review, never invent years or drop the gate.
     if(validRule(r)&&r.field==='age'&&quantitative(r)
@@ -161,6 +168,7 @@ export function draft(source,raw=null,method='manual'){
   }
   ir.questions.push(...issues(ir,source));
   ir.questions=[...new Map(ir.questions.map(q=>[q.id,q])).values()];
+  if(!ir.tree && !repairPending)ir.tree=autoTree(ir.rules,ir.questions);
   ir.tags=ir.rules.filter(r=>r.required||r.type==='exclude').map(tagFor);
   for(const r of ir.rules)r.ambiguityFlags=ir.questions.filter(q=>q.p===r.p).map(q=>q.id);
   if(!validIR(ir))throw Error('invalid_extraction');
@@ -201,6 +209,7 @@ export function reviewDraft(input,previous,source,lock=false){
     }
     return {...base,labelZh:edit.labelZh,labelEn:edit.labelEn,priority:edit.priority,status:changed?'suggested':edit.status};
   });
+  if(lock && input.questions.some(q=>q.text===grouping&&!groupingChoices.includes(q.answer)))throw Error('unresolved_review');
   if(input.tree&&treeError(input))throw Error('invalid_tree');
   const cards=questionReview(input,source);
   for(const card of cards){

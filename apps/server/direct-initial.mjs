@@ -9,6 +9,9 @@ export function directPlan(version){
  if(cache.has(version))return cache.get(version);
  const {tree,rules,tags,questions}=version.ir;
  const byId=new Map(rules.map(r=>[r.id,r]));
+ const deferred=new Set(questions.filter(q=>q.review?.kind==='case_review' ||
+   /^(待复核|逐篇复核|逐篇判断|需要全文|REVIEW_REQUIRED)$/i.test(q.answer.trim())).map(q=>q.id));
+ for(const q of questions)if(q.review?.kind==='linked' && deferred.has(q.review.decisionId))deferred.add(q.id);
  const ids={},clauses={},reasons={},blocks=[],groups={};
  let complete=true,hasInclude=false;
  // Never split alternatives or silently turn a disabled rule into an active gate.
@@ -18,7 +21,11 @@ export function directPlan(version){
    if(node.atom){
     const r=byId.get(node.atom),t=tags.find(t=>t.reasonCode===r.reasonCode);
     leaves.push({r,t});
-    return JSON.stringify({condition:r.quote,label:t?.labelZh,type:r.type});
+    const decisions=questions.filter(q=>q.p===r.p).map(q=>{
+      const lead=q.review?.kind==='linked'?questions.find(x=>x.id===q.review.decisionId):q;
+      return [q.text,lead?.answer];
+    }).filter(([,answer])=>answer?.trim());
+    return JSON.stringify({condition:r.quote,label:t?.labelZh,type:r.type,...(decisions.length?{decisions}:{})});
    }
    if(node.op==='NOT')return (byId.get(node.child.atom)?.type==='exclude'?'AVOID ':'NOT ')+render(node.child);
    return '('+node.children.map(render).join(' '+node.op+' ')+')';
@@ -26,7 +33,7 @@ export function directPlan(version){
   const text=render(branch);
   if(leaves.every(({r})=>r.stage!=='abstract'))continue;
   if(leaves.some(({r,t})=>!r.required||r.stage!=='abstract'||!r.quote?.trim()||t?.status!=='enabled'||
-   t.initialLabels?.some(x=>!x.enabled)||r.ambiguityFlags.some(id=>questions.some(q=>q.id===id&&q.review?.kind==='case_review')))){
+   t.initialLabels?.some(x=>!x.enabled)||r.ambiguityFlags.some(id=>deferred.has(id)))){
     complete=false;continue;
   }
   const k='G'+(blocks.length+1);

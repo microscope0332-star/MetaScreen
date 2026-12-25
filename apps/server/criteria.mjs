@@ -52,7 +52,7 @@ export function criteriaRoutes(app,{db,extract,refine,limit}){
   });
   app.post(base+'/versions',{bodyLimit:4*1024*1024},async req=>{
     const doc=source(req),{baseVersion,action,ir,confirmed}=req.body??{};
-    if(!Number.isSafeInteger(baseVersion)||!['extract','refine','save','lock','fork'].includes(action))throw Error('invalid_request');
+    if(!Number.isSafeInteger(baseVersion)||!['extract','refine','save','lock','fork','local'].includes(action))throw Error('invalid_request');
     if(action==='extract'||action==='refine'){
       if(confirmed!==true)throw Error('invalid_request');
       if(!(action==='refine'?refine:extract))throw Error('missing_key');
@@ -68,11 +68,13 @@ export function criteriaRoutes(app,{db,extract,refine,limit}){
     }
     return appendVersion(db,doc.id,baseVersion,action,previous=>{
       if(action==='fork')return previous;
+      if(action==='local')return draft(doc);
       if(action==='lock'&&confirmed!==true)throw Error('invalid_request');
       if(!Array.isArray(ir?.rules)||ir.rules.some(r=>!r||typeof r.id!=='string'))throw Error('invalid_ir');
       for(const rule of ir.rules)rule.reasonCode=annotate(rule).reasonCode;
       const reviewed=reviewDraft(ir,previous,doc,action==='lock');
       if(action==='lock'){
+        if(req.body.activate===true) for(const tag of reviewed.tags)if(tag.status==='suggested')tag.status='enabled';
         const probe={id:'00000000-0000-4000-8000-000000000000',version:baseVersion,status:'locked',ir:reviewed};
         if(!validateCriteria(probe).valid)throw Error('invalid_rule');
       }

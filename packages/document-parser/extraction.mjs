@@ -1,7 +1,8 @@
+import {autoTree} from './eligibility.mjs';
 import {trialParagraph} from './trial-eligibility.mjs';
 import {directedList} from './directed-list.mjs';
 import {refineQuestions} from './refine-questions.mjs';
-import {draft,treeError} from './rules.mjs';
+import {draft,treeError,question} from './rules.mjs';
 import {extractCriteria,repairTree,promptVersion} from '../llm-adapter/criteria.mjs';
 
 export async function generateDraft(source,options,observe=()=>{}){
@@ -17,7 +18,7 @@ export async function generateDraft(source,options,observe=()=>{}){
     local.questions.push(...raw.questions);
     return draft(source,local,promptVersion+'+directed-list.v1');
   }
-  const ir=draft(source,raw,promptVersion);
+  const ir=draft(source,raw,promptVersion,{repairPending:true});
   if(!ir.tree&&ir.rules.some(r=>r.required)){
     observe('tree_rejected');
     try{
@@ -27,6 +28,12 @@ export async function generateDraft(source,options,observe=()=>{}){
         observe('tree_repaired');
       }
     }catch(e){observe('tree_repair_'+e.message);}
+  }
+  if(!ir.tree && ir.rules.some(r=>r.required)){
+    ir.tree=autoTree(ir.rules,ir.questions);
+    const q=question(ir.rules.find(r=>r.required).p,'未能恢复原有分组，已按独立必需条件建树。是否需要在高级设置中调整备选项或例外？');
+    ir.questions.push(q);
+    for(const r of ir.rules.filter(r=>r.p===q.p))r.ambiguityFlags.push(q.id);
   }
   observe('questions');
   try{return await refineQuestions(source,ir,options);}

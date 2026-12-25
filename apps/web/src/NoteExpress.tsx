@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Cable, Download, FileDown, ListChecks } from 'lucide-react';
 import { api, errors, useAction, useData, useSaved, type Row, type Props } from './ui';
 
@@ -135,7 +135,7 @@ export function NoteExpress({ base, cfg }: Props & { cfg: Row }) {
         )}
         {!base && <p>请先选择项目。</p>}
       </section>
-      {base && lib && <Library key={key} base={base} lib={lib} capabilities={server!.capabilities} />}
+      {base && lib && <Library key={base + key} base={base} lib={lib} capabilities={server!.capabilities} />}
       <Exchange base={base} />
     </>
   );
@@ -150,12 +150,46 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
     [list, setList] = useState<Row>(),
     [ids, select] = useState<string[]>([]),
     [result, setResult] = useState<Row>();
-  function read(n: number) {
+  const [all, selectAll] = useState(false), [progress, report] = useState(''),
+    stopped = useRef(false);
+  useEffect(() => () => { stopped.current = true; }, []);
+  async function importAll() {
+    if (!list || !all || !list.total) return;
+    const total = list.total;
+    const scope = category ? groups.find(g=>g.id===category)?.title : '全库（含子组）';
+    if (!window.confirm('将从 ' + lib.path + ' 的「' + scope + '」导入全部 ' + total +
+      ' 条到当前项目。分批保存，重复题录按来源 UID 核对。请保持本页和 NoteExpress 打开。')) return;
+    stopped.current = false;
+    let done = 0;
+    const sum: Row = {requested: total, read: 0, imported: 0, unchanged: 0, updated: 0, conflicts: [], warnings: []};
+    setResult(undefined);
+    report('正在核对全部 ' + total + ' 条题录的来源及范围…');
+    try {
+      const {pages} = await api(root + '/plan', {key, category, total});
+      for (const pageDigest of pages) {
+        if (stopped.current) return '已停止，已保存的批次会保留。重新全选导入可跳过重复题录。';
+        report('正在导入第 ' + (done + 1) + ' / ' + pages.length + ' 批，已读取 ' + sum.read + ' / ' + total + ' 条');
+        const batch = await api(root + '/import', { key, category, page: done + 1, pageDigest });
+        for (const k of ['read','imported','unchanged','updated']) sum[k] += batch[k];
+        sum.conflicts.push(...batch.conflicts);
+        sum.warnings.push(...batch.warnings);
+        done++;
+        setResult({...sum});
+      }
+      selectAll(false);
+      return '已处理全部 ' + total + ' 条，请核对下方统计。';
+    } catch (e) {
+      throw Error((e as Error).message + '。已完成 ' + done + ' 批。请重新读取并全选，已保存的记录不会重复添加。');
+    } finally { report(''); }
+  }
+  function read(n: number, reset = false) {
     a.run(async () => {
       setList(undefined);
+      if (reset) selectAll(false);
       select([]);
       setResult(undefined);
       const data = await api(root + '/page', { key, category, page: n });
+      if (data.total !== list?.total) selectAll(false);
       setList(data);
       setPage(n);
     });
@@ -183,6 +217,7 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
               disabled={a.busy}
               value={category}
               onChange={(e) => {
+                selectAll(false);
                 choose(+e.target.value);
                 select([]);
                 setList(undefined);
@@ -197,7 +232,7 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
               ))}
             </select>
           </label>
-          <button disabled={a.busy} onClick={() => read(1)}>
+          <button disabled={a.busy} onClick={() => read(1, true)}>
             读取题录
           </button>
         </div>
@@ -213,19 +248,25 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
               <button disabled={a.busy || page * 50 >= list.total} onClick={() => read(page + 1)}>
                 下一页
               </button>
+              <button disabled={!list.total || a.busy} aria-pressed={all}
+                onClick={()=>{selectAll(!all); select([]); setResult(undefined);}}>
+                {all ? '取消全部选择' : (category ? '全选此文献集' : '全选数据库') + '（跨页共 ' + list.total + ' 条）'}
+              </button>
               <button
                 className="primary push"
-                disabled={!ids.length || a.busy}
+                disabled={(!all && !ids.length) || a.busy}
                 onClick={() =>
-                  a.run(async () => {
+                  all ? a.run(importAll) : a.run(async () => {
                     setResult(undefined);
                     setResult(await api(root + '/import', { key, category, page, selected: ids }));
                   })
                 }
               >
-                导入所选 ({ids.length})
+                {all ? '导入全部' : '导入所选'} ({all ? list.total : ids.length})
               </button>
             </div>
+            {all && <p role="status">已跨页选择全部 {list.total} 条。{progress}</p>}
+            {progress && <button onClick={()=>{stopped.current=true;report('正在停止，已提交的批次会保留…')}}>本批后停止</button>}
             <div className="ne-list">
               <table>
                 <thead>
@@ -234,8 +275,8 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
                       <input
                         aria-label="本页全选"
                         type="checkbox"
-                        disabled={a.busy}
-                        checked={!!ids.length && ids.length === list.items.length}
+                        disabled={a.busy || all}
+                        checked={all || (!!ids.length && ids.length === list.items.length)}
                         onChange={(e) => select(e.target.checked ? list.items.map((i: Row) => i.uid) : [])}
                       />
                     </th>
@@ -249,9 +290,9 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
                       <td>
                         <input
                           type="checkbox"
-                          disabled={a.busy}
+                          disabled={a.busy || all}
                           aria-label={r.title}
-                          checked={ids.includes(r.uid)}
+                          checked={all || ids.includes(r.uid)}
                           onChange={(e) =>
                             select(e.target.checked ? [...ids, r.uid] : ids.filter((id) => id !== r.uid))
                           }
@@ -264,7 +305,7 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
                 </tbody>
               </table>
             </div>
-            <small>每页最多 50 条，翻页清空勾选。导入时逐篇读取详情。疑似截断的摘要按缺失处理。</small>
+            <small>表头仅选本页 50 条，翻页清空单页勾选。跨页全选保留选择，每批最多保存 50 条。导入时逐篇读取详情。疑似截断的摘要按缺失处理。</small>
           </>
         )}
         {a.notice}
@@ -279,12 +320,12 @@ function Library({ base, lib, capabilities }: Props & { lib: Row; capabilities: 
                 {r.uid} · {errors[r.reason]}，已保留原文献。
               </p>
             ))}
-            {result.warnings.map((r: Row) => (
+            {!!result.warnings.length && <details><summary>摘要提示（{result.warnings.length}）</summary>{result.warnings.map((r: Row) => (
               <p key={r.uid}>
                 {r.uid} · {r.tags.includes('ABSTRACT_TRUNCATED') ? '摘要疑似截断' : '无摘要'}
                 ，请补充完整原文。
               </p>
-            ))}
+            ))}</details>}
             <a href="#/library">前往文献库核对重复记录</a>　<a href="#/screen">智能筛选</a>
           </>
         )}

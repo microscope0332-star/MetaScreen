@@ -1,3 +1,4 @@
+import {grouping,groupingChoices,direction} from './eligibility.mjs';
 // A card may reference several original checks. Only interchangeable decisions share an answer.
 // Deferrals stay explicit in locked IR so downstream screening can retain human review.
 export function questionReview(ir,source){
@@ -18,7 +19,10 @@ export function questionReview(ir,source){
     cards.push({kind,id:lead.id,ids:members.map(q=>q.id),title:spec.title,example:spec.example??'',
       sources:[...new Set([...(spec.sources??[]),...members.map(q=>q.p)])],choices:spec.choices??[]});
   }
-  for(const card of ir.reviewCards??[])add(card.kind,card);
+  // Decisions with executable choices must retain their exact local choices.
+  for(const card of ir.reviewCards??[]){
+    if(!card.ids.some(id=>byId.get(id)?.text===grouping||/^请人工拆解本段|^该比较条件对所有研究/.test(byId.get(id)?.text??'')))add(card.kind,card);
+  }
   const rulesAt=p=>ir.rules.filter(r=>r.p===p);
   const textAt=p=>source.blocks[p]?.text?.trim()??'';
   const draftCheck=q=>q.text.startsWith('模型候选已退回')||q.text.startsWith('请人工拆解本段')||q.text.startsWith('本段没有对应规则');
@@ -46,6 +50,25 @@ export function questionReview(ir,source){
     if(used.has(q.id)||linked.has(q.id))continue;
     const block=textAt(q.p), rules=rulesAt(q.p);
     const spec={ids:processed.get(q.id)??[q.id],title:q.text,example:'',choices:[]};
+    if(q.text.startsWith('请确认各排除条目相互独立') || q.text.startsWith('请核对逐项纳入要求') ||
+       (ir.method==='trial-eligibility.v1' && /^请核对全文，确认只纳入|^人群、干预、比较和结局限制按原文保留/.test(q.text)
+        && !/\d|年龄|例外|除非|except|unless/i.test(block))){
+      add('note',spec);continue;
+    }
+    if(q.text===grouping){
+      const siblings=ir.rules.filter(r=>r.id.startsWith('list_'+q.p+'_'));
+      add('decision',{...spec,choices:groupingChoices,sources:[q.p,...siblings.map(r=>r.p)],
+        example:'请选择原文中这组条件的关系，选择后将自动更新逻辑树。'});continue;
+    }
+    if(q.text==='样本量阈值适用于哪些设计、组别或亚组？'){
+      spec.choices=['所有研究设计均按总样本量判断','仅适用于紧邻阈值的研究设计','每个纳入分析的组都必须达标'];
+    }
+    if(q.text==='随访期限按个体、均值、中位数还是最短随访判断？')
+      spec.choices=['按中位随访判断','按最短随访判断','按平均随访判断','按个体随访判断'];
+    if(q.text==='请确认例外适用的人群及所需分层证据。'&&/混合年龄/.test(block))
+      spec.choices=['混合人群须单独报告目标年龄组数据','逐篇复核'];
+    if(q.text==='剂量强度不限与方案剂量须报告如何同时适用？')
+      spec.choices=['剂量强度不限，但须报告剂量','逐篇复核'];
     if(draftCheck(q)&&!q.text.startsWith('模型候选已退回')&&/[:：]$/.test(block)&&!/[≥≤<>]|必须|至少|不得|must|at least/i.test(block)){
       add('note',{...spec,title:'这段是列表引导语，条件在后续条目中。'});continue;
     }
@@ -76,8 +99,8 @@ export function questionReview(ir,source){
       spec.choices=['只是背景说明，现有条件已完整']; 
     }else if(q.text==='请人工拆解本段，或确认它仅提供背景信息。'||q.text==='本段没有对应规则，请补录或说明本段用途。'){
       spec.title='这段话应当用来决定论文去留，还是只记录研究信息？';
-      spec.example='如果不符合本段要求就要排除论文，请把要求写入原子条件。';
-      spec.choices=['用作筛选条件','仅作背景或后续提取'];
+      spec.example='选择后自动同步条件方向和逻辑树。';
+      spec.choices=direction(source.blocks[q.p])==='context'?['用作纳入条件','用作排除条件','仅作背景或后续提取']:['用作筛选条件','仅作背景或后续提取'];
     }else if(q.text==='该比较条件对所有研究均为硬性要求吗？'){
       spec.title='没有本段所列对照的研究，其他条件都合格时，可以纳入吗？';
       spec.choices=['可以，比较仅用于后续分析','不可以，纳入必须具备该比较'];
