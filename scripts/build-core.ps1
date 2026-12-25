@@ -3,6 +3,9 @@ $root=Split-Path -Parent $PSScriptRoot
 function Build-MetaScreenModule($dir,$module,$output) {
   Push-Location (Join-Path $root $dir)
   try {
+    Write-Host "Checking $dir"
+    & moon check --target js
+    if ($LASTEXITCODE) { throw "MoonBit check failed in $dir" }
     & moon test --target js
     if ($LASTEXITCODE) { throw 'MoonBit tests failed' }
     & moon build --target js

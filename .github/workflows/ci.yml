@@ -1,0 +1,51 @@
+name: MetaScreen CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metascreen-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: MoonBit and application tests
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+
+      - name: Install pinned MoonBit compiler and standard library
+        shell: pwsh
+        run: |
+          ./scripts/ci/setup-moonbit.ps1 -Destination "$env:RUNNER_TEMP/moonbit"
+          "MOON_HOME=$env:MOON_HOME" >> $env:GITHUB_ENV
+          "$env:MOON_HOME/bin" >> $env:GITHUB_PATH
+
+      - name: Install locked dependencies
+        run: npm.cmd ci --ignore-scripts --no-audit --no-fund
+
+      - name: Check, test and compile both MoonBit modules for JavaScript
+        run: npm.cmd run build:core
+
+      - name: Verify checked-in modules match the compiler output
+        run: git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs scripts/phase_01/rules.generated.mjs
+
+      - name: Type-check and build the web app
+        run: npm.cmd run build
+
+      - name: Run application tests against the rebuilt modules
+        run: npm.cmd test

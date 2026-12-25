@@ -1,5 +1,7 @@
 # MetaScreen · 文献初筛工作台
 
+[![MetaScreen CI](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml)
+
 面向系统综述和 Meta 分析团队的 Windows 桌面应用。导入题录与研究方案，按项目设置纳排标准，在同一窗口完成**题名与摘要初筛、原因标注、人工复核和分组导出**。
 
 **[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.18)　·　[操作手册](docs/USER_MANUAL.md)
@@ -372,6 +374,23 @@ npm.cmd start
 ```
 
 打开 [本地开发工作台](http://127.0.0.1:47832)。修改 MoonBit 后可执行 `npm.cmd run build:core`。桌面打包依赖和自测方法见 [Windows 构建说明](desktop/README.md)。
+
+### 持续集成与本地复现
+
+[GitHub Actions](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml) 在推送、向 main 提交拉取请求或手动运行时检查代码。Windows 环境使用 Node.js 24.18.0 和 MoonBit 编译器 `1.0.0-rc1+3c0520448`。CI 会校验编译器和标准库压缩包的 SHA-256。测试使用合成题录、临时数据库和模拟模型，无需配置 API 密钥。
+
+在仓库根目录使用 PowerShell 7 复现。第一行将工具链解压到新的临时目录，只调整当前会话环境。已有相同版本时可以跳过。
+
+```powershell
+./scripts/ci/setup-moonbit.ps1 -Destination (Join-Path $env:TEMP ("metascreen-moon-" + [guid]::NewGuid()))
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd run build:core
+git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs scripts/phase_01/rules.generated.mjs
+npm.cmd run build
+npm.cmd test
+```
+
+`build:core` 对 `scripts/phase_01/moon` 和 `packages/moonbit-core/moon` 分别执行 `moon check`、`moon test` 和 `moon build`，目标平台为 JavaScript。应用测试使用刚刚编译的模块。若产物比较出现差异，请检查编译器版本和源码修改，确认无误后将对应生成文件和源码一起提交。桌面 EXE 的打包与图形界面自测另见 [Windows 构建说明](desktop/README.md)。
 
 ## 使用边界与反馈
 
