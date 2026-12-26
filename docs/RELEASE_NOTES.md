@@ -1,12 +1,10 @@
-# MetaScreen 0.9.0-rc.18 · Windows 桌面预览
+# MetaScreen 0.9.0-rc.19 · Windows 桌面预览
 
-**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.18/docs/USER_MANUAL.md)
+**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.19/MetaScreen-0.9.0-rc.19-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.19/MetaScreen-0.9.0-rc.19-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.19/docs/USER_MANUAL.md)
 
-**新建在线任务默认上限为 18,000 次调用、30,000,000 tokens。** 小样本可切换到 10 次、60,000 tokens。旧任务保留原预算，可在续跑前点「填入大批量预算」。
+本版集成 Phase 11 筛选引擎，保留原有纳排标准、题摘要筛选模式、预算确认及人工改判流程。项目源码采用 Apache-2.0，第三方依赖仍按各自许可证分发。
 
-本机默认累计上限保留 6,000,000 tokens。余额不足时显示差额，用户勾选并确认后才会提高。提高后的上限跨项目共享，重启后仍然生效。请核对实际费用。[查看大批量操作截图和计算示例](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.18/docs/USER_MANUAL.md#large-budget)
-
-使用 6,000 条合成题录、每次 4,000 tokens 的模拟 API 完成连续测试，全部处理完成，无暂停和失败。真实任务仍受用量、并行任务与服务商余额等因素影响。
+开发者可用 `moon add microscope0332-star/metascreen@0.1.0` 安装独立规则库。桌面用户无需单独安装。详见 [API 示例](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.19/packages/moonbit-core/moon/README.mbt.md) 和 [公开题录回归对照](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.19/docs/PHASE_11.md)。
 
 [图文使用教程](https://github.com/microscope0332-star/MetaScreen/blob/main/docs/USER_MANUAL.md) · [六条合成题录](https://github.com/microscope0332-star/MetaScreen/blob/main/examples/screening-demo.ris)
 
@@ -24,4 +22,4 @@
 
 **使用前请注意**　需要 .NET Framework 4.8 和 [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。此预览版本未做代码签名。旧 ZIP 工作目录不会自动迁移，请保留原库和备份。直接模式可能误排，应抽查自动排除的研究。
 
-![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.18/docs/images/library.png)
+![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.19/docs/images/library.png)

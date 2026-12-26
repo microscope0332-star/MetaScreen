@@ -14,6 +14,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  standalone:
+    name: Native MoonBit library and demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and exercise the standalone package without Node
+        shell: bash
+        working-directory: packages/moonbit-core/moon
+        run: |
+          set -euo pipefail
+          export MOON_HOME="$RUNNER_TEMP/moon"
+          export PATH="$MOON_HOME/bin:$PATH"
+          version='1.0.0-rc1%2B3c0520448'
+          base=https://cli.moonbitlang.com
+          mkdir -p "$MOON_HOME"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 "$base/binaries/$version/moonbit-linux-x86_64.tar.gz" -o compiler.tgz
+          curl -fsSL --retry 3 "$base/cores/core-$version.zip" -o core.zip
+          echo '113527a9037fe12e463e6ac1e7698116bf703730243096328e4ac7e2774307c0  compiler.tgz' | sha256sum -c -
+          echo '77e1b9c73a9aba7bfa7a5c06687ba7ab2335305c8328e168bdc25d9f6237a08c  core.zip' | sha256sum -c -
+          tar -xzf compiler.tgz -C "$MOON_HOME"
+          chmod +x "$MOON_HOME"/bin/moon*
+          unzip -qo core.zip -d "$MOON_HOME/lib"
+          (cd "$MOON_HOME/lib/core" && moon bundle --warn-list -a --target native)
+          cd "$GITHUB_WORKSPACE/packages/moonbit-core/moon"
+          moon check --target native
+          moon test --target native
+          moon build --target native
+          moon run cmd/demo --target native > "$RUNNER_TEMP/result"
+          printf 'KEEP\nREVIEW_REQUIRED\nEXCLUDE_SUGGESTED\n' | diff -u - "$RUNNER_TEMP/result"
+
   verify:
     name: MoonBit and application tests
     runs-on: windows-2025
@@ -43,6 +77,15 @@ jobs:
 
       - name: Verify checked-in modules match the compiler output
         run: git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs packages/moonbit-core/triage.generated.mjs scripts/phase_01/rules.generated.mjs
+
+      - name: Verify Wasm tests and independent archive consumer
+        shell: pwsh
+        run: |
+          Push-Location packages/moonbit-core/moon
+          moon test --target wasm-gc
+          if ($LASTEXITCODE) { throw 'Wasm tests failed' }
+          Pop-Location
+          ./scripts/check-engine.ps1
 
       - name: Check MoonBit share of screening code
         run: node scripts/measure-core.mjs

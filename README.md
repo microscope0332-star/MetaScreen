@@ -4,9 +4,17 @@
 
 面向系统综述和 Meta 分析团队的 Windows 桌面应用。导入题录与研究方案，按项目设置纳排标准，在同一窗口完成**题名与摘要初筛、原因标注、人工复核和分组导出**。
 
-**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.18)　·　[操作手册](docs/USER_MANUAL.md)
+**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.19/MetaScreen-0.9.0-rc.19-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.19/MetaScreen-0.9.0-rc.19-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.19)　·　[操作手册](docs/USER_MANUAL.md)
 
-**0.9.0-rc.18 · 研究预览**　新建在线任务默认允许 18,000 次调用、30,000,000 tokens。本机累计上限默认 6,000,000 tokens，可在启动前勾选并确认提高。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+**0.9.0-rc.19 · 研究预览**　新建在线任务默认允许 18,000 次调用、30,000,000 tokens。本机累计上限默认 6,000,000 tokens，可在启动前勾选并确认提高。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+
+## 在 MoonBit 中使用筛选引擎
+
+[Mooncakes 软件包](https://mooncakes.io/docs/microscope0332-star/metascreen) · [API 和完整示例](packages/moonbit-core/moon/README.mbt.md) · [Phase 11 架构与公开题录对照](docs/PHASE_11.md) · [Apache-2.0](LICENSE.txt)
+
+在已有 MoonBit 项目执行 `moon add microscope0332-star/metascreen@0.1.0`。独立库接受带出处的结构化事实，支持三值逻辑、条件矛盾检查、剂量单位换算、分阶段判断和可追溯理由。若从源码运行示例，进入 `packages/moonbit-core/moon` 并执行 `moon run cmd/demo --target wasm-gc`，预期依次显示 `KEEP`、`REVIEW_REQUIRED`、`EXCLUDE_SUGGESTED`。
+
+桌面用户直接下载上方 EXE 即可。工作台另含文件导入、题摘要医学语义处理、模型调用与人工复核界面。
 
 ## 从这里开始
 
@@ -43,7 +51,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ## 首次使用
 
-1. 下载上方的 `MetaScreen-0.9.0-rc.18-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
+1. 下载上方的 `MetaScreen-0.9.0-rc.19-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
 2. 在「项目概览」输入项目名称并创建项目。每个项目单独保存题录、标准版本、标签和筛选记录。
 3. 打开「纳排标准」，导入 DOCX、TXT 或 Markdown。核对规则来源、适用阶段、单位、阈值和例外，处理歧义并锁定版本。
 4. 在「文献库 → 导入文献」选择 RIS、BibTeX、PubMed XML、CSV 或 TSV。检查重复组后，选择全部、指定批次或勾选的题录。
@@ -82,7 +90,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ### 可以核对的结果
 
-在 0.9.0-rc.18 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
+在 0.9.0-rc.19 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
 
 第三条的摘要明确写出回顾性查阅病历，与本练习的设计限制冲突。末条只有题名，无法确认研究设计。其余未决题录中也包含人眼容易判断的综述和试验，说明离线规则只能覆盖部分表述。这个例子用于验证操作流程，不能推算真实项目的筛选准确率。页面顶部的文献库截图使用另一组合成数据和模拟回复，两组数字不同。
 
@@ -352,10 +360,10 @@ MetaScreen 先匹配当前项目启用的本地排除标签。得到明确结果
 
 **如何校验下载的 EXE？**
 
-在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.18/MetaScreen-0.9.0-rc.18-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
+在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.19/MetaScreen-0.9.0-rc.19-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
 
 ```powershell
-Get-FileHash .\MetaScreen-0.9.0-rc.18-win-x64.exe -Algorithm SHA256
+Get-FileHash .\MetaScreen-0.9.0-rc.19-win-x64.exe -Algorithm SHA256
 ```
 
 ## 开发与测试
@@ -387,6 +395,7 @@ npm.cmd start
 ./scripts/ci/setup-moonbit.ps1 -Destination (Join-Path $env:TEMP ("metascreen-moon-" + [guid]::NewGuid()))
 npm.cmd ci --ignore-scripts --no-audit --no-fund
 npm.cmd run build:core
+pwsh -NoProfile -File scripts/check-engine.ps1
 node scripts/measure-core.mjs
 git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs packages/moonbit-core/triage.generated.mjs scripts/phase_01/rules.generated.mjs
 npm.cmd run build
@@ -405,4 +414,4 @@ MetaScreen 用于文献管理与研究初筛。它无法替代全文资格判断
 
 MetaScreen is a Windows desktop workbench for title and abstract screening in systematic reviews. It supports versioned eligibility criteria, project-specific exclusion labels, optional model calls, evidence highlighting, manual overrides and RIS/CSV/JSON exports. The interface is in Chinese. Direct model exclusion can miss eligible studies. Audit exclusions before relying on them. Full-text eligibility remains a separate research task.
 
-[操作手册](docs/USER_MANUAL.md) · [已知限制](docs/LIMITATIONS.md) · [更新记录](CHANGELOG.md) · [安全与隐私](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [版权说明](LICENSE.txt)
+[操作手册](docs/USER_MANUAL.md) · [已知限制](docs/LIMITATIONS.md) · [更新记录](CHANGELOG.md) · [安全与隐私](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [Apache-2.0 许可证](LICENSE.txt)

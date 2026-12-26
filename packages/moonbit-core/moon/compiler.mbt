@@ -207,35 +207,7 @@ pub fn compile(
   let codes : Map[String, Int32] = Map([])
   for raw in ir.rules {
     let r = read_rule(raw, scopes, cases)
-    if !valid_id(r.id) || ids.contains(r.id) {
-      reject("invalid_rule_id", r.id)
-    }
-    if !valid_id(r.reasonCode) || codes.contains(r.reasonCode) {
-      reject("invalid_reason_code", r.id)
-    }
-    if ![
-        "age", "dose", "count", "duration", "proportion", "concept", "design", "language",
-        "publication", "subgroup", "reporting", "other",
-      ].contains(r.field) ||
-      !["include", "exclude", "context"].contains(r.direction) ||
-      !["deterministic", "hybrid", "semantic"].contains(r.mode) ||
-      !["abstract", "fulltext", "cross_record", "extraction"].contains(r.stage) {
-      reject("invalid_rule_field", r.id)
-    }
-    if r.required &&
-      (
-        r.direction == "context" ||
-        r.stage == "cross_record" ||
-        r.stage == "extraction"
-      ) {
-      reject("invalid_required_rule", r.id)
-    }
-    if !legal_predicate(r) {
-      reject("invalid_operator_value_unit_or_scope", r.id)
-    }
-    ids[r.id] = rules.length()
-    codes[r.reasonCode] = rules.length()
-    rules.push(r)
+    register_rule(r, rules, ids, codes)
   }
   for id, _ in scopes {
     if !ids.contains(id) {
@@ -247,8 +219,57 @@ pub fn compile(
       reject("unknown_review_rule", id)
     }
   }
+  finish_program(rules, ids, codes, ir.tags, ir.tree)
+}
+
+///|
+fn register_rule(
+  r : AtomicCriterion,
+  rules : Array[AtomicCriterion],
+  ids : Map[String, Int32],
+  codes : Map[String, Int32],
+) -> Unit raise CompileError {
+  if !valid_id(r.id) || ids.contains(r.id) {
+    reject("invalid_rule_id", r.id)
+  }
+  if !valid_id(r.reasonCode) || codes.contains(r.reasonCode) {
+    reject("invalid_reason_code", r.id)
+  }
+  if ![
+      "age", "dose", "count", "duration", "proportion", "concept", "design", "language",
+      "publication", "subgroup", "reporting", "other",
+    ].contains(r.field) ||
+    !["include", "exclude", "context"].contains(r.direction) ||
+    !["deterministic", "hybrid", "semantic"].contains(r.mode) ||
+    !["abstract", "fulltext", "cross_record", "extraction"].contains(r.stage) {
+    reject("invalid_rule_field", r.id)
+  }
+  if r.required &&
+    (
+      r.direction == "context" ||
+      r.stage == "cross_record" ||
+      r.stage == "extraction"
+    ) {
+    reject("invalid_required_rule", r.id)
+  }
+  if !legal_predicate(r) {
+    reject("invalid_operator_value_unit_or_scope", r.id)
+  }
+  ids[r.id] = rules.length()
+  codes[r.reasonCode] = rules.length()
+  rules.push(r)
+}
+
+///|
+fn finish_program(
+  rules : Array[AtomicCriterion],
+  ids : Map[String, Int32],
+  codes : Map[String, Int32],
+  labels : Array[Tag],
+  expression : Json,
+) -> Program raise CompileError {
   let tags : Map[String, Tag] = Map([])
-  for t in ir.tags {
+  for t in labels {
     if tags.contains(t.reasonCode) ||
       !valid_id(t.reasonCode) ||
       !["enabled", "disabled", "suggested"].contains(t.status) ||
@@ -274,7 +295,7 @@ pub fn compile(
     tags[t.reasonCode] = t
   }
   let seen : Map[Int32, Bool] = Map([])
-  let tree = build_tree(ir.tree, rules, ids, seen, Ref(2048), 0, false)
+  let tree = build_tree(expression, rules, ids, seen, Ref(2048), 0, false)
   for i, r in rules {
     if r.required && !seen.contains(i) {
       reject("missing_required_rule", r.id)

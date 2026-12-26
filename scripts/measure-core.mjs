@@ -15,7 +15,7 @@ const infrastructure = new Set([
 const engine = path => !infrastructure.has(path) && !/^packages\/(database|noteexpress-adapter)\//.test(path);
 const paths = execFileSync('git',['ls-files','-z','--','apps/server','packages','scripts/phase_01'],
   {encoding:'utf8'}).split('\0').filter(p => /\.(mbt|[cm]?js|tsx?)$/.test(p)
-    && !artifacts.has(p) && !/_(wb)?test\.mbt$|\.test\.[cm]?js$/.test(p));
+    && !p.includes("/cmd/demo/") && !artifacts.has(p) && !/_(wb)?test\.mbt$|\.test\.[cm]?js$/.test(p));
 const files = paths.map(path => {
   const moon = extname(path)==='.mbt';
   const result = {path, moonBytes:0, otherBytes:0, moonLines:0, otherLines:0};

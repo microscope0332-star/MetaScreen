@@ -96,23 +96,31 @@ pub fn run_screening(compiled : Compiled, input : String) -> String {
       raise Invalid({ code: "invalid_program", path: "$", })
     }
     let request : EvaluationRequest = @json.from_json(read(input))
-    if !["abstract", "fulltext"].contains(request.stage) ||
-      request.facts.length() > 2048 {
+    let stage = match request.stage {
+      "abstract" => TitleAbstract
+      "fulltext" => FullText
+      _ => raise Invalid({ code: "invalid_evaluation_input", path: "$", })
+    }
+    if request.facts.length() > 2048 {
       reject("invalid_evaluation_input", "$")
     }
     let errors : Array[ValidationError] = []
     if request.hybrid is Some(data) {
       check_hybrid(program, data, request.facts, errors)
     }
-    let decision = decide(
+    let decision = decide_at(
       program,
       request.facts.map(WireFact::decode),
-      request.stage,
+      stage,
       request.evidenceInvalid || !errors.is_empty(),
       hybrid_reviews?=request.hybrid.map(fn(h) { h.reviews }),
       initial?=request.hybrid.bind(fn(h) { h.initial }),
     )
-    { "ok": true, "decision": @json.to_json(decision), "issues": @json.to_json(errors) }
+    {
+      "ok": true,
+      "decision": @json.to_json(decision),
+      "issues": @json.to_json(errors),
+    }
   } catch {
     Invalid(issue) => { "ok": false, "errors": [@json.to_json(issue)] }
     _ => { "ok": false, "errors": [{ "code": "invalid_input", "path": "$" }] }
