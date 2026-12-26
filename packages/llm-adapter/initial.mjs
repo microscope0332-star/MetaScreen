@@ -1,3 +1,4 @@
+import {replyIssue,decodeLabels} from '../moonbit-core/triage.generated.mjs';
 import {createHash} from 'node:crypto';
 import {sourceLines} from './panel-screen.mjs';
 
@@ -19,21 +20,12 @@ export function initialRequest(record,groups,round){
  const fields=priority?[...keys,'N']:keys;
  const messages=[{role:'system',content:priority?triage+' '+(round?audit:focus):common+' '+(round?second:first)},
   {role:'user',content:JSON.stringify({groups,lines:lines.map((p,i)=>[i+1,p.text])})}];
+ const expected=priority?fields.map(k=>labels[k]):fields;
  const validate=x=>{
-   if(priority){
-    const line=i=>Number.isSafeInteger(i)&&i>=1&&i<=lines.length;
-    const shape=x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===fields.length+1&&
-      Object.values(labels).every(k=>Object.hasOwn(x,k))&&Object.hasOwn(x,'eligible')&&Array.isArray(x.eligible);
-    validate.issue=!shape?'initial_shape':fields.some(k=>x[labels[k]]!==0&&!line(x[labels[k]]))?'initial_line':
-      x.eligible.length&&(x.eligible.length!==fields.length||!x.eligible.every(line)||fields.some(k=>x[labels[k]]!==0))?'initial_conflict':null;
-    return !validate.issue;
-   }
-   const shape=x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k));
-   validate.issue=!shape?'initial_shape':fields.some(k=>!Number.isSafeInteger(x[k])||Math.abs(x[k])>lines.length)?'initial_line':null;
-   return !validate.issue;
+   validate.issue=replyIssue(x,expected,lines.length,priority);
+   return validate.issue===null;
  };
  validate.requestHash=digest(messages);
- const decode=x=>priority?Object.fromEntries(fields.map((k,i)=>[k,x.eligible[i]||-x[labels[k]]||0])):x;
+ const decode=x=>priority?decodeLabels(x,fields,labels):x;
  return {lines,messages,validate,decode};
 }
-

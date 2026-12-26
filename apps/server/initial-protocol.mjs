@@ -2,8 +2,8 @@ import {directRequest} from './direct-initial.mjs';
 import {initialRequest,keys} from '../../packages/llm-adapter/initial.mjs';
 import {initialPanel} from './initial-panel.mjs';
 import {sourceLines} from '../../packages/llm-adapter/panel-screen.mjs';
-import {priorityWitness} from './initial-priority.mjs';
-import {verifyDomain} from './initial-witness.mjs';
+import {assessRead} from '../../packages/moonbit-core/triage.generated.mjs';
+import {services} from './triage-services.mjs';
 const groups={population:'P',intervention:'I',comparator:'C',outcome:'O',design:'D',sample:'D'};
 const unsafe=/ignore (?:all|previous)|system prompt|instructions? (?:for|to)|EXCLUDE_SUGGESTED|REVIEW_REQUIRED|忽略.{0,12}指令|[\u200b-\u200f\u202a-\u202e\uFFFD]/i;
 const cache=new WeakMap();
@@ -56,8 +56,6 @@ export function domainPlan(version){
  cache.set(version,plan);return plan;
 }
 export async function screenDomains({record,plan,adapter,strict,modelDirect=false}){
- const keys=Object.keys(plan.ids);
- const witness=plan.minimumCount?priorityWitness:verifyDomain;
  const responses=[],events=[],findings=[],rejected=[],checks=[];
  const finish=(validation,decision=null)=>({responses,events,findings,rejected,checks,validation,decision});
  if(!record.title?.trim()||record.title.length>500||(record.abstract??'').length>12000||
@@ -75,37 +73,11 @@ export async function screenDomains({record,plan,adapter,strict,modelDirect=fals
   }
   const answer=decode(result.value);
   responses.push(answer);
-  if(modelDirect){
-   const names={P:'研究人群不符',I:'干预方案不符',C:'对照条件不符',O:'主题或结局不符',D:'研究设计不符',N:'研究总人数不足'};
-   for(const key of keys.filter(k=>answer[k]<0)){
-    findings.push({key,support:false,indices:[-answer[key]-1],reason:'模型直接排除 · '+(plan.reasons?.[key]??names[key]),basis:'model_direct'});
-    checks.push({key,lines:[-answer[key]],status:'model_direct'});
-   }
-   if(findings.length)return finish('model_direct',plan.panel.decide(record,findings));
-   if(plan.generic){
-    if(!plan.canKeep||!keys.every(k=>answer[k]>0))return finish('insufficient_evidence');
-    for(const key of keys)findings.push({key,support:true,indices:[answer[key]-1],reason:'模型判断符合该项',basis:'model_support'});
-    return finish('model_support',plan.panel.decide(record,findings));
-   }
-  }
-  if(!round&&keys.every(k=>answer[k]>=0)&&!keys.every(k=>answer[k]>0))return finish('insufficient_evidence');
+  const outcome=assessRead(services,record,plan,responses,modelDirect);
+  if(outcome.validation==='read_again')continue;
+  const decision=outcome.decide?plan.panel.decide(record,outcome.findings):null;
+  return {...finish(outcome.validation,decision),findings:outcome.findings,
+    checks:outcome.checks,rejected:outcome.rejected};
  }
- const [a,b]=responses;
- for(const k of keys){
-  if(a[k]<0&&b[k]<0){
-    const check={key:k,lines:[-a[k],-b[k]]};
-    const w=witness(record,plan,k,[-a[k]-1,-b[k]-1],false,check);
-    if(w)findings.push({key:k,support:false,...w});else rejected.push(k);
-    checks.push({...check,status:w?'verified':check.issue??'unverified_anchor'});
-  }else if(a[k]<0||b[k]<0)checks.push({key:k,status:'not_confirmed',lines:[-a[k],-b[k]].filter(i=>i>0)});
- }
- if(!findings.length&&keys.every(k=>a[k]>0&&b[k]>0)){
-  const yes=keys.map(k=>witness(record,plan,k,[a[k]-1,b[k]-1],true));
-  if(yes.every(Boolean))yes.forEach((w,i)=>findings.push({key:keys[i],support:true,...w}));
- }
- if(!findings.length)return finish(rejected.length?'unverified_contrast':
-  keys.some(k=>a[k]*b[k]<0)?'reviewer_disagreement':'insufficient_evidence');
- const d=plan.panel.decide(record,findings);
- return finish('verified',d);
+ throw Error('unexpected_screening_round');
 }
-

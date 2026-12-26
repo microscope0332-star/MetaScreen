@@ -360,7 +360,9 @@ Get-FileHash .\MetaScreen-0.9.0-rc.18-win-x64.exe -Algorithm SHA256
 
 ## 开发与测试
 
-桌面外壳采用 C#、WinForms 和 WebView2，界面使用 React 与 TypeScript。本地服务基于 Node.js、Fastify 和 SQLite，规则引擎使用 MoonBit 编译为 JavaScript。仓库附带编译后的规则模块。
+桌面外壳采用 C#、WinForms 和 WebView2，界面使用 React 与 TypeScript。本地服务基于 Node.js、Fastify 和 SQLite，规则编译、三值逻辑、医学证据判断和复核分流使用 MoonBit 实现，编译为 JavaScript 随应用运行。仓库附带编译产物。
+
+[Phase 10 的迁移与回归验证](docs/PHASE_10.md)列出了各模块的职责、代码统计范围和复现步骤。按去空白源码字节统计，MoonBit 在筛选核心中的占比从 7.84% 提升到 64.15%。640 组合成用例逐条核对了迁移前后的筛选结果与依据。该比较只检验行为一致性，不能据此估计临床召回率。
 
 从源码运行 Web 版需 Node.js 24.18 至 24.x，DOCX 读取使用 PowerShell 7。桌面版使用内置 DOCX 读取组件。
 
@@ -385,12 +387,13 @@ npm.cmd start
 ./scripts/ci/setup-moonbit.ps1 -Destination (Join-Path $env:TEMP ("metascreen-moon-" + [guid]::NewGuid()))
 npm.cmd ci --ignore-scripts --no-audit --no-fund
 npm.cmd run build:core
-git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs scripts/phase_01/rules.generated.mjs
+node scripts/measure-core.mjs
+git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs packages/moonbit-core/triage.generated.mjs scripts/phase_01/rules.generated.mjs
 npm.cmd run build
 npm.cmd test
 ```
 
-`build:core` 对 `scripts/phase_01/moon` 和 `packages/moonbit-core/moon` 分别执行 `moon check`、`moon test` 和 `moon build`，目标平台为 JavaScript。应用测试使用刚刚编译的模块。若产物比较出现差异，请检查编译器版本和源码修改，确认无误后将对应生成文件和源码一起提交。桌面 EXE 的打包与图形界面自测另见 [Windows 构建说明](desktop/README.md)。
+`build:core` 对 `scripts/phase_01/moon`、 `packages/moonbit-core/moon` 和 `packages/moonbit-core/triage` 分别执行 `moon check`、`moon test` 和 `moon build`，目标平台为 JavaScript。应用测试使用刚刚编译的模块。若产物比较出现差异，请检查编译器版本和源码修改，确认无误后将对应生成文件和源码一起提交。桌面 EXE 的打包与图形界面自测另见 [Windows 构建说明](desktop/README.md)。
 
 ## 使用边界与反馈
 

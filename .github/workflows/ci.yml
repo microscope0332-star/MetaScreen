@@ -38,11 +38,14 @@ jobs:
       - name: Install locked dependencies
         run: npm.cmd ci --ignore-scripts --no-audit --no-fund
 
-      - name: Check, test and compile both MoonBit modules for JavaScript
+      - name: Check, test and compile all three MoonBit modules for JavaScript
         run: npm.cmd run build:core
 
       - name: Verify checked-in modules match the compiler output
-        run: git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs scripts/phase_01/rules.generated.mjs
+        run: git diff --exit-code --stat -- packages/moonbit-core/screening.generated.mjs packages/moonbit-core/triage.generated.mjs scripts/phase_01/rules.generated.mjs
+
+      - name: Check MoonBit share of screening code
+        run: node scripts/measure-core.mjs
 
       - name: Type-check and build the web app
         run: npm.cmd run build

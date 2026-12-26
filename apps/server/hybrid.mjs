@@ -1,3 +1,4 @@
+import {reviewQueue} from '../../packages/moonbit-core/triage.generated.mjs';
 import {domainPlan,screenDomains} from './initial-protocol.mjs';
 import {priorityPlan,localLabels} from './initial-priority.mjs';
 import {initialVersion,priorityVersion} from '../../packages/llm-adapter/initial.mjs';
@@ -310,17 +311,7 @@ export async function screenOne({version,scopes,record,adapter,exclusionOnly,ini
     }
   }
   // A failed witness for one domain must not mask opposite verdicts in another.
-  const [firstRead,secondRead]=route?.responses??[];
-  const disagreement=Boolean(secondRead&&Object.keys(firstRead).some(k=>firstRead[k]*secondRead[k]<0));
-  const triage=initial?{
-    disagreement,
-    action:decision.status==='EXCLUDE_SUGGESTED'?'exclude':decision.status==='KEEP'?'fulltext':
-      (['insufficient_evidence','unverified_contrast','no_explicit_exclusion','possible_eligibility'].includes(clinical?.validation)||
-        skip==='fulltext_required'||skip==='missing_abstract')&&!disagreement&&!decision.evidenceErrors.length&&
-       !decision.reviewReasons.some(x=>/conflicting_facts|unparseable_fact|untrusted/.test(x))?'fulltext':'review',
-    pending:version.ir.rules.filter(r=>r.required&&r.stage==='fulltext').map(r=>r.id),
-    crossRecord:version.ir.rules.filter(r=>r.stage==='cross_record').map(r=>r.id)
-  }:null;
+  const triage=initial ? reviewQueue(decision,clinical?.validation,skip,version.ir.rules,route?.responses??[]) : null;
   const positions=record.abstractMap?decision.evidence.filter(e=>e.match && e.span.field==='abstract')
     .map(({span:s})=>({id:s.id,original:originalSpans(record,s.start,s.end)})):[];
   const usage=events.reduce((sum,e)=>{

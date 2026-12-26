@@ -13,7 +13,7 @@
   "scripts": {
     "build": "npm run build -w @metascreen/web",
     "start": "node --env-file-if-exists=.env apps/server/main.mjs",
-    "test": "node --test tests/phase_09/*.test.mjs",
+    "test": "node --test tests/phase_09/*.test.mjs tests/phase_10/*.test.mjs",
     "build:desktop": "python desktop/build.py",
     "build:core": "pwsh -NoProfile -File scripts/build-core.ps1"
   },

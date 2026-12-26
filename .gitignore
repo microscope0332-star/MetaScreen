@@ -32,3 +32,4 @@ __pycache__/
 *.jsonl
 .DS_Store
 Thumbs.db
+packages/moonbit-core/triage/pkg.generated.mbti
