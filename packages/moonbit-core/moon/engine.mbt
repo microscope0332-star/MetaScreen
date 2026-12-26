@@ -12,12 +12,12 @@ fn check(
 }
 
 ///|
-fn deferred(r : AtomicCriterion, stage : String) -> String? {
+fn deferred(r : AtomicCriterion, stage : Stage) -> String? {
   if r.stage == "cross_record" {
     Some("cross_record")
   } else if r.stage == "extraction" {
     Some("extraction")
-  } else if r.stage == "fulltext" && stage == "abstract" {
+  } else if r.stage == "fulltext" && stage is TitleAbstract {
     Some("fulltext_deferred")
   } else {
     None
@@ -106,14 +106,23 @@ pub fn evaluate_atom(
   facts : Array[LiteratureFact],
   stage : String,
 ) -> CriterionEvaluation {
-  evaluate_with_context(r, facts, stage, [])
+  evaluate_with_context(
+    r,
+    facts,
+    if stage == "abstract" {
+      TitleAbstract
+    } else {
+      FullText
+    },
+    [],
+  )
 }
 
 ///|
 fn evaluate_with_context(
   r : AtomicCriterion,
   facts : Array[LiteratureFact],
-  stage : String,
+  stage : Stage,
   observations : Array[LiteratureFact],
 ) -> CriterionEvaluation {
   if deferred(r, stage) is Some(reason) {
@@ -268,7 +277,20 @@ pub fn decide(
   stage : String,
   evidence_invalid : Bool,
   hybrid_reviews? : Array[String],
-  initial? : Bool = false,
+  initial~ : Bool = false,
+) -> ScreeningDecision {
+  let phase = if stage == "abstract" { TitleAbstract } else { FullText }
+  decide_at(p, facts, phase, evidence_invalid, hybrid_reviews?, initial~)
+}
+
+///|
+fn decide_at(
+  p : Program,
+  facts : Array[LiteratureFact],
+  stage : Stage,
+  evidence_invalid : Bool,
+  hybrid_reviews? : Array[String],
+  initial~ : Bool = false,
 ) -> ScreeningDecision {
   let by_id : Map[String, Array[LiteratureFact]] = Map([])
   for f in facts {
@@ -315,7 +337,7 @@ pub fn decide(
     }
     if !initial && overall_truth != False {
       for r in p.rules {
-        if r.required && r.stage == "fulltext" && stage == "abstract" {
+        if r.required && r.stage == "fulltext" && stage is TitleAbstract {
           review.push(r.id + ":fulltext_required")
         }
       }
@@ -343,18 +365,18 @@ pub fn decide(
     for i, r in p.rules {
       let e = evaluations[i]
       let reason = r.id + ":" + e.reason
-      if r.required && e.truth == Unknown && !(initial && e.reason == "fulltext_deferred") && !review.contains(reason) {
+      if r.required &&
+        e.truth == Unknown &&
+        !(initial && e.reason == "fulltext_deferred") &&
+        !review.contains(reason) {
         review.push(reason)
       }
     }
   }
   let reasons : Array[(Int32, String)] = []
   let reasonCodes : Map[String, String] = Map([])
-  let status = if unresolved || overall_truth == Unknown {
-    "REVIEW_REQUIRED"
-  } else if overall_truth == True {
-    "KEEP"
-  } else {
+  let verdict = classify(overall_truth, unresolved)
+  if verdict is Exclude {
     let ids : Map[Int32, Bool] = Map([])
     failed_leaves(p.tree, false, evaluations, ids)
     for i, _ in ids {
@@ -375,7 +397,6 @@ pub fn decide(
         a.0.compare(b.0)
       }
     })
-    "EXCLUDE_SUGGESTED"
   }
   let primaryReason = if reasons.is_empty() { None } else { Some(reasons[0].1) }
   let secondaryReasons = []
@@ -385,7 +406,7 @@ pub fn decide(
     }
   }
   {
-    status,
+    status: verdict.code(),
     truth: overall_truth,
     reasonCodes,
     primaryReason,

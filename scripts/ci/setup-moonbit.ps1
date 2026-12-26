@@ -28,6 +28,8 @@ try {
   if ($LASTEXITCODE) { throw 'MoonBit version check failed' }
   moon bundle --warn-list -a --target js
   if ($LASTEXITCODE) { throw 'MoonBit core bundle failed' }
+  moon bundle --warn-list -a --target wasm-gc
+  if ($LASTEXITCODE) { throw 'Wasm core bundle failed' }
 } finally {
   Pop-Location
 }

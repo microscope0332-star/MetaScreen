@@ -57,7 +57,7 @@ files={}
 for pattern in ['apps/server/*.mjs','apps/web/dist/index.html','apps/web/dist/assets/*.js','apps/web/dist/assets/*.css',
  'config/runtime.mjs','packages/*/*.mjs','packages/*/*.json','packages/database/migrations/*.sql',
  'prompts/*.md','scripts/phase_01/deepseek.mjs',
- 'scripts/phase_01/bibliography.mjs','scripts/phase_01/rules.generated.mjs','LICENSE.txt','THIRD_PARTY_NOTICES.md',
+ 'scripts/phase_01/bibliography.mjs','scripts/phase_01/rules.generated.mjs','LICENSE.txt','NOTICE','THIRD_PARTY_NOTICES.md',
  'licenses/*.txt','docs/USER_MANUAL.md','docs/LIMITATIONS.md']:
     for p in sorted(root.glob(pattern)):
         name=p.relative_to(root).as_posix()

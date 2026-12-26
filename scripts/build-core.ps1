@@ -14,5 +14,5 @@ function Build-MetaScreenModule($dir,$module,$output) {
   } finally { Pop-Location }
 }
 Build-MetaScreenModule 'scripts/phase_01/moon' 'phase01' 'scripts/phase_01/rules.generated.mjs'
-Build-MetaScreenModule 'packages/moonbit-core/moon' 'screening' 'packages/moonbit-core/screening.generated.mjs'
+Build-MetaScreenModule 'packages/moonbit-core/moon' 'metascreen' 'packages/moonbit-core/screening.generated.mjs'
 Build-MetaScreenModule 'packages/moonbit-core/triage' 'triage' 'packages/moonbit-core/triage.generated.mjs'

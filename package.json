@@ -1,6 +1,6 @@
 {
   "name": "metascreen",
-  "version": "0.9.0-rc.18",
+  "version": "0.9.0-rc.19",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -21,5 +21,5 @@
     "playwright-core": "1.65.2"
   },
   "description": "Local research workbench for title and abstract screening",
-  "license": "UNLICENSED"
+  "license": "Apache-2.0"
 }
