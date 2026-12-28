@@ -33,10 +33,16 @@ try {
     demo = 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'
     duplicates = 'RELATED_REPORT'
   }
+  # A checkout may give both main.mbt files identical timestamps. Keep
+  # independent package paths so the incremental compiler never reuses a
+  # different example's executable when switching between entry points.
   foreach($example in $examples.Keys){
-    Copy-Item "$src/cmd/$example/moon.pkg","$src/cmd/$example/main.mbt" -Destination . -Force
+    $destination = New-Item -ItemType Directory -Path (Join-Path $client.FullName $example)
+    Copy-Item "$src/cmd/$example/moon.pkg","$src/cmd/$example/main.mbt" -Destination $destination.FullName
+  }
+  foreach($example in $examples.Keys){
     foreach($backend in 'js','wasm-gc','wasm'){
-      $output=moon run . --target $backend
+      $output=moon run "./$example" --target $backend
       if($LASTEXITCODE -or ($output -join ',') -ne $examples[$example]){
         throw "Unexpected $backend $example result $output"
       }
