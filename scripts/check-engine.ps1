@@ -29,12 +29,18 @@ try {
   } else {
     "import { ""$module@$version"" }" | Add-Content -Encoding utf8 moon.mod
   }
-  Copy-Item "$src/cmd/demo/moon.pkg","$src/cmd/demo/main.mbt" -Destination .
-  foreach($backend in 'js','wasm-gc','wasm'){
-    $output=moon run . --target $backend
-    if($LASTEXITCODE -or ($output -join ',') -ne 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'){
-      throw "Unexpected $backend demo result $output"
+  $examples = [ordered]@{
+    demo = 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'
+    duplicates = 'RELATED_REPORT'
+  }
+  foreach($example in $examples.Keys){
+    Copy-Item "$src/cmd/$example/moon.pkg","$src/cmd/$example/main.mbt" -Destination . -Force
+    foreach($backend in 'js','wasm-gc','wasm'){
+      $output=moon run . --target $backend
+      if($LASTEXITCODE -or ($output -join ',') -ne $examples[$example]){
+        throw "Unexpected $backend $example result $output"
+      }
+      Write-Host "Passed $backend $example consumer with $module@$version"
     }
-    Write-Host "Passed $backend consumer with $module@$version"
   }
 } finally {Pop-Location}

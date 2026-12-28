@@ -1,0 +1,5 @@
+import {
+  "microscope0332-star/metascreen" @screen,
+}
+
+pkgtype(kind: "executable")
