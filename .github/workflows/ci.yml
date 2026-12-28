@@ -29,21 +29,24 @@ jobs:
           set -euo pipefail
           export MOON_HOME="$RUNNER_TEMP/moon"
           export PATH="$MOON_HOME/bin:$PATH"
-          version='1.0.0-rc1%2B3c0520448'
+          version='1.0.0-rc3%2B59b6157b9'
           base=https://cli.moonbitlang.com
           mkdir -p "$MOON_HOME"
           cd "$RUNNER_TEMP"
           curl -fsSL --retry 3 "$base/binaries/$version/moonbit-linux-x86_64.tar.gz" -o compiler.tgz
           curl -fsSL --retry 3 "$base/cores/core-$version.zip" -o core.zip
-          echo '113527a9037fe12e463e6ac1e7698116bf703730243096328e4ac7e2774307c0  compiler.tgz' | sha256sum -c -
-          echo '77e1b9c73a9aba7bfa7a5c06687ba7ab2335305c8328e168bdc25d9f6237a08c  core.zip' | sha256sum -c -
+          echo '578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74  compiler.tgz' | sha256sum -c -
+          echo 'c296c4cc51ad9f683c655687c7675af5aee628d781f499fe08b64330d9dc01ff  core.zip' | sha256sum -c -
           tar -xzf compiler.tgz -C "$MOON_HOME"
           chmod +x "$MOON_HOME"/bin/moon*
           unzip -qo core.zip -d "$MOON_HOME/lib"
           (cd "$MOON_HOME/lib/core" && moon bundle --warn-list -a --target native)
           cd "$GITHUB_WORKSPACE/packages/moonbit-core/moon"
-          moon check --target native
+          moon version --all
+          moonc -v 2>&1 | grep -F 'v1.0.0-rc3+59b6157b9 '
+          moon check --target native --deny-warn
           moon test --target native
+          moon test --target native --release
           moon build --target native
           moon run cmd/demo --target native > "$RUNNER_TEMP/result"
           printf 'KEEP\nREVIEW_REQUIRED\nEXCLUDE_SUGGESTED\n' | diff -u - "$RUNNER_TEMP/result"
@@ -82,8 +85,14 @@ jobs:
         shell: pwsh
         run: |
           Push-Location packages/moonbit-core/moon
-          moon test --target wasm-gc
-          if ($LASTEXITCODE) { throw 'Wasm tests failed' }
+          foreach ($backend in 'wasm-gc','wasm') {
+            moon check --target $backend --deny-warn
+            if ($LASTEXITCODE) { throw "$backend check failed" }
+            moon test --target $backend
+            if ($LASTEXITCODE) { throw "$backend tests failed" }
+            moon test --target $backend --release
+            if ($LASTEXITCODE) { throw "$backend release tests failed" }
+          }
           Pop-Location
           ./scripts/check-engine.ps1
 
