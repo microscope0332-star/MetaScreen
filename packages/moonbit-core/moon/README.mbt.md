@@ -4,7 +4,9 @@ Use the same three-valued rule engine as the [MetaScreen workbench](https://gith
 
 ## Run the example
 
-Install with `moon add microscope0332-star/metascreen@0.1.0`. In a main package, add this import to `moon.pkg`.
+Version 0.1.1 is tested with moonc 1.0.0-rc3 on JavaScript, Wasm, Wasm GC and Linux native. This patch preserves the 0.1.0 public interface and adds regression tests for the JSON interface used by the desktop workbench.
+
+Install with `moon add microscope0332-star/metascreen@0.1.1`. In a main package, add this import to `moon.pkg`.
 
 ```text
 import {

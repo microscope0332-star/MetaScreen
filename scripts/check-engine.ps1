@@ -4,7 +4,9 @@ $ErrorActionPreference='Stop'
 $src=Join-Path $PSScriptRoot '../packages/moonbit-core/moon'
 $scratch=Join-Path ([IO.Path]::GetTempPath()) ('metascreen-engine-'+[guid]::NewGuid())
 $client=New-Item -ItemType Directory -Path (Join-Path $scratch 'consumer')
-$version='0.1.0'
+$manifest = Get-Content -Raw (Join-Path $src 'moon.mod')
+if ($manifest -notmatch '(?m)^version\s*=\s*"([^"]+)"') { throw 'Missing package version' }
+$version = $Matches[1]
 $module='microscope0332-star/metascreen'
 if (!$Registry) {
   Push-Location $src
@@ -28,7 +30,7 @@ try {
     "import { ""$module@$version"" }" | Add-Content -Encoding utf8 moon.mod
   }
   Copy-Item "$src/cmd/demo/moon.pkg","$src/cmd/demo/main.mbt" -Destination .
-  foreach($backend in 'js','wasm-gc'){
+  foreach($backend in 'js','wasm-gc','wasm'){
     $output=moon run . --target $backend
     if($LASTEXITCODE -or ($output -join ',') -ne 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'){
       throw "Unexpected $backend demo result $output"
