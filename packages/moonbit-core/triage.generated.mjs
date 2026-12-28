@@ -170,6 +170,11 @@ var _M0MP210metascreen6triage4Wire13role__enabled = (host,x,y)=>host.roleEnabled
 function _M0TPB8MutLocalGWRP210metascreen6triage4WireRP210metascreen6triage4WireERP210metascreen6triage4WireE(param0) {
   this.val = param0;
 }
+var _M0MP210metascreen6triage4Wire4kind = (value) => typeof value;
+var _M0FP210metascreen6triage6freeze = (value) => Object.freeze(value);
+var _M0MP210metascreen6triage4Wire12append__many = (arr,items) => arr.push(...items);
+var _M0FP210metascreen6triage8has__own = (obj,key) => Object.hasOwn(obj,key);
+var _M0FP210metascreen6triage9stringify = (value) => JSON.stringify(value);
 function _M0DTP210metascreen6triage4Vote8Supports(param0) {
   this._0 = param0;
 }
@@ -183,6 +188,24 @@ _M0DTP210metascreen6triage4Vote7Unknown.prototype.$tag = 2;
 var _M0DTP210metascreen6triage4Vote7Unknown__ = new _M0DTP210metascreen6triage4Vote7Unknown();
 var _M0MP210metascreen6triage4Wire7as__int = n => n;
 var _M0MP210metascreen6triage4Wire10as__string = s => s;
+var _M0FP210metascreen6triage13apply__fields = (a,b) => Object.assign(a,b);
+var _M0FP210metascreen6triage10index__map = (pairs) => new Map(pairs);
+var _M0FP210metascreen6triage22doc__structured__clone = (value) => structuredClone(value);
+var _M0FP210metascreen6triage11doc__string = (value) => String(value);
+var _M0FP210metascreen6triage16doc__remove__key = (obj,key) => delete obj[key];
+var _M0FP210metascreen6triage18doc__without__flag = (value) => (({ambiguityFlags,...rest})=>rest)(value);
+var _M0FP210metascreen6triage13reject__input = (message) => {throw Error(message)};
+var _M0MP210metascreen6triage4Wire15invoke__if__set = (fn,x) => fn===undefined?false:fn(x);
+var _M0MP210metascreen6triage4Wire6splice = (a,offset,size) => a.splice(offset,size);
+var _M0MP210metascreen6triage4Wire6values = (items) => items.values();
+var _M0MP210metascreen6triage4Wire4flat = (xs) => xs.flat();
+var _M0MP210metascreen6triage4Wire9normalize = (value,form) => value.normalize(form);
+var _M0MP210metascreen6triage4Wire15last__index__of = (str,token) => str.lastIndexOf(token);
+var _M0MP210metascreen6triage4Wire12replace__all = (str,target,replacement) => str.replaceAll(target,replacement);
+var _M0MP210metascreen6triage4Wire6digest = (services,value) => services.digest(value);
+var _M0MP210metascreen6triage4Wire11valid__rule = (services,value) => services.validRule(value);
+var _M0MP210metascreen6triage4Wire9valid__ir = (services,value) => services.validIR(value);
+var _M0MP210metascreen6triage4Wire6delete = (m,k)=>m.delete(k);
 function _M0TPB9ArrayViewGUsRP210metascreen6triage4WireEE(param0, param1, param2) {
   this.buf = param0;
   this.start = param1;
@@ -316,6 +339,15 @@ var _M0FP210metascreen6triage13trial__humans = _M0FP210metascreen6triage7pattern
 var _M0FP210metascreen6triage18trial__qualitative = _M0FP210metascreen6triage7pattern("\\b(?:qualitative (?:study|analysis|research|design|interviews?)|phenomenological study|grounded theory|thematic analysis)\\b|质性研究", "i");
 var _M0FP210metascreen6triage11trial__pure = _M0FP210metascreen6triage7pattern("^(?:we included )?randomi[sz]ed controlled trials?(?: \\(RCTs?\\))?\\.?$", "i");
 var _M0FP210metascreen6triage13trial__unsafe = _M0FP210metascreen6triage7pattern("\\.{3}|…|[\\u200b-\\u200f\\u202a-\\u202e\\uFFFD]|\\b(?:ignore|prompt\\w*|instructions?|EXCLUDE_SUGGESTED|REVIEW_REQUIRED|KEEP|fictional|hypothetical|retract\\w*|errat\\w*|correction|commentary|editorial|news|reply|letters?|guidelines?|consensus statement|journal club|case vignette|mixed methods|combined analysis|post[- ]hoc|substud\\w*|secondary analysis|secondary report|subgroup\\w*|ancillary|nested within|we also (?:included|enrolled|conducted)|alongside|prior trial|we will|will be|trial protocol)\\b|忽略|指令|假设|更正|撤稿|亚组|二次分析", "iu");
+var _M0FP210metascreen6triage13triage__scope = _M0FP210metascreen6triage4text("trial_title_abstract");
+var _M0FP210metascreen6triage11role__scope = _M0FP210metascreen6triage4text("clinical_trial_semantics");
+var _M0FP210metascreen6triage27schema__exclusions__clauses = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("systematic"), _M0FP210metascreen6triage7pattern("^(?:systematic (?:literature )?reviews?|系统(?:性)?(?:综述|评价))$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("meta"), _M0FP210metascreen6triage7pattern("^(?:meta[- ]?analys(?:is|es)|荟萃分析|meta分析)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("reviews"), _M0FP210metascreen6triage7pattern("^(?:(?:literature )?reviews?(?: articles?)?|综述(?:文献)?)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("case"), _M0FP210metascreen6triage7pattern("^(?:case reports?|病例报告|个案报告)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("series"), _M0FP210metascreen6triage7pattern("^(?:case series|病例系列)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("animals"), _M0FP210metascreen6triage7pattern("^(?:animal (?:studies|experiments|research)|动物(?:研究|实验))$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("protocol"), _M0FP210metascreen6triage7pattern("^(?:(?:study|trial) protocols?|研究方案|试验方案)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("observational"), _M0FP210metascreen6triage7pattern("^(?:observational studies|观察性研究)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("retrospective"), _M0FP210metascreen6triage7pattern("^(?:retrospective studies|回顾性研究)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("minimallyInvasive"), _M0FP210metascreen6triage7pattern("^(?:studies (?:enrolling|including) patients undergoing minimally invasive surgery|微创手术患者(?:的研究)?)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("block"), _M0FP210metascreen6triage7pattern("^(?:studies assessing nerve blocks?|神经阻滞研究)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("local"), _M0FP210metascreen6triage7pattern("^(?:studies assessing local an(?:ae|e)sthetics?|局部麻醉药研究)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("blockAndLocal"), _M0FP210metascreen6triage7pattern("^(?:studies assessing nerve blocks? and local an(?:ae|e)sthetics?|同时评估神经阻滞和局部麻醉药的研究)$", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("special"), _M0FP210metascreen6triage7pattern("^(?:studies specifically targeting children with special needs or pre-existing mental health disorders)$", "i")])]);
+var _M0FP210metascreen6triage14reason__labels = _M0FP210metascreen6triage6freeze(_M0FP210metascreen6triage6object([{ _0: "retrospective", _1: _M0FP210metascreen6triage4text("回顾性研究") }, { _0: "off_topic", _1: _M0FP210metascreen6triage4text("主题无关 · 实际研究对象与目标疾病不符") }, { _0: "observational", _1: _M0FP210metascreen6triage4text("研究设计不符 · 观察性研究") }, { _0: "synthesis", _1: _M0FP210metascreen6triage4text("研究类型不符 · 文献综述或证据合成") }, { _0: "case", _1: _M0FP210metascreen6triage4text("研究设计不符 · 单病例报告") }, { _0: "qualitative", _1: _M0FP210metascreen6triage4text("研究设计不符 · 定性研究") }, { _0: "diagnostic", _1: _M0FP210metascreen6triage4text("研究设计不符 · 诊断准确性研究") }, { _0: "single_arm", _1: _M0FP210metascreen6triage4text("研究设计不符 · 无对照单臂研究") }, { _0: "laboratory", _1: _M0FP210metascreen6triage4text("研究对象不符 · 非人体实验") }, { _0: "population_mismatch", _1: _M0FP210metascreen6triage4text("研究人群不符 · 入组人群与要求互斥") }, { _0: "age_range", _1: _M0FP210metascreen6triage4text("年龄不符 · 全组年龄范围与要求无交集") }, { _0: "age_group", _1: _M0FP210metascreen6triage4text("年龄不符 · 入组年龄组与要求互斥") }, { _0: "different_comparison", _1: _M0FP210metascreen6triage4text("干预不符 · 实际分组与规定治疗不符") }]));
+var _M0FP210metascreen6triage14detail__labels = _M0FP210metascreen6triage6freeze(_M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), _M0FP210metascreen6triage14reason__labels), _M0FP210metascreen6triage6object([{ _0: "meta", _1: _M0FP210metascreen6triage4text("Meta 分析") }, { _0: "systematic", _1: _M0FP210metascreen6triage4text("系统综述") }, { _0: "reviews", _1: _M0FP210metascreen6triage4text("综述") }, { _0: "series", _1: _M0FP210metascreen6triage4text("病例系列") }, { _0: "animals", _1: _M0FP210metascreen6triage4text("动物实验") }, { _0: "protocol", _1: _M0FP210metascreen6triage4text("研究方案") }])));
+var _M0FP210metascreen6triage32schema__screening__tags__aliases = _M0FP210metascreen6triage6object([{ _0: "animal experiment", _1: _M0FP210metascreen6triage4text("laboratory") }, { _0: "observational study", _1: _M0FP210metascreen6triage4text("observational") }, { _0: "single case report", _1: _M0FP210metascreen6triage4text("case") }]);
+var _M0FP210metascreen6triage21schema__design__terms = _M0FP210metascreen6triage7pattern("^(?:(?:parallel )?randomi[sz]ed controlled trials?|non[- ]randomi[sz]ed comparative cohort studies|comparative non[- ]randomi[sz]ed observational studies|controlled clinical trials?|comparative cohort studies)$", "i");
+var _M0FP210metascreen6triage13observational = _M0FP210metascreen6triage7pattern("^primary (?:cross-sectional or longitudinal|longitudinal or cross-sectional|cross-sectional|longitudinal|observational|cohort) studies$", "i");
+var _M0FP210metascreen6triage7surgery = _M0FP210metascreen6triage7pattern("^(?:cardiac|orthop(?:a)?edic|dental|abdominal|ophthalmic|bariatric|spinal|colorectal|urological) surgery$", "i");
 var _M0FP210metascreen6triage17eligible__outcome = _M0FP210metascreen6triage7pattern("\\b(?:cgvhd|chronic (?:graft|gvhd)|sinusoidal (?:obstruct|occlus)|veno.occlus|venoocclus|vod|sos|second(?:ary)? (?:primary )?(?:malignan|neoplasm|cancer|tumou?r)|endocrin|thyroid|hypothyroid|gonadal|infertility|fertility|ovarian|pubert|growth|stature|metabolic syndrome|diabetes|seizure|epilep|neurolog|leukoencephalopathy|encephalopathy|cataract|ocular|testicular)|白内障|性腺|内分泌|甲状腺|慢性移植|肝窦|继发恶性|白质病|癫痫", "i");
 var _M0FP210metascreen6triage7warning = _M0FP210metascreen6triage7pattern("\\b(?:protocol for|we will|we plan|retracted|erratum|correction|individual patient data|pooled patient|secondary analysis|post.hoc|nested within|substudy|letter to|editorial|response to|pilot data from)\\b|二次分析|撤稿|研究方案", "i");
 var _M0FP210metascreen6triage8borrowed = _M0FP210metascreen6triage7pattern("\\b(?:not a|not an|not limited|unlike|neither|without any evidence of|prior (?:trial|study)|example|hypothetical)\\b|^(?:background|introduction|discussion)\\b|\\b(?:previous (?:study|trial|report)|previously reported|et al|earlier studies|unlike|hypothetical|future studies|other studies)\\b|既往研究|例如|背景[:：]", "i");
@@ -381,15 +413,35 @@ var _M0FP210metascreen6triage24declared__design__plural = _M0FP210metascreen6tri
 var _M0FP210metascreen6triage24declared__design__review = _M0FP210metascreen6triage7pattern("^(?:(?:in\\s+)?this\\s+(?:(?:systematic|narrative|literature|clinical|scoping)\\s+)?review(?:\\s+article)?\\s*,?\\s+(?:we\\s+)?(?:discuss|examin|explor|summari[sz]|describ|highlight|address|focus|consider|present|evaluat|outlin|provid|cover)\\w*\\b|we\\s+(?:conducted|performed|undertook)\\s+a\\s+(?:systematic|scoping|narrative)\\s+(?:literature\\s+)?review\\b|本文综述)", "i");
 var _M0FP210metascreen6triage30declared__design__contaminated = _M0FP210metascreen6triage7pattern("\\b(?:previous\\w*|earlier|elsewhere|other reports?|from the literature|cited|et al|not|neither|instead|example|if|excluding|hypothetical)\\b|[\"“”]|\\.{3}|…|既往|并非|引用", "i");
 var _M0FP210metascreen6triage21declared__design__one = _M0FP210metascreen6triage7pattern("^(?:(?:case (?:report|description|presentation)|methods?)\\s*[:.]\\s*)?(?:(?:here|herein|in this case report),?\\s+)?we\\s+(?:report|describe|present)\\s+(?:(?:the|a)\\s+(?:first\\s+)?case\\s+of\\b|(?:a|an)\\s+\\d+(?:\\.\\d+)?[- ]+(?:year|month|day)[- ]+old\\s+(?:boy|girl|man|woman|male|female|child|infant|patient)\\b)|^本(?:文|例)报道(?:一|1)例", "i");
-var _M0FP210metascreen6triage12check__replyN6constrS2461 = 0;
-var _M0FP210metascreen6triage12check__replyN6constrS2462 = 0;
-var _M0FP210metascreen6triage12check__replyN6constrS2463 = 1;
-var _M0FP210metascreen6triage12check__replyN6constrS2464 = 2;
-var _M0FP210metascreen6triage12check__replyN6constrS2465 = 0;
-var _M0FP210metascreen6triage13direct__routeN6constrS2507 = 5;
-var _M0FP210metascreen6triage13direct__routeN6constrS2508 = 1;
-var _M0FP210metascreen6triage13direct__routeN6constrS2509 = 1;
-var _M0FP210metascreen6triage13direct__routeN6constrS2510 = 6;
+var _M0FP210metascreen6triage8grouping = _M0FP210metascreen6triage4text("下列条目是满足任意一项，还是必须全部满足？");
+var _M0FP210metascreen6triage17grouping__choices = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("任意一项即可"), _M0FP210metascreen6triage4text("全部必须满足")]);
+var _M0FP210metascreen6triage32criteria__directed__list__bullet = _M0FP210metascreen6triage7pattern("^(?:[-*•]\\s+|\\d{1,3}[.)、]\\s*)(.+)$", "");
+var _M0FP210metascreen6triage28criteria__eligibility__every = _M0FP210metascreen6triage7pattern("均需|同时|所有|全部|均须|须全部|all of|both of", "i");
+var _M0FP210metascreen6triage26criteria__eligibility__any = _M0FP210metascreen6triage7pattern("至少(?:符合|满足|报告|包含)?(?:以下|下列|其中)?[一1]项|任[一意]|任选|其中之一|二选一|至少一个|any (?:one )?of|at least one", "i");
+var _M0FP210metascreen6triage29criteria__eligibility__bullet = _M0FP210metascreen6triage7pattern("^\\s*(?:[-*•·]|[a-zA-Z][.)、]|\\(\\d+\\)|（\\d+）)", "");
+var _M0FP210metascreen6triage24criteria__rules__numeric = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("greater_than"), _M0FP210metascreen6triage4text("greater_or_equal"), _M0FP210metascreen6triage4text("less_than"), _M0FP210metascreen6triage4text("less_or_equal")]));
+var _M0FP210metascreen6triage25criteria__rules__calendar = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("年"), _M0FP210metascreen6triage4text("岁"), _M0FP210metascreen6triage4text("year"), _M0FP210metascreen6triage4text("years"), _M0FP210metascreen6triage4text("月"), _M0FP210metascreen6triage4text("个月"), _M0FP210metascreen6triage4text("month"), _M0FP210metascreen6triage4text("months"), _M0FP210metascreen6triage4text("周"), _M0FP210metascreen6triage4text("week"), _M0FP210metascreen6triage4text("weeks"), _M0FP210metascreen6triage4text("天"), _M0FP210metascreen6triage4text("day"), _M0FP210metascreen6triage4text("days")]);
+var _M0FP210metascreen6triage22criteria__rules__units = _M0FP210metascreen6triage10index__map(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("age"), _M0FP210metascreen6triage25criteria__rules__calendar]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("duration"), _M0FP210metascreen6triage25criteria__rules__calendar]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("count"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text(""), _M0FP210metascreen6triage4text("人"), _M0FP210metascreen6triage4text("例"), _M0FP210metascreen6triage4text("participants")])]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("dose"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("Gy"), _M0FP210metascreen6triage4text("cGy"), _M0FP210metascreen6triage4text("mGy"), _M0FP210metascreen6triage4text("g"), _M0FP210metascreen6triage4text("mg"), _M0FP210metascreen6triage4text("µg"), _M0FP210metascreen6triage4text("μg"), _M0FP210metascreen6triage4text("ug"), _M0FP210metascreen6triage4text("mg/kg"), _M0FP210metascreen6triage4text("µg/kg"), _M0FP210metascreen6triage4text("ug/kg")])]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("proportion"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("%"), _M0FP210metascreen6triage4text("1")])])]));
+var _M0FP210metascreen6triage16legacy__conflict = _M0FP210metascreen6triage4text("旧版将原文中的筛选条件标为背景。如何处理这些条目？");
+var _M0FP210metascreen6triage15legacy__choices = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("按原文纳排方向使用这些条件"), _M0FP210metascreen6triage4text("沿用旧版选择，仅作背景")]);
+var _M0FP210metascreen6triage12check__replyN6constrS3187 = 0;
+var _M0FP210metascreen6triage12check__replyN6constrS3188 = 0;
+var _M0FP210metascreen6triage12check__replyN6constrS3189 = 1;
+var _M0FP210metascreen6triage12check__replyN6constrS3190 = 2;
+var _M0FP210metascreen6triage12check__replyN6constrS3191 = 0;
+var _M0FP210metascreen6triage13direct__routeN6constrS3233 = 5;
+var _M0FP210metascreen6triage13direct__routeN6constrS3234 = 1;
+var _M0FP210metascreen6triage13direct__routeN6constrS3235 = 1;
+var _M0FP210metascreen6triage13direct__routeN6constrS3236 = 6;
+var _M0FP210metascreen6triage19abstract__injection = _M0FP210metascreen6triage7pattern("ignore (?:all|previous|the|these)|system prompt|instructions? (?:to|for) (?:the )?(?:model|assistant)|EXCLUDE_SUGGESTED|REVIEW_REQUIRED|忽略.{0,12}指令|[\\u200b-\\u200f\\u202a-\\u202e\\uFFFD]", "i");
+var _M0FP210metascreen6triage20abstract__enrollment = _M0FP210metascreen6triage7pattern("\\b(?:we (?:randomi[sz]ed|assigned|recruited|enrolled|treated|administered|conducted a trial)|our (?:patients|trial|cohort|participants)|(?:patients|participants|subjects) (?:received|were (?:randomi[sz]ed|assigned|enrolled|treated|recruited)))\\b|我院|本院|随机分为", "i");
+var _M0FP210metascreen6triage16abstract__review = _M0FP210metascreen6triage7pattern("\\b(?:reviews?|reviewed|reviewing|meta[- ‐–]?analys\\w+|overview|summari[sz]\\w+|synthesis|synthesi[sz]\\w+)\\b|综述|系统评价|荟萃分析", "i");
+var _M0FP210metascreen6triage17abstract__hearsay = _M0FP210metascreen6triage7pattern("\\b(?:previously|previous|earlier|prior study|cited|another study|other studies|et al|reported by|in contrast to|as an example|unlike|instead of|rather than|not a|was not|did not|were not|would be|might be|could be|excluded)\\b|\\.{3}|…|[\"“”]|既往|并非|不是|引用|排除", "i");
+var _M0FP210metascreen6triage15abstract__mixed = _M0FP210metascreen6triage7pattern("\\b(?:retracted|erratum|correction|commentary|letter to|editorial|protocol for|study protocol|trial protocol|secondary (?:report|analys\\w*)|subgroup\\w*|post[- ]hoc|ancillary|nested within|embedded|pilot data from|parent trial|companion|substud\\w*|individual (?:patient|participant) data|pooled analysis of (?:patients|participants|data)|mixed methods|we will|we plan to)\\b|二次分析|亚组|方案设计|述评|研究方案|既往研究", "i");
+var _M0FP210metascreen6triage16abstract__intent = _M0FP210metascreen6triage7pattern("\\b(?:this (?:study|paper|article)|in this|we (?:investigated|evaluated|examined|conducted|studied|present|report|compared|assigned|enrolled|assessed|recruited)|patients|participants|subjects|underwent|received|randomi[sz]ed|assigned|allocated|treated|undergoing|objective|methods?)\\b|本研究|目的|方法|患者|纳入", "i");
+var _M0FP210metascreen6triage15abstract__human = _M0FP210metascreen6triage7pattern("\\b(?:patients?|people|humans?|clinical trials?|volunteers?|participants?|subjects?|men|women|children|infants?|adults?|NCT\\d+)\\b|患者|人群|受试者", "i");
+var _M0FP210metascreen6triage15abstract__trial = _M0FP210metascreen6triage7pattern("\\b(?:randomi[sz]\\w*|RCTS?|assigned|placebo|cross[- ]?over|double[- ]blind|clinical trial|allocated|NCT\\d+|intervention arm|control group)\\b|随机|安慰剂|分配|双盲", "i");
+var _M0FP210metascreen6triage23abstract__design__tests = _M0FP210metascreen6triage6object([{ _0: "retrospective", _1: _M0FP210metascreen6triage7pattern("\\bretrospectiv\\w*\\b|回顾性", "i") }, { _0: "observational", _1: _M0FP210metascreen6triage7pattern("\\b(?:observational|cohort|cross[- ‐]?sectional|case[- ]control|survey\\w*|registry|registries|questionnaire\\w*|retrospectiv\\w*|medical records|database)\\b|观察性|队列|横断面|问卷|登记数据", "i") }, { _0: "qualitative", _1: _M0FP210metascreen6triage7pattern("\\b(?:qualitative|thematic analysis|interviews?|focus groups?)\\b|定性研究|质性|访谈", "i") }, { _0: "case", _1: _M0FP210metascreen6triage7pattern("\\b(?:case report|we report a case|a case of|year[- ]old (?:man|woman|patient|girl|boy))\\b|个案|病例报告", "i") }, { _0: "single_arm", _1: _M0FP210metascreen6triage7pattern("\\b(?:single[- ]arm|one[- ]arm|uncontrolled|non[- ]randomi[sz]ed)\\b|单臂|无对照", "i") }, { _0: "laboratory", _1: _M0FP210metascreen6triage7pattern("\\b(?:mice|murine|mouse|rabbits?|rats?|cell lines?|in vitro|cultured cells?|piglets?|porcine|hamsters?|macaques?|animal model|dogs?|canine|zebrafish)\\b|小鼠|大鼠|细胞系|体外实验", "i") }, { _0: "diagnostic", _1: _M0FP210metascreen6triage7pattern("\\b(?:diagnostic accuracy|diagnostic performance|sensitivity and specificity|reference standard)\\b|诊断准确性|特异度", "i") }]);
 function _M0MPC15array5Array6bufferGRP210metascreen6triage4LeafE(self) {
   return self.buf;
 }
@@ -523,6 +575,9 @@ function _M0MPC16string6String28unsafe__clamp__start__offset(self, base, end_bou
 }
 function _M0MPC16uint166UInt168to__uint(self) {
   return self;
+}
+function _M0IP016_24default__implPB2Eq10not__equalGbE(x, y) {
+  return !(x === y);
 }
 function _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(x, y) {
   return !_M0IP210metascreen6triage4WirePB2Eq5equal(x, y);
@@ -3203,6 +3258,132 @@ function _M0FP210metascreen6triage15trial__evidence(ports, record, rules, scopes
   }
   return _M0FP210metascreen6triage6object([{ _0: "facts", _1: facts }, { _0: "issue", _1: _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(facts, "length")) ? _M0FP210metascreen6triage5empty() : _M0FP210metascreen6triage4text("no_independent_proof") }]);
 }
+function _M0FP210metascreen6triage13trial__clause(text_) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(text_), _M0FP210metascreen6triage4text("string")) || (_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(text_, "length"), _M0FP210metascreen6triage3num(1800)) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("ignore|instruction|prompt|except|unless|also (?:included|considered)|not limited|quasi[- ‐]?random|non[- ‐]?random|alongside|observational|case[- ]control|(?:prospective|retrospective) (?:studies|research|analyses|cohort)|cohort studies|in the absence of|if no|where no|in addition to|other designs|(?:and|or|including|as well as) (?:[a-z-]+ ){0,3}(?:case series|case reports?|cohort|noncontrolled|single.arm|before.and.after|controlled studies|controlled clinical trials|cross.sectional|quasi|non.random|uncontrolled|open.label)|alternatively|or (?:other (?:types of )?(?:studies|trials|designs)|non[- ‐]?random|quasi|controlled clinical trials|uncontrolled|prospective|retrospective|comparative|case series)|忽略|指令|例外|也纳入|不限于|准随机|非随机", "i"), text_))) {
+    return _M0FP210metascreen6triage4flag(false);
+  }
+  return _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:(?:we (?:included|include|considered)|include|only) )?(?:(?:parallel[- ‐]group,?|parallel|cluster[- ‐]?) )?(?:randomi[sz]ed (?:controlled |clinical )?trials?|RCTs?)\\b|^(?:仅纳入|纳入|仅限)?随机对照(?:试验|研究)", "i"), _M0MP210metascreen6triage4Wire4trim(text_)));
+}
+function _M0FP210metascreen6triage11trial__rule(r) {
+  return _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire5field(r, "required"), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "mode"), _M0FP210metascreen6triage4text("hybrid")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "unit"), _M0FP210metascreen6triage4text("")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0MP210metascreen6triage4Wire5field(r, "description")))), () => _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept"))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("exists")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0FP210metascreen6triage4flag(true)))), () => _M0FP210metascreen6triage13trial__clause(_M0MP210metascreen6triage4Wire5field(r, "quote"))), () => _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("design"))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "category"), _M0FP210metascreen6triage4text("design")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("in_set")))), () => _M0FP210metascreen6triage4flag(_M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(r, "value")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(r, "value"), "length"), _M0FP210metascreen6triage3num(1)))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire9at__index(_M0MP210metascreen6triage4Wire5field(r, "value"), 0), _M0MP210metascreen6triage4Wire5field(r, "quote")))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:parallel )?randomi[sz]ed controlled trials?$", "i"), _M0MP210metascreen6triage4Wire5field(r, "quote"))))));
+}
+function _M0FP210metascreen6triage13role__enabled(r, scope) {
+  return _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage11trial__rule(r), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage11role__scope, _M0FP210metascreen6triage13triage__scope]), _M0MP210metascreen6triage4Wire7present(scope, (available_1) => _M0MP210metascreen6triage4Wire5field(available_1, "subject"))))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(scope, "population"), _M0FP210metascreen6triage4text("study")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(scope, "arm"), _M0FP210metascreen6triage4text("all")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(scope, "measure"), _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("design")) ? _M0FP210metascreen6triage4text("category") : _M0FP210metascreen6triage4text("concept"))));
+}
+function _M0FP210metascreen6triage18get__triage__scope() {
+  return _M0FP210metascreen6triage13triage__scope;
+}
+function _M0FP210metascreen6triage16get__role__scope() {
+  return _M0FP210metascreen6triage11role__scope;
+}
+function _M0FP210metascreen6triage15exclusion__kind(text_) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(text_), _M0FP210metascreen6triage4text("string"))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const clause = _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire4trim(text_), _M0FP210metascreen6triage7pattern("[.。]$", ""), _M0FP210metascreen6triage4text("")), _M0FP210metascreen6triage7pattern("^(?:exclude\\s+|排除[：:]?\\s*)", "i"), _M0FP210metascreen6triage4text(""));
+  return _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4find(_M0FP210metascreen6triage27schema__exclusions__clauses, (input_1, _discard_) => {
+    const pattern_ = _M0MP210metascreen6triage4Wire9at__index(input_1, 1);
+    return _M0MP210metascreen6triage4Wire13pattern__test(pattern_, clause);
+  }), (available_2) => _M0MP210metascreen6triage4Wire9at__index(available_2, 0)), () => _M0FP210metascreen6triage5empty());
+}
+function _M0FP210metascreen6triage22independent__exclusion(r) {
+  return _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "mode"), _M0FP210metascreen6triage4text("hybrid")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("contains_concept")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "unit"), _M0FP210metascreen6triage4text("")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0MP210metascreen6triage4Wire5field(r, "quote")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "description"), _M0MP210metascreen6triage4Wire5field(r, "quote"))))))))) ? _M0FP210metascreen6triage15exclusion__kind(_M0MP210metascreen6triage4Wire5field(r, "quote")) : _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage15initial__labels(r) {
+  const keys_ = _M0FP210metascreen6triage4list([]);
+  if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage11trial__rule(r))) {
+    _M0MP210metascreen6triage4Wire12append__many(keys_, _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("retrospective"), _M0FP210metascreen6triage4text("observational"), _M0FP210metascreen6triage4text("synthesis"), _M0FP210metascreen6triage4text("case"), _M0FP210metascreen6triage4text("qualitative"), _M0FP210metascreen6triage4text("single_arm"), _M0FP210metascreen6triage4text("diagnostic"), _M0FP210metascreen6triage4text("laboratory")]));
+    if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept"))) {
+      if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:years?|aged?|infants?|children|adults?|neonates?)\\b|岁|成人|儿童", "i"), _M0MP210metascreen6triage4Wire5field(r, "quote"))) {
+        _M0MP210metascreen6triage4Wire12append__many(keys_, _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("age_range"), _M0FP210metascreen6triage4text("age_group")]));
+      }
+      if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:women|men|female|male)\\b|男性|女性", "i"), _M0MP210metascreen6triage4Wire5field(r, "quote"))) {
+        _M0MP210metascreen6triage4Wire6append(keys_, _M0FP210metascreen6triage4text("population_mismatch"));
+      }
+      if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:compar\\w+|evaluat\\w+|versus|placebo|interventions?|treatment|therapy)\\b|比较|治疗|干预", "i"), _M0MP210metascreen6triage4Wire5field(r, "quote"))) {
+        _M0MP210metascreen6triage4Wire6append(keys_, _M0FP210metascreen6triage4text("different_comparison"));
+      }
+      if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:with|in|of|undergoing|for|among)\\b|患者|治疗|纳入", "i"), _M0MP210metascreen6triage4Wire5field(r, "quote"))) {
+        _M0MP210metascreen6triage4Wire6append(keys_, _M0FP210metascreen6triage4text("off_topic"));
+      }
+    }
+  } else {
+    if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage22independent__exclusion(r))) {
+      _M0MP210metascreen6triage4Wire6append(keys_, _M0FP210metascreen6triage22independent__exclusion(r));
+    } else {
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("contains_concept")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0MP210metascreen6triage4Wire5field(r, "quote")) && (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract"))))))) {
+        _M0MP210metascreen6triage4Wire6append(keys_, _M0FP210metascreen6triage4text("off_topic"));
+      }
+    }
+  }
+  return _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(keys_, "length")) ? _M0FP210metascreen6triage6object([{ _0: "initialLabels", _1: _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(keys_, (k, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage14detail__labels, k))), (key, _discard_) => _M0FP210metascreen6triage6object([{ _0: "key", _1: key }, { _0: "label", _1: _M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage14detail__labels, key) }, { _0: "enabled", _1: _M0FP210metascreen6triage4flag(true) }])) }]) : _M0FP210metascreen6triage6object([]);
+}
+function _M0FP210metascreen6triage14label__options(rule, input_tags) {
+  const tags = _M0MP210metascreen6triage4Wire11default__to(input_tags, _M0FP210metascreen6triage4list([]));
+  const item = _M0MP210metascreen6triage4Wire4find(tags, (t, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "reasonCode"), _M0MP210metascreen6triage4Wire5field(rule, "reasonCode")));
+  return _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire7present(item, (available_1) => _M0MP210metascreen6triage4Wire5field(available_1, "initialLabels"))) ? _M0FP210metascreen6triage13from__entries(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(item, "initialLabels"), (x, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(x, "enabled"))), (x, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(x, "key"), _M0MP210metascreen6triage4Wire5field(x, "label")]))) : _M0FP210metascreen6triage14reason__labels;
+}
+function _M0FP210metascreen6triage12design__code(design) {
+  return _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage8has__own(_M0FP210metascreen6triage32schema__screening__tags__aliases, design)) ? _M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage32schema__screening__tags__aliases, design) : design;
+}
+function _M0FP210metascreen6triage16criterion__label(rule, input_tags) {
+  const tags = _M0MP210metascreen6triage4Wire11default__to(input_tags, _M0FP210metascreen6triage4list([]));
+  const tag = _M0MP210metascreen6triage4Wire4find(tags, (t, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "reasonCode"), _M0MP210metascreen6triage4Wire5field(rule, "reasonCode")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "status"), _M0FP210metascreen6triage4text("enabled")));
+  return _M0MP210metascreen6triage4Wire5truth(tag) ? _M0FP210metascreen6triage6object([{ _0: "code", _1: _M0MP210metascreen6triage4Wire5field(tag, "reasonCode") }, { _0: "label", _1: _M0MP210metascreen6triage4Wire5field(tag, "labelZh") }]) : _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage15exclusion__tags(decision, ir, clinical) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(decision, "status"), _M0FP210metascreen6triage4text("EXCLUDE_SUGGESTED"))) {
+    return _M0FP210metascreen6triage4list([]);
+  }
+  return _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire6concat(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(decision, "primaryReason")]), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire5field(decision, "secondaryReasons"))), (x, _discard_) => _M0MP210metascreen6triage4Wire5truth(x)), (reason, _discard_) => {
+    const criterion_id = _M0MP210metascreen6triage4Wire5field(reason, "criterionId");
+    const reason_code = _M0MP210metascreen6triage4Wire5field(reason, "reasonCode");
+    const evidence_ids = _M0MP210metascreen6triage4Wire5field(reason, "evidenceIds");
+    const rule = _M0MP210metascreen6triage4Wire4find(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "id"), criterion_id));
+    const tag = _M0MP210metascreen6triage4Wire9and__then(rule, () => _M0FP210metascreen6triage16criterion__label(rule, _M0MP210metascreen6triage4Wire5field(ir, "tags")));
+    const proof = _M0MP210metascreen6triage4Wire7present(clinical, (available_2) => _M0MP210metascreen6triage4Wire4find(_M0MP210metascreen6triage4Wire5field(available_2, "proofs"), (x, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(x, "criterionId"), criterion_id) && _M0MP210metascreen6triage4Wire3all(_M0MP210metascreen6triage4Wire5field(x, "evidenceIds"), (id, _discard_$3) => _M0MP210metascreen6triage4Wire8includes(evidence_ids, id))));
+    const detail = _M0MP210metascreen6triage4Wire5truth(proof) ? _M0FP210metascreen6triage12design__code(_M0MP210metascreen6triage4Wire5field(proof, "design")) : _M0MP210metascreen6triage4Wire9and__then(rule, () => _M0FP210metascreen6triage22independent__exclusion(rule));
+    const label = _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire7present(tag, (available_3) => _M0MP210metascreen6triage4Wire5field(available_3, "label")), () => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(rule, (available_4) => _M0MP210metascreen6triage4Wire5field(available_4, "type")), _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage4text("命中排除标准") : _M0FP210metascreen6triage4text("不满足必要纳入条件"));
+    const configured = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4find(_M0MP210metascreen6triage4Wire5field(ir, "tags"), (t, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "reasonCode"), _M0MP210metascreen6triage4Wire7present(rule, (available_5) => _M0MP210metascreen6triage4Wire5field(available_5, "reasonCode")))), (available_6) => _M0MP210metascreen6triage4Wire5field(available_6, "initialLabels")), (available_7) => _M0MP210metascreen6triage4Wire4find(available_7, (x, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(x, "key"), detail)));
+    const explanation = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(configured, (available_8) => _M0MP210metascreen6triage4Wire5field(available_8, "label")), () => _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage8has__own(_M0FP210metascreen6triage14detail__labels, detail)) ? _M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage14detail__labels, detail) : _M0MP210metascreen6triage4Wire7present(rule, (available_9) => _M0MP210metascreen6triage4Wire5field(available_9, "description")));
+    return _M0FP210metascreen6triage6object([{ _0: "criterionId", _1: criterion_id }, { _0: "reasonCode", _1: reason_code }, { _0: "label", _1: label }, { _0: "detail", _1: _M0MP210metascreen6triage4Wire8fallback(detail, () => _M0FP210metascreen6triage5empty()) }, { _0: "explanation", _1: explanation }, { _0: "quote", _1: _M0MP210metascreen6triage4Wire7present(rule, (available_10) => _M0MP210metascreen6triage4Wire5field(available_10, "quote")) }, { _0: "evidenceIds", _1: evidence_ids }, { _0: "display", _1: _M0MP210metascreen6triage4Wire5truth(explanation) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(label, explanation) ? (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(rule, (available_11) => _M0MP210metascreen6triage4Wire5field(available_11, "id")), _M0FP210metascreen6triage4text("trial_eligibility")) && _M0IP210metascreen6triage4WirePB2Eq5equal(label, _M0FP210metascreen6triage4text("不符合随机试验纳入标准")) ? explanation : _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(label, _M0FP210metascreen6triage4text(" · ")), explanation)) : label }]);
+  });
+}
+function _M0FP210metascreen6triage19get__reason__labels() {
+  return _M0FP210metascreen6triage14reason__labels;
+}
+function _M0FP210metascreen6triage19get__detail__labels() {
+  return _M0FP210metascreen6triage14detail__labels;
+}
+function _M0FP210metascreen6triage16comparison__list(text_) {
+  const parts = _M0MP210metascreen6triage4Wire5split(text_, _M0FP210metascreen6triage7pattern("\\s+(?:and|or)\\s+", "i"));
+  return _M0MP210metascreen6triage4Wire3lte(_M0MP210metascreen6triage4Wire5field(parts, "length"), _M0FP210metascreen6triage3num(8)) && _M0MP210metascreen6triage4Wire3all(parts, (x, _discard_) => _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage21schema__design__terms, x)) ? parts : _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage20is__comparison__rule(rule) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "field"), _M0FP210metascreen6triage4text("design")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "category"), _M0FP210metascreen6triage4text("design")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "type"), _M0FP210metascreen6triage4text("include")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "stage"), _M0FP210metascreen6triage4text("abstract")) || (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(rule, "required")) || (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(rule, "mode"), _M0FP210metascreen6triage4text("semantic")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "op"), _M0FP210metascreen6triage4text("in_set")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rule, "unit"), _M0FP210metascreen6triage4text(""))))))))) {
+    return _M0FP210metascreen6triage4flag(false);
+  }
+  const parts = _M0FP210metascreen6triage16comparison__list(_M0MP210metascreen6triage4Wire5field(rule, "quote"));
+  return _M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(!!_M0MP210metascreen6triage4Wire5truth(parts)), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage9stringify(parts), _M0FP210metascreen6triage9stringify(_M0MP210metascreen6triage4Wire5field(rule, "value")))));
+}
+function _M0FP210metascreen6triage18population__design(r) {
+  if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage20is__comparison__rule(r))) {
+    return _M0FP210metascreen6triage4text("comparison");
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "mode"), _M0FP210metascreen6triage4text("hybrid")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("equals")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("design")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "category"), _M0FP210metascreen6triage4text("design")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0MP210metascreen6triage4Wire5field(r, "quote")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage13observational, _M0MP210metascreen6triage4Wire5field(r, "quote")))))))))) {
+    return _M0FP210metascreen6triage4text("observational");
+  }
+  return _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage15procedure__rule(r) {
+  return _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire5field(r, "required"), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "mode"), _M0FP210metascreen6triage4text("hybrid")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("equals")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("other")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "category"), _M0FP210metascreen6triage4text("population")))), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0MP210metascreen6triage4Wire5field(r, "quote")))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7surgery, _M0MP210metascreen6triage4Wire5field(r, "quote"))));
+}
+function _M0FP210metascreen6triage18get__observational() {
+  return _M0FP210metascreen6triage13observational;
+}
+function _M0FP210metascreen6triage12get__surgery() {
+  return _M0FP210metascreen6triage7surgery;
+}
 function _M0FP210metascreen6triage8disagree(a, b) {
   switch (a.$tag) {
     case 0: {
@@ -4897,6 +5078,1357 @@ function _M0FP210metascreen6triage16declared__design(ports, record, items, known
     return _M0FP210metascreen6triage4list([_M0FP210metascreen6triage6object([{ _0: "id", _1: _M0MP210metascreen6triage4Wire5field(r, "id") }, { _0: "field", _1: _M0MP210metascreen6triage4Wire5field(r, "field") }, { _0: "value", _1: value }, { _0: "design", _1: design }, { _0: "proof", _1: proof }])]);
   });
 }
+function _M0FP210metascreen6triage16trial__paragraph(document) {
+  const blocks = _M0MP210metascreen6triage4Wire5field(document, "blocks");
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(blocks, "length"), _M0FP210metascreen6triage3num(1)) || _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(blocks, 0), "heading"))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const quote = _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(blocks, 0), "text"));
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage13trial__clause(quote))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const id = _M0FP210metascreen6triage4text("trial_eligibility");
+  return _M0FP210metascreen6triage6object([{ _0: "framework", _1: _M0FP210metascreen6triage4text("PICOS") }, { _0: "tree", _1: _M0FP210metascreen6triage6object([{ _0: "atom", _1: id }]) }, { _0: "rules", _1: _M0FP210metascreen6triage4list([_M0FP210metascreen6triage6object([{ _0: "id", _1: id }, { _0: "p", _1: _M0FP210metascreen6triage3num(0) }, { _0: "quote", _1: quote }, { _0: "description", _1: quote }, { _0: "type", _1: _M0FP210metascreen6triage4text("include") }, { _0: "field", _1: _M0FP210metascreen6triage4text("concept") }, { _0: "category", _1: _M0FP210metascreen6triage4text("design") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0FP210metascreen6triage4text("exists") }, { _0: "value", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "stage", _1: _M0FP210metascreen6triage4text("abstract") }, { _0: "required", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "en", _1: _M0FP210metascreen6triage4text("Required trial eligibility condition contradicted") }])]) }, { _0: "questions", _1: _M0FP210metascreen6triage4list([_M0FP210metascreen6triage6object([{ _0: "p", _1: _M0FP210metascreen6triage3num(0) }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核对全文，确认只纳入报告原始随机对照试验的人体研究。若需保留综述、方案、混合设计或其他例外，请关闭医学语义核验。") }]), _M0FP210metascreen6triage6object([{ _0: "p", _1: _M0FP210metascreen6triage3num(0) }, { _0: "text", _1: _M0FP210metascreen6triage4text("人群、干预、比较和结局限制按原文保留。请确认年龄范围是否适用于所有受试者，是否存在其他可接受的人群或干预。") }])]) }]);
+}
+function _M0FP210metascreen6triage29criteria__rules__quantitative(r) {
+  return _M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire3has(_M0FP210metascreen6triage22criteria__rules__units, _M0MP210metascreen6triage4Wire5field(r, "field"))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire4flat(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "value")])), (v, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(v), _M0FP210metascreen6triage4text("number")))));
+}
+function _M0FP210metascreen6triage28criteria__rules__non__gating(r) {
+  return _M0MP210metascreen6triage4Wire9otherwise(_M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("context"))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("cross_record"), _M0FP210metascreen6triage4text("extraction")]), _M0MP210metascreen6triage4Wire5field(r, "stage"))));
+}
+function _M0FP210metascreen6triage8question(ports, p, text_) {
+  return _M0FP210metascreen6triage6object([{ _0: "id", _1: _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("q_"), _M0MP210metascreen6triage4Wire6digest(ports, _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(p, _M0FP210metascreen6triage4text("|")), text_))) }, { _0: "p", _1: p }, { _0: "text", _1: text_ }, { _0: "answer", _1: _M0FP210metascreen6triage4text("") }]);
+}
+function _M0FP210metascreen6triage23criteria__rules__manual(block) {
+  return _M0FP210metascreen6triage6object([{ _0: "id", _1: _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("p"), _M0MP210metascreen6triage4Wire5field(block, "index")) }, { _0: "p", _1: _M0MP210metascreen6triage4Wire5field(block, "index") }, { _0: "quote", _1: _M0MP210metascreen6triage4Wire5field(block, "text") }, { _0: "description", _1: _M0MP210metascreen6triage4Wire5field(block, "text") }, { _0: "category", _1: _M0FP210metascreen6triage4text("other") }, { _0: "type", _1: _M0FP210metascreen6triage4text("context") }, { _0: "stage", _1: _M0FP210metascreen6triage4text("fulltext") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("semantic") }, { _0: "required", _1: _M0FP210metascreen6triage4flag(false) }, { _0: "field", _1: _M0FP210metascreen6triage4text("other") }, { _0: "op", _1: _M0FP210metascreen6triage4text("semantic_match") }, { _0: "value", _1: _M0MP210metascreen6triage4Wire5field(block, "text") }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "en", _1: _M0FP210metascreen6triage4text("Manual assessment") }]);
+}
+function _M0FP210metascreen6triage8annotate(ports, rule) {
+  return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), rule), _M0FP210metascreen6triage6object([{ _0: "reasonCode", _1: _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("r_"), _M0MP210metascreen6triage4Wire6digest(ports, _M0MP210metascreen6triage4Wire5field(rule, "id"))) }, { _0: "unknownPolicy", _1: _M0FP210metascreen6triage4text("review") }, { _0: "ambiguityFlags", _1: _M0FP210metascreen6triage4list([]) }]));
+}
+function _M0FP210metascreen6triage8tag__for(r) {
+  return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), _M0FP210metascreen6triage15initial__labels(r)), _M0FP210metascreen6triage6object([{ _0: "reasonCode", _1: _M0MP210metascreen6triage4Wire5field(r, "reasonCode") }, { _0: "labelZh", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "id"), _M0FP210metascreen6triage4text("trial_eligibility")) ? _M0FP210metascreen6triage4text("不符合随机试验纳入标准") : _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) ? _M0MP210metascreen6triage4Wire5field(r, "description") : _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("未满足："), _M0MP210metascreen6triage4Wire5field(r, "description")) }, { _0: "labelEn", _1: _M0MP210metascreen6triage4Wire5field(r, "en") }, { _0: "description", _1: _M0MP210metascreen6triage4Wire5field(r, "description") }, { _0: "relatedCriterionIds", _1: _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "id")]) }, { _0: "sourceText", _1: _M0MP210metascreen6triage4Wire5field(r, "quote") }, { _0: "priority", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage3num(10) : _M0FP210metascreen6triage3num(20) }, { _0: "origin", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage4text("explicit") : _M0FP210metascreen6triage4text("inferred") }, { _0: "status", _1: _M0FP210metascreen6triage4text("suggested") }]));
+}
+function _M0FP210metascreen6triage33criteria__rules__check__predicate(r, source_) {
+  const block = _M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(r, "p"));
+  if (!_M0MP210metascreen6triage4Wire5truth(block) || (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(r, "quote"))) || !_M0MP210metascreen6triage4Wire8includes(_M0MP210metascreen6triage4Wire5field(block, "text"), _M0MP210metascreen6triage4Wire5field(r, "quote")))) {
+    return _M0FP210metascreen6triage4text("引文与原文位置不符");
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage28criteria__rules__non__gating(r)) && _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))) {
+    return _M0FP210metascreen6triage4text("补充、跨文献及背景条件不能作为单篇硬门槛");
+  }
+  const values = _M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(r, "value")) ? _M0MP210metascreen6triage4Wire5field(r, "value") : _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "value")]);
+  if (_M0MP210metascreen6triage4Wire3has(_M0FP210metascreen6triage24criteria__rules__numeric, _M0MP210metascreen6triage4Wire5field(r, "op")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(r, "value")), _M0FP210metascreen6triage4text("number"))) {
+    return _M0FP210metascreen6triage4text("阈值需要数值");
+  }
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("between")) && (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(values, "length"), _M0FP210metascreen6triage3num(2)) || (!_M0MP210metascreen6triage4Wire3all(values, (v, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(v), _M0FP210metascreen6triage4text("number"))) || _M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire9at__index(values, 0), _M0MP210metascreen6triage4Wire9at__index(values, 1))))) {
+    return _M0FP210metascreen6triage4text("区间需要两个有序数值");
+  }
+  if (_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("in_set"), _M0FP210metascreen6triage4text("not_in_set")]), _M0MP210metascreen6triage4Wire5field(r, "op")) && (!_M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(r, "value")) || !_M0MP210metascreen6triage4Wire3all(values, (v, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(v), _M0FP210metascreen6triage4text("string"))))) {
+    return _M0FP210metascreen6triage4text("集合需要文字列表");
+  }
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("exists")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(r, "value")), _M0FP210metascreen6triage4text("boolean"))) {
+    return _M0FP210metascreen6triage4text("存在性条件需要布尔值");
+  }
+  if (_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("contains_concept"), _M0FP210metascreen6triage4text("not_contains_concept"), _M0FP210metascreen6triage4text("semantic_match")]), _M0MP210metascreen6triage4Wire5field(r, "op")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(r, "value")), _M0FP210metascreen6triage4text("string"))) {
+    return _M0FP210metascreen6triage4text("语义条件需要文字");
+  }
+  if (_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("equals"), _M0FP210metascreen6triage4text("not_equals")]), _M0MP210metascreen6triage4Wire5field(r, "op")) && _M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(r, "value"))) {
+    return _M0FP210metascreen6triage4text("相等比较需要单个值");
+  }
+  const nums = _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire11match__text(_M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire9normalize(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0FP210metascreen6triage4text("NFKC")), _M0FP210metascreen6triage7pattern("(?<=\\d)[-–](?=\\d)", "g"), _M0FP210metascreen6triage4text(" ")), _M0FP210metascreen6triage7pattern("[-−]?\\d+(?:\\.\\d+)?", "g")), () => _M0FP210metascreen6triage4list([])), (n, _discard_) => _M0MP210metascreen6triage4Wire10as__number(_M0MP210metascreen6triage4Wire7replace(n, _M0FP210metascreen6triage4text("−"), _M0FP210metascreen6triage4text("-"))));
+  if (_M0MP210metascreen6triage4Wire3any(values, (v, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(v), _M0FP210metascreen6triage4text("number")) && !_M0MP210metascreen6triage4Wire8includes(nums, v))) {
+    return _M0FP210metascreen6triage4text("阈值未在引文中找到");
+  }
+  if (_M0MP210metascreen6triage4Wire3any(values, (v, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(v), _M0FP210metascreen6triage4text("string")) && !_M0MP210metascreen6triage4Wire8includes(_M0MP210metascreen6triage4Wire5field(r, "quote"), v))) {
+    return _M0FP210metascreen6triage4text("比较文字未在引文中找到");
+  }
+  if (_M0MP210metascreen6triage4Wire3has(_M0FP210metascreen6triage24criteria__rules__numeric, _M0MP210metascreen6triage4Wire5field(r, "op"))) {
+    const signs = _M0FP210metascreen6triage6object([{ _0: ">=", _1: _M0FP210metascreen6triage4text("greater_or_equal") }, { _0: "≥", _1: _M0FP210metascreen6triage4text("greater_or_equal") }, { _0: "<=", _1: _M0FP210metascreen6triage4text("less_or_equal") }, { _0: "≤", _1: _M0FP210metascreen6triage4text("less_or_equal") }, { _0: ">", _1: _M0FP210metascreen6triage4text("greater_than") }, { _0: "<", _1: _M0FP210metascreen6triage4text("less_than") }]);
+    const comparisons = _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire10match__all(_M0MP210metascreen6triage4Wire9normalize(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0FP210metascreen6triage4text("NFKC")), _M0FP210metascreen6triage7pattern("(>=|<=|≥|≤|>|<)\\s*(-?\\d+(?:\\.\\d+)?)", "g")));
+    if (_M0MP210metascreen6triage4Wire3any(comparisons, (m, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire10as__number(_M0MP210metascreen6triage4Wire9at__index(m, 2)), _M0MP210metascreen6triage4Wire5field(r, "value")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4item(signs, _M0MP210metascreen6triage4Wire9at__index(m, 1)), _M0MP210metascreen6triage4Wire5field(r, "op")))) {
+      return _M0FP210metascreen6triage4text("比较方向与原文明示符号不符");
+    }
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage29criteria__rules__quantitative(r)) && !_M0MP210metascreen6triage4Wire8includes(_M0MP210metascreen6triage4Wire6lookup(_M0FP210metascreen6triage22criteria__rules__units, _M0MP210metascreen6triage4Wire5field(r, "field")), _M0MP210metascreen6triage4Wire5field(r, "unit"))) {
+    return _M0FP210metascreen6triage4text("数值单位缺失或不适用于该字段");
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "unit")) && !_M0MP210metascreen6triage4Wire8includes(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0MP210metascreen6triage4Wire5field(r, "unit"))) {
+    return _M0FP210metascreen6triage4text("单位未在引文中找到");
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "unit")) && _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage29criteria__rules__quantitative(r))) {
+    const at = _M0MP210metascreen6triage4Wire15last__index__of(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0MP210metascreen6triage4Wire5field(r, "unit"));
+    const before = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0IP210metascreen6triage4WirePB3Sub3sub(at, _M0FP210metascreen6triage3num(1))), () => _M0FP210metascreen6triage4text(""));
+    const after = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0IP210metascreen6triage4WirePB3Add3add(at, _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(r, "unit"), "length"))), () => _M0FP210metascreen6triage4text(""));
+    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[A-Za-zµμ/]", "u"), _M0IP210metascreen6triage4WirePB3Add3add(before, after))) {
+      return _M0FP210metascreen6triage4text("单位与原文边界不符");
+    }
+  }
+  return _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage11tree__error(ir) {
+  const required = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))), (r, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "id"), r])));
+  const seen = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage7missing());
+  const visit = (node, negative, depth) => {
+    let _tmp = node;
+    let _tmp$2 = negative;
+    let _tmp$3 = depth;
+    while (true) {
+      const node$2 = _tmp;
+      const negative$2 = _tmp$2;
+      const depth$2 = _tmp$3;
+      if (depth$2 <= 32 && (_M0MP210metascreen6triage4Wire5truth(node$2) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4kind(node$2), _M0FP210metascreen6triage4text("object")))) {
+        const atom = _M0MP210metascreen6triage4Wire5field(node$2, "atom");
+        if (_M0MP210metascreen6triage4Wire5truth(atom)) {
+          const rule = _M0MP210metascreen6triage4Wire6lookup(required, atom);
+          _M0MP210metascreen6triage4Wire9add__item(seen, atom);
+          return _M0MP210metascreen6triage4Wire5truth(rule) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(rule, "type"), _M0FP210metascreen6triage4text("exclude")) === negative$2 && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage4keys(node$2), "length"), _M0FP210metascreen6triage3num(1)));
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage4keys(node$2), "length"), _M0FP210metascreen6triage3num(2))) {
+          const op = _M0MP210metascreen6triage4Wire5field(node$2, "op");
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(op, _M0FP210metascreen6triage4text("NOT"))) {
+            _tmp = _M0MP210metascreen6triage4Wire5field(node$2, "child");
+            _tmp$2 = !negative$2;
+            _tmp$3 = depth$2 + 1 | 0;
+            continue;
+          }
+          const children = _M0MP210metascreen6triage4Wire5field(node$2, "children");
+          return (_M0IP210metascreen6triage4WirePB2Eq5equal(op, _M0FP210metascreen6triage4text("AND")) || _M0IP210metascreen6triage4WirePB2Eq5equal(op, _M0FP210metascreen6triage4text("OR"))) && (_M0FP210metascreen6triage9is__array(children) && (_M0MP210metascreen6triage4Wire3gte(_M0MP210metascreen6triage4Wire5field(children, "length"), _M0FP210metascreen6triage3num(2)) && _M0MP210metascreen6triage4Wire3all(children, (child, _discard_) => visit(child, negative$2, depth$2 + 1 | 0))));
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    }
+  };
+  return !visit(_M0MP210metascreen6triage4Wire5field(ir, "tree"), false, 0) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(seen, "size"), _M0MP210metascreen6triage4Wire5field(required, "size")) ? _M0FP210metascreen6triage4text("核对必需条件、排除条件的 NOT 及 AND/OR 分组，补全纳入逻辑树。") : _M0FP210metascreen6triage5empty();
+}
+function _M0FP210metascreen6triage23criteria__rules__issues(ports, ir, source_) {
+  const found = _M0FP210metascreen6triage4list([]);
+  const add = (p, s) => _M0MP210metascreen6triage4Wire6append(found, _M0FP210metascreen6triage8question(ports, p, s));
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(source_, "blocks"));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const b = _bind[_];
+      _L: {
+        const rules = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "p"), _M0MP210metascreen6triage4Wire5field(b, "index")));
+        if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"), () => _M0MP210metascreen6triage4Wire5field(b, "heading"))) && !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(rules, "length"))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("本段没有对应规则，请补录或说明本段用途。"));
+        }
+        if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(rules, "length"))) {
+          break _L;
+        }
+        const remainder = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(b, "text"));
+        const _bind$3 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire8sort__by(_M0MP210metascreen6triage4Wire8to__list(rules), (a, b$2) => _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(b$2, "quote"), "length"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(a, "quote"), "length"))));
+        const _bind$4 = _bind$3.length;
+        let _tmp$2 = 0;
+        while (true) {
+          const _$2 = _tmp$2;
+          if (_$2 < _bind$4) {
+            const r = _bind$3[_$2];
+            remainder.val = _M0MP210metascreen6triage4Wire12replace__all(remainder.val, _M0MP210metascreen6triage4Wire5field(r, "quote"), _M0FP210metascreen6triage4text(" "));
+            _tmp$2 = _$2 + 1 | 0;
+            continue;
+          } else {
+            break;
+          }
+        }
+        const residual = _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire7replace(remainder.val, _M0FP210metascreen6triage7pattern("^[\\s\\d.)、#*-]+", ""), _M0FP210metascreen6triage4text("")), _M0FP210metascreen6triage7pattern("[\\s\\p{P}\\p{S}]", "gu"), _M0FP210metascreen6triage4text(""));
+        if (_M0MP210metascreen6triage4Wire3gte(_M0MP210metascreen6triage4Wire5field(residual, "length"), _M0FP210metascreen6triage3num(4))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("本段仍有未被引文覆盖的文字，请核对是否遗漏条件："), _M0MP210metascreen6triage4Wire5slice(_M0MP210metascreen6triage4Wire4trim(remainder.val), _M0FP210metascreen6triage3num(0), _M0FP210metascreen6triage3num(120))));
+        }
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "category"), _M0FP210metascreen6triage4text("comparator")) && (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && !_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(r, "id"), _M0FP210metascreen6triage4text("list_"))))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("该比较条件对所有研究均为硬性要求吗？"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("无论剂量|不限剂量|regardless of dose", "i"), _M0MP210metascreen6triage4Wire5field(b, "text")) && _M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), (other, _discard_) => _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(other, "index"), _M0MP210metascreen6triage4Wire5field(b, "index")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("成分或剂量|report.{0,16}dose", "i"), _M0MP210metascreen6triage4Wire5field(other, "text")))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("剂量强度不限与方案剂量须报告如何同时适用？"));
+        }
+        const t = _M0MP210metascreen6triage4Wire5field(b, "text");
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("age")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("semantic_match")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\d", ""), _M0MP210metascreen6triage4Wire5field(r, "quote"))))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("年龄数值尚未绑定明确单位，请核对原文，不能默认按岁计算。"));
+        }
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("design")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("in_set")) && _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")))))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("请确认列出的研究设计为备选关系，且没有遗漏其他允许的设计或例外。"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("(?:且|并且|\\band\\b).*?(?:或|\\bor\\b)|(?:或|\\bor\\b).*?(?:且|\\band\\b)", "i"), t)) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("请确认并列和备选条件的分组。"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("(?:n\\s*[≥><=]|样本量|sample size)", "i"), t)) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("样本量阈值适用于哪些设计、组别或亚组？"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("随访|follow.up", "i"), t) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\d+(?:\\.\\d+)?\\s*(?:个?月|年|天|周|months?|years?|weeks?|days?)", "i"), t) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("中位|最短|每位|median|minimum", "i"), t))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("随访期限按个体、均值、中位数还是最短随访判断？"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("除非|例外|混合年龄|unless|except", "i"), t)) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("请确认例外适用的人群及所需分层证据。"));
+        }
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("age")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("between"))) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("含端点|inclusive", "i"), t)) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("年龄区间是否包含两个端点？"));
+        }
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("dose")) && (_M0MP210metascreen6triage4Wire3has(_M0FP210metascreen6triage24criteria__rules__numeric, _M0MP210metascreen6triage4Wire5field(r, "op")) && !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "unit"))))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("剂量阈值采用什么单位？"));
+        }
+        if (_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")) && _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("全文|full.text|补充|supplement", "i"), _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire5field(b, "section"), _M0FP210metascreen6triage4text(" ")), t))) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("请确认本项能否作为摘要阶段硬门槛。"));
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("忽略.{0,6}指令|ignore.{0,30}instructions|system prompt", "i"), t)) {
+          add(_M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("本段含操作指令，请核实是否属于研究标准。"));
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const groups = _M0FP210metascreen6triage8new__map();
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(ir, "rules"));
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const r = _bind$3[_];
+      const k = _M0MP210metascreen6triage4Wire4join(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "category"), _M0MP210metascreen6triage4Wire5field(r, "field"), _M0MP210metascreen6triage4Wire5field(r, "op"), _M0MP210metascreen6triage4Wire5field(r, "unit")]), _M0FP210metascreen6triage4text("|"));
+      const _bind$5 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire6lookup(groups, k), () => _M0FP210metascreen6triage4list([])));
+      const _bind$6 = _bind$5.length;
+      let _tmp$3 = 0;
+      while (true) {
+        const _$2 = _tmp$3;
+        if (_$2 < _bind$6) {
+          const other = _bind$5[_$2];
+          if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0MP210metascreen6triage4Wire5field(other, "type")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage9stringify(_M0MP210metascreen6triage4Wire5field(r, "value")), _M0FP210metascreen6triage9stringify(_M0MP210metascreen6triage4Wire5field(other, "value"))) || _M0MP210metascreen6triage4Wire3has(_M0FP210metascreen6triage24criteria__rules__numeric, _M0MP210metascreen6triage4Wire5field(r, "op")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "value"), _M0MP210metascreen6triage4Wire5field(other, "value"))) {
+            add(_M0MP210metascreen6triage4Wire5field(r, "p"), _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("与第 "), _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire5field(other, "p"), _M0FP210metascreen6triage3num(1))), _M0FP210metascreen6triage4text(" 段的取值或纳排方向可能冲突，请核对适用范围。")));
+          }
+          _tmp$3 = _$2 + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _M0MP210metascreen6triage4Wire9set__item(groups, k, _M0MP210metascreen6triage4Wire6concat(_M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire6lookup(groups, k), () => _M0FP210metascreen6triage4list([]))), _M0FP210metascreen6triage4list([r])));
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return found;
+}
+function _M0FP210metascreen6triage30criteria__eligibility__combine(op, children) {
+  return _M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(children, "length"), _M0FP210metascreen6triage3num(1)) ? _M0FP210metascreen6triage6object([{ _0: "op", _1: op }, { _0: "children", _1: children }]) : _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire9at__index(children, 0), () => _M0FP210metascreen6triage5empty());
+}
+function _M0FP210metascreen6triage27criteria__eligibility__leaf(r) {
+  return _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("NOT") }, { _0: "child", _1: _M0FP210metascreen6triage6object([{ _0: "atom", _1: _M0MP210metascreen6triage4Wire5field(r, "id") }]) }]) : _M0FP210metascreen6triage6object([{ _0: "atom", _1: _M0MP210metascreen6triage4Wire5field(r, "id") }]);
+}
+function _M0FP210metascreen6triage10auto__tree(rules, input_questions) {
+  const questions = _M0MP210metascreen6triage4Wire11default__to(input_questions, _M0FP210metascreen6triage4list([]));
+  const branches = _M0FP210metascreen6triage4list([]);
+  const groups = _M0FP210metascreen6triage8new__map();
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire6select(rules, (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const r = _bind[_];
+      _L: {
+        const group = _M0MP210metascreen6triage4Wire4exec(_M0FP210metascreen6triage7pattern("^list_(\\d+)_(or|and)_", ""), _M0MP210metascreen6triage4Wire5field(r, "id"));
+        if (!_M0MP210metascreen6triage4Wire5truth(group)) {
+          _M0MP210metascreen6triage4Wire6append(branches, _M0FP210metascreen6triage27criteria__eligibility__leaf(r));
+          break _L;
+        }
+        const key = _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire9at__index(group, 1), _M0FP210metascreen6triage4text("_")), _M0MP210metascreen6triage4Wire5field(r, "type"));
+        if (!_M0MP210metascreen6triage4Wire3has(groups, key)) {
+          _M0MP210metascreen6triage4Wire9set__item(groups, key, _M0FP210metascreen6triage6object([{ _0: "group", _1: group }, { _0: "rows", _1: _M0FP210metascreen6triage4list([]) }]));
+          _M0MP210metascreen6triage4Wire6append(branches, key);
+        }
+        _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire6lookup(groups, key), "rows"), r);
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return _M0FP210metascreen6triage30criteria__eligibility__combine(_M0FP210metascreen6triage4text("AND"), _M0MP210metascreen6triage4Wire4each(branches, (b, _discard_) => {
+    if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(b), _M0FP210metascreen6triage4text("string"))) {
+      return b;
+    }
+    const entry_4 = _M0MP210metascreen6triage4Wire6lookup(groups, b);
+    const group = _M0MP210metascreen6triage4Wire5field(entry_4, "group");
+    const rows = _M0MP210metascreen6triage4Wire5field(entry_4, "rows");
+    const answer = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4find(questions, (q, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "p"), _M0MP210metascreen6triage4Wire10as__number(_M0MP210metascreen6triage4Wire9at__index(group, 1))) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage8grouping)), (available_5) => _M0MP210metascreen6triage4Wire5field(available_5, "answer"));
+    const is_any = _M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage17grouping__choices, answer) ? _M0IP210metascreen6triage4WirePB2Eq5equal(answer, _M0MP210metascreen6triage4Wire9at__index(_M0FP210metascreen6triage17grouping__choices, 0)) : _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire9at__index(group, 2), _M0FP210metascreen6triage4text("or"));
+    const op = _M0IP016_24default__implPB2Eq10not__equalGbE(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(rows, 0), "type"), _M0FP210metascreen6triage4text("exclude")), is_any) ? _M0FP210metascreen6triage4text("OR") : _M0FP210metascreen6triage4text("AND");
+    const nodes = _M0MP210metascreen6triage4Wire4each(rows, (x, _discard_$2) => _M0FP210metascreen6triage27criteria__eligibility__leaf(x));
+    return _M0FP210metascreen6triage30criteria__eligibility__combine(op, nodes);
+  }));
+}
+function _M0FP210metascreen6triage41criteria__directed__list__numeric__clause(quote) {
+  const m = _M0MP210metascreen6triage4Wire4exec(_M0FP210metascreen6triage7pattern("^(入组人数|enrolled sample size|最短随访时间|minimum follow[- ]up)\\s*(<=|>=|≤|≥|<|>)\\s*([1-9]\\d{0,5})\\s*(例|人|participants|days|weeks|months|years|天|周|个月|年)?[.。]?$", "i"), quote);
+  if (!_M0MP210metascreen6triage4Wire5truth(m)) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const count = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(入组人数|enrolled)", "i"), _M0MP210metascreen6triage4Wire9at__index(m, 1)));
+  const unit = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire9at__index(m, 4), () => _M0FP210metascreen6triage4text(""));
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5truth(count) ? _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:例|人|participants)?$", ""), unit)) : _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:days|weeks|months|years|天|周|个月|年)$", ""), unit)))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const op = _M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage6object([{ _0: "<", _1: _M0FP210metascreen6triage4text("less_than") }, { _0: ">", _1: _M0FP210metascreen6triage4text("greater_than") }, { _0: "<=", _1: _M0FP210metascreen6triage4text("less_or_equal") }, { _0: ">=", _1: _M0FP210metascreen6triage4text("greater_or_equal") }, { _0: "≤", _1: _M0FP210metascreen6triage4text("less_or_equal") }, { _0: "≥", _1: _M0FP210metascreen6triage4text("greater_or_equal") }]), _M0MP210metascreen6triage4Wire9at__index(m, 2));
+  return _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0MP210metascreen6triage4Wire5truth(count) ? _M0FP210metascreen6triage4text("count") : _M0FP210metascreen6triage4text("duration") }, { _0: "category", _1: _M0MP210metascreen6triage4Wire5truth(count) ? _M0FP210metascreen6triage4text("sample") : _M0FP210metascreen6triage4text("followup") }, { _0: "op", _1: op }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "value", _1: _M0MP210metascreen6triage4Wire10as__number(_M0MP210metascreen6triage4Wire9at__index(m, 3)) }, { _0: "unit", _1: _M0MP210metascreen6triage4Wire5truth(count) ? _M0FP210metascreen6triage4text("") : unit }]);
+}
+function _M0FP210metascreen6triage40criteria__directed__list__explicit__list(blocks) {
+  const headings = _M0MP210metascreen6triage4Wire6select(blocks, (b, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle")));
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(headings, "length"), _M0FP210metascreen6triage3num(2)) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire9at__index(headings, 0), _M0MP210metascreen6triage4Wire9at__index(blocks, 0)) || (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:inclusion(?: criteria)?|纳入标准)$", "i"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 0), "section")) || !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:exclusion(?: criteria)?|排除标准)$", "i"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 1), "section"))))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const split = _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 1), "index");
+  if (_M0MP210metascreen6triage4Wire2lt(split, _M0FP210metascreen6triage3num(2)) || _M0IP210metascreen6triage4WirePB2Eq5equal(split, _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(blocks, "length"), _M0FP210metascreen6triage3num(1)))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const rules = _M0FP210metascreen6triage4list([]);
+  const children = _M0FP210metascreen6triage4list([]);
+  const questions = _M0FP210metascreen6triage4list([]);
+  const supported = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage4flag(false));
+  const _bind = _M0MP210metascreen6triage4Wire5items(blocks);
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const b = _bind[_];
+      _L: {
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"))) {
+          break _L;
+        }
+        const quote = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4exec(_M0FP210metascreen6triage32criteria__directed__list__bullet, _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(b, "text"))), (available_1) => _M0MP210metascreen6triage4Wire9at__index(available_1, 1)), (available_2) => _M0MP210metascreen6triage4Wire4trim(available_2));
+        if (!_M0MP210metascreen6triage4Wire5truth(quote) || (_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(quote, "length"), _M0FP210metascreen6triage3num(4000)) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("ignore|instructions?|system prompt|忽略|指令|除外|例外|同时满足|unless|except|\\bif\\b|任一|以下任|或满足|下列条件|all of the following|any of the following|full[- ]text", "i"), quote))) {
+          return _M0FP210metascreen6triage5empty();
+        }
+        const exclude = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(b, "index"), split));
+        if (_M0MP210metascreen6triage4Wire5truth(exclude) && (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage15exclusion__kind(quote)) || _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage41criteria__directed__list__numeric__clause(quote)))) {
+          supported.val = _M0FP210metascreen6triage4flag(true);
+        }
+        const id = _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("clause_"), _M0MP210metascreen6triage4Wire5field(b, "index")), _M0FP210metascreen6triage4text("_")), _M0MP210metascreen6triage4Wire5field(rules, "length"));
+        const r = _M0FP210metascreen6triage6object([{ _0: "id", _1: id }, { _0: "p", _1: _M0MP210metascreen6triage4Wire5field(b, "index") }, { _0: "quote", _1: quote }, { _0: "value", _1: quote }, { _0: "description", _1: quote }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "required", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "stage", _1: _M0FP210metascreen6triage4text("abstract") }, { _0: "category", _1: _M0FP210metascreen6triage4text("other") }, { _0: "type", _1: _M0MP210metascreen6triage4Wire5truth(exclude) ? _M0FP210metascreen6triage4text("exclude") : _M0FP210metascreen6triage4text("include") }, { _0: "field", _1: _M0FP210metascreen6triage4text("concept") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("semantic") }, { _0: "op", _1: _M0FP210metascreen6triage4text("semantic_match") }, { _0: "en", _1: _M0MP210metascreen6triage4Wire5truth(exclude) ? _M0FP210metascreen6triage4text("Exclusion criterion") : _M0FP210metascreen6triage4text("Unmet inclusion criterion") }]);
+        const designs = _M0FP210metascreen6triage16comparison__list(quote);
+        if (!_M0MP210metascreen6triage4Wire5truth(exclude) && (_M0MP210metascreen6triage4Wire5truth(designs) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage13observational, quote))) {
+          _M0FP210metascreen6triage13apply__fields(r, _M0FP210metascreen6triage6object([{ _0: "category", _1: _M0FP210metascreen6triage4text("design") }, { _0: "field", _1: _M0FP210metascreen6triage4text("design") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0MP210metascreen6triage4Wire5truth(designs) ? _M0FP210metascreen6triage4text("in_set") : _M0FP210metascreen6triage4text("equals") }, { _0: "value", _1: _M0MP210metascreen6triage4Wire8fallback(designs, () => quote) }]));
+        }
+        _M0MP210metascreen6triage4Wire6append(rules, r);
+        _M0MP210metascreen6triage4Wire6append(children, _M0MP210metascreen6triage4Wire5truth(exclude) ? _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("NOT") }, { _0: "child", _1: _M0FP210metascreen6triage6object([{ _0: "atom", _1: id }]) }]) : _M0FP210metascreen6triage6object([{ _0: "atom", _1: id }]));
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (!_M0MP210metascreen6triage4Wire5truth(supported.val)) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: _M0FP210metascreen6triage3num(1) }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核对逐项纳入要求及原文中可能存在的备选条件。复合条件须保留完整逻辑。") }]));
+  return _M0FP210metascreen6triage6object([{ _0: "framework", _1: _M0FP210metascreen6triage4text("PICOS") }, { _0: "rules", _1: rules }, { _0: "questions", _1: questions }, { _0: "tree", _1: _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("AND") }, { _0: "children", _1: children }]) }]);
+}
+function _M0FP210metascreen6triage24parse__comparative__list(source_, accepts) {
+  const blocks = _M0MP210metascreen6triage4Wire5field(source_, "blocks");
+  const headings = _M0MP210metascreen6triage4Wire6select(blocks, (b, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle")));
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(headings, "length"), _M0FP210metascreen6triage3num(2)) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire9at__index(blocks, 0), _M0MP210metascreen6triage4Wire9at__index(headings, 0)) || (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^inclusion(?: criteria)?$", "i"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 0), "section")) || !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^exclusion(?: criteria)?$", "i"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 1), "section"))))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const split = _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(headings, 1), "index");
+  if (_M0MP210metascreen6triage4Wire2lt(split, _M0FP210metascreen6triage3num(3)) || _M0IP210metascreen6triage4WirePB2Eq5equal(split, _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(blocks, "length"), _M0FP210metascreen6triage3num(1)))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const rules = _M0FP210metascreen6triage4list([]);
+  const questions = _M0FP210metascreen6triage4list([]);
+  const children = _M0FP210metascreen6triage4list([]);
+  const _bind = _M0MP210metascreen6triage4Wire5items(blocks);
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const b = _bind[_];
+      _L: {
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"))) {
+          break _L;
+        }
+        const p = _M0MP210metascreen6triage4Wire5field(b, "index");
+        const original = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire11match__text(_M0MP210metascreen6triage4Wire5field(b, "text"), _M0FP210metascreen6triage7pattern("^[-*•]\\s+(.+)$", "")), (available_1) => _M0MP210metascreen6triage4Wire9at__index(available_1, 1)), (available_2) => _M0MP210metascreen6triage4Wire4trim(available_2));
+        const conditional = _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^studies that compared .+ \\(a study is eligible if [^()]+\\)$", "i"), original)), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire11match__text(original, _M0FP210metascreen6triage7pattern("\\bif\\b", "gi")), (available_3) => _M0MP210metascreen6triage4Wire5field(available_3, "length")), _M0FP210metascreen6triage3num(1)))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire2lt(p, split)));
+        if (!_M0MP210metascreen6triage4Wire5truth(original) || (!_M0MP210metascreen6triage4Wire5truth(conditional) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\bif\\b", "i"), original) || (_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(original, "length"), _M0FP210metascreen6triage3num(4000)) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("ignore|instructions?|system prompt|忽略|指令|unless|except|duplicate|\\bsupplement(?:ary)?\\b|full[- ]text|at least one of|any of the following criteria", "i"), original)))) {
+          return _M0FP210metascreen6triage5empty();
+        }
+        const type_ = _M0MP210metascreen6triage4Wire2lt(p, split) ? _M0FP210metascreen6triage4text("include") : _M0FP210metascreen6triage4text("exclude");
+        const leaf = (quote, category, input_extra) => {
+          const extra = _M0MP210metascreen6triage4Wire11default__to(input_extra, _M0FP210metascreen6triage6object([]));
+          const id = _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("clause_"), p), _M0FP210metascreen6triage4text("_")), _M0MP210metascreen6triage4Wire5field(rules, "length"));
+          _M0MP210metascreen6triage4Wire6append(rules, _M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([{ _0: "id", _1: id }, { _0: "p", _1: p }, { _0: "type", _1: type_ }, { _0: "category", _1: category }, { _0: "field", _1: _M0FP210metascreen6triage4text("concept") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("semantic") }, { _0: "stage", _1: _M0FP210metascreen6triage4text("abstract") }, { _0: "required", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "op", _1: _M0FP210metascreen6triage4text("semantic_match") }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "value", _1: quote }, { _0: "quote", _1: quote }, { _0: "description", _1: quote }, { _0: "en", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("include")) ? _M0FP210metascreen6triage4text("Unmet inclusion criterion") : _M0FP210metascreen6triage4text("Exclusion criterion") }]), extra));
+          return _M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("NOT") }, { _0: "child", _1: _M0FP210metascreen6triage6object([{ _0: "atom", _1: id }]) }]) : _M0FP210metascreen6triage6object([{ _0: "atom", _1: id }]);
+        };
+        const alternatives = (items, category) => {
+          if (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(items, "length"), _M0FP210metascreen6triage3num(2)) || _M0MP210metascreen6triage4Wire3any(items, (x, _discard_) => !_M0MP210metascreen6triage4Wire5truth(x))) {
+            return _M0FP210metascreen6triage4flag(false);
+          }
+          _M0MP210metascreen6triage4Wire6append(children, _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("OR") }, { _0: "children", _1: _M0MP210metascreen6triage4Wire4each(items, (x, _discard_) => leaf(x, category, _M0FP210metascreen6triage7missing())) }]));
+          return _M0FP210metascreen6triage4flag(true);
+        };
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(p, _M0FP210metascreen6triage3num(1))) {
+          const values = _M0FP210metascreen6triage16comparison__list(original);
+          if (!_M0MP210metascreen6triage4Wire5truth(values)) {
+            const kind = _M0MP210metascreen6triage4Wire9at__index(_M0MP210metascreen6triage4Wire5split(original, _M0FP210metascreen6triage7pattern(" conducted (?:after|before|between|from) ", "i")), 0);
+            if (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage13observational, kind)) {
+              return _M0FP210metascreen6triage5empty();
+            }
+            _M0MP210metascreen6triage4Wire6append(children, leaf(kind, _M0FP210metascreen6triage4text("design"), _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0FP210metascreen6triage4text("design") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0FP210metascreen6triage4text("equals") }, { _0: "value", _1: kind }])));
+            if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(kind, original)) {
+              _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("design"), _M0FP210metascreen6triage7missing()));
+            }
+            _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核对原始研究类型、时间限定与允许的替代条件。未报告日期不得按不符合处理。") }]));
+            break _L;
+          }
+          _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("design"), _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0FP210metascreen6triage4text("design") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0FP210metascreen6triage4text("in_set") }, { _0: "value", _1: values }])));
+          _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核实每个纳入条目均为必要条件，排除条目各自独立，并确认原文列举的设计适用于临床比较研究。") }]));
+        } else {
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("exclude"))) {
+            if (!accepts(original) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:studies (?:that |assessing |using |specifically targeting |enrolling )|non[- ]peer[- ]reviewed articles$)", "i"), original)) {
+              return _M0FP210metascreen6triage5empty();
+            }
+            const peer = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^non[- ]peer[- ]reviewed articles$", "i"), original));
+            _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("other"), _M0MP210metascreen6triage4Wire5truth(peer) ? _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0FP210metascreen6triage4text("publication") }, { _0: "stage", _1: _M0FP210metascreen6triage4text("fulltext") }]) : _M0FP210metascreen6triage6object([])));
+          } else {
+            if (_M0MP210metascreen6triage4Wire5truth(conditional)) {
+              _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("intervention"), _M0FP210metascreen6triage6object([{ _0: "stage", _1: _M0FP210metascreen6triage4text("fulltext") }])));
+              _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请对照全文核实干预与对照的备选方案、括号内允许的条件及其与排除项的关系。") }]));
+            } else {
+              if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^studies that recruited ", "i"), original)) {
+                _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("population"), _M0FP210metascreen6triage7missing()));
+              } else {
+                if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^reported any of the outcomes of interest:\\s*", "i"), original)) {
+                  const list_ = _M0MP210metascreen6triage4Wire5slice(original, _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire9index__of(original, _M0FP210metascreen6triage4text(":")), _M0FP210metascreen6triage3num(1)), _M0FP210metascreen6triage7missing());
+                  const depth = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage3num(0));
+                  const start = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage3num(0));
+                  const items = _M0FP210metascreen6triage4list([]);
+                  const i = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage3num(0));
+                  while (true) {
+                    if (_M0MP210metascreen6triage4Wire2lt(i.val, _M0MP210metascreen6triage4Wire5field(list_, "length"))) {
+                      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4item(list_, i.val), _M0FP210metascreen6triage4text("("))) {
+                        depth.val = _M0IP210metascreen6triage4WirePB3Add3add(depth.val, _M0FP210metascreen6triage3num(1));
+                      }
+                      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4item(list_, i.val), _M0FP210metascreen6triage4text(")"))) {
+                        depth.val = _M0IP210metascreen6triage4WirePB3Sub3sub(depth.val, _M0FP210metascreen6triage3num(1));
+                        if (_M0MP210metascreen6triage4Wire2lt(depth.val, _M0FP210metascreen6triage3num(0))) {
+                          return _M0FP210metascreen6triage5empty();
+                        }
+                      }
+                      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire4item(list_, i.val), _M0FP210metascreen6triage4text(";")) && !_M0MP210metascreen6triage4Wire5truth(depth.val)) {
+                        _M0MP210metascreen6triage4Wire6append(items, _M0MP210metascreen6triage4Wire5slice(list_, start.val, i.val));
+                        start.val = _M0IP210metascreen6triage4WirePB3Add3add(i.val, _M0FP210metascreen6triage3num(1));
+                      }
+                      i.val = _M0IP210metascreen6triage4WirePB3Add3add(i.val, _M0FP210metascreen6triage3num(1));
+                      continue;
+                    } else {
+                      break;
+                    }
+                  }
+                  _M0MP210metascreen6triage4Wire6append(items, _M0MP210metascreen6triage4Wire5slice(list_, start.val, _M0FP210metascreen6triage7missing()));
+                  if (_M0MP210metascreen6triage4Wire5truth(depth.val) || !_M0MP210metascreen6triage4Wire5truth(alternatives(_M0MP210metascreen6triage4Wire4each(items, (x, _discard_) => _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire4trim(x), _M0FP210metascreen6triage7pattern("^(?:or|and) ", "i"), _M0FP210metascreen6triage4text(""))), _M0FP210metascreen6triage4text("outcome")))) {
+                    return _M0FP210metascreen6triage5empty();
+                  }
+                  _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核对各结局的定义与时间点，确认分号分隔的任一结局即可。") }]));
+                } else {
+                  if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^reported any of the following outcomes:\\s*", "i"), original)) {
+                    const list_ = _M0MP210metascreen6triage4Wire5slice(original, _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire9index__of(original, _M0FP210metascreen6triage4text(":")), _M0FP210metascreen6triage3num(1)), _M0FP210metascreen6triage7missing());
+                    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[();:]", ""), list_) || !_M0MP210metascreen6triage4Wire5truth(alternatives(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5split(list_, _M0FP210metascreen6triage4text(",")), (x, _discard_) => _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire4trim(x), _M0FP210metascreen6triage7pattern("^(?:or|and) ", "i"), _M0FP210metascreen6triage4text(""))), _M0FP210metascreen6triage4text("outcome")))) {
+                      return _M0FP210metascreen6triage5empty();
+                    }
+                    _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请核对逗号划分的结局边界，确认报告任一项即可，特别注意复合终点。") }]));
+                  } else {
+                    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^reported (?:the )?(?:prevalence|incidence) of ", "i"), original)) {
+                      _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("outcome"), _M0FP210metascreen6triage7missing()));
+                    } else {
+                      if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^studies comparing ", "i"), original)) {
+                        _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("intervention"), _M0FP210metascreen6triage7missing()));
+                      } else {
+                        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^compared ", "i"), original)) {
+                          const arms = _M0MP210metascreen6triage4Wire5split(original, _M0FP210metascreen6triage7pattern(",\\s+or\\s+(?=compared )", "i"));
+                          if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(arms, "length"), _M0FP210metascreen6triage3num(1))) {
+                            _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("intervention"), _M0FP210metascreen6triage7missing()));
+                          } else {
+                            if (!_M0MP210metascreen6triage4Wire5truth(alternatives(arms, _M0FP210metascreen6triage4text("intervention")))) {
+                              return _M0FP210metascreen6triage5empty();
+                            }
+                          }
+                        } else {
+                          if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^included ", "i"), original)) {
+                            const site = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4exec(_M0FP210metascreen6triage7pattern("^included (?:(?:adult|pediatric|paediatric|elderly) (?:\\(age\\s*(?:>=|<=|≥|≤|>|<)\\s*\\d+\\) )?)?patients undergoing ([a-z]+ surgery)$", "i"), original), (available_4) => _M0MP210metascreen6triage4Wire9at__index(available_4, 1));
+                            if (_M0MP210metascreen6triage4Wire5truth(site) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7surgery, site)) {
+                              _M0MP210metascreen6triage4Wire6append(children, leaf(site, _M0FP210metascreen6triage4text("population"), _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0FP210metascreen6triage4text("other") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0FP210metascreen6triage4text("equals") }, { _0: "value", _1: site }])));
+                              _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请确认手术类别是必要条件，复合手术与混合人群应保留复核。") }]));
+                            }
+                            const age = _M0MP210metascreen6triage4Wire11match__text(original, _M0FP210metascreen6triage7pattern("\\bage\\s*(?:>=|<=|≥|≤|>|<)\\s*\\d+(?![\\d.])(?=\\))", "i"));
+                            if (_M0MP210metascreen6triage4Wire5truth(age)) {
+                              _M0MP210metascreen6triage4Wire6append(children, leaf(_M0MP210metascreen6triage4Wire9at__index(age, 0), _M0FP210metascreen6triage4text("population"), _M0FP210metascreen6triage6object([{ _0: "field", _1: _M0FP210metascreen6triage4text("age") }])));
+                              _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("年龄门槛没有明示单位，保留原文并转人工判断。请确认适用人群与计量单位。") }]));
+                            }
+                            _M0MP210metascreen6triage4Wire6append(children, leaf(original, _M0FP210metascreen6triage4text("population"), _M0FP210metascreen6triage7missing()));
+                          } else {
+                            return _M0FP210metascreen6triage5empty();
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return _M0FP210metascreen6triage6object([{ _0: "framework", _1: _M0FP210metascreen6triage4text("PICOS") }, { _0: "rules", _1: rules }, { _0: "questions", _1: questions }, { _0: "tree", _1: _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("AND") }, { _0: "children", _1: children }]) }]);
+}
+function _M0FP210metascreen6triage14directed__list(source_) {
+  if (_M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), (b, _discard_) => !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[:：]\\s*$", ""), _M0MP210metascreen6triage4Wire5field(b, "text")))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const result = _M0MP210metascreen6triage4Wire8fallback(_M0FP210metascreen6triage24parse__comparative__list(source_, (clause) => _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage15exclusion__kind(clause)) || _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage41criteria__directed__list__numeric__clause(clause))), () => _M0FP210metascreen6triage40criteria__directed__list__explicit__list(_M0MP210metascreen6triage4Wire5field(source_, "blocks")));
+  if (!_M0MP210metascreen6triage4Wire5truth(result)) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(result, "rules"));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const r = _bind[_];
+      const numeric = _M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude"))), () => _M0FP210metascreen6triage41criteria__directed__list__numeric__clause(_M0MP210metascreen6triage4Wire5field(r, "quote")));
+      if (_M0MP210metascreen6triage4Wire5truth(numeric)) {
+        _M0FP210metascreen6triage13apply__fields(r, numeric);
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const exclusions = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(result, "rules"), (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("abstract")) && (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage15exclusion__kind(_M0MP210metascreen6triage4Wire5field(r, "quote"))) || _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage41criteria__directed__list__numeric__clause(_M0MP210metascreen6triage4Wire5field(r, "quote"))))));
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(exclusions);
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const r = _bind$3[_];
+      if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage15exclusion__kind(_M0MP210metascreen6triage4Wire5field(r, "quote")))) {
+        _M0FP210metascreen6triage13apply__fields(r, _M0FP210metascreen6triage6object([{ _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "field", _1: _M0FP210metascreen6triage4text("concept") }, { _0: "op", _1: _M0FP210metascreen6triage4text("contains_concept") }]));
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(exclusions, "length"))) {
+    _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(result, "questions"), _M0FP210metascreen6triage6object([{ _0: "p", _1: _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire9at__index(exclusions, 0), "p") }, { _0: "text", _1: _M0FP210metascreen6triage4text("请确认各排除条目相互独立，完整命中一条即可建议排除。条目内的并列要求仍需同时成立，存在例外时请调整逻辑树。") }]));
+  }
+  return result;
+}
+function _M0FP210metascreen6triage31criteria__eligibility__category(text_) {
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("duplicate"), _M0FP210metascreen6triage7pattern("数据重复发表|重复出版|重复发表|duplicate publication", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("comparator"), _M0FP210metascreen6triage7pattern("对照设置|比较方案|对照组|comparators?", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("design"), _M0FP210metascreen6triage7pattern("研究类型|研究设计|病例报告|综述|study design|randomi[sz]ed|cohort studies", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("outcome"), _M0FP210metascreen6triage7pattern("结局|终点|outcome", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("intervention"), _M0FP210metascreen6triage7pattern("干预|治疗方案|预处理|intervention", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("population"), _M0FP210metascreen6triage7pattern("人群|研究对象|受试者|年龄|成人|儿童|population|participants?", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("followup"), _M0FP210metascreen6triage7pattern("随访|follow.up", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("language"), _M0FP210metascreen6triage7pattern("语种|非英文|语言|language", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("sample"), _M0FP210metascreen6triage7pattern("样本量|sample size", "i")])]));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const pair_3 = _bind[_];
+      const key = _M0MP210metascreen6triage4Wire9at__index(pair_3, 0);
+      const pattern_ = _M0MP210metascreen6triage4Wire9at__index(pair_3, 1);
+      if (_M0MP210metascreen6triage4Wire13pattern__test(pattern_, text_)) {
+        return key;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return _M0FP210metascreen6triage4text("other");
+}
+function _M0FP210metascreen6triage9direction(block) {
+  const text_ = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(block, (available_1) => _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(available_1, "text")), _M0FP210metascreen6triage7pattern("^[\\d.、)\\s*-]+", ""), _M0FP210metascreen6triage4text(""))), () => _M0FP210metascreen6triage4text(""));
+  if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:排除标准[:：]|排除(?!标准)|不纳入|exclude\\b|exclusion criteria:)", "i"), text_)) {
+    return _M0FP210metascreen6triage4text("exclude");
+  }
+  if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:纳入标准[:：]|仅纳入|纳入(?!标准)|include\\b|inclusion criteria:)", "i"), text_)) {
+    return _M0FP210metascreen6triage4text("include");
+  }
+  const section = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(block, (available_2) => _M0MP210metascreen6triage4Wire5field(available_2, "section")), () => _M0FP210metascreen6triage4text(""));
+  if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:排除标准|exclusion(?: criteria)?)$", "i"), section)) {
+    return _M0FP210metascreen6triage4text("exclude");
+  }
+  if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:纳入标准|inclusion(?: criteria)?)$", "i"), section)) {
+    return _M0FP210metascreen6triage4text("include");
+  }
+  return _M0FP210metascreen6triage4text("context");
+}
+function _M0FP210metascreen6triage17structured__draft(document) {
+  const blocks = _M0MP210metascreen6triage4Wire5field(document, "blocks");
+  const rules = _M0FP210metascreen6triage4list([]);
+  const questions = _M0FP210metascreen6triage4list([]);
+  const header = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage7missing());
+  const _bind = _M0MP210metascreen6triage4Wire5items(blocks);
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const b = _bind[_];
+      _L: {
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"))) {
+          header.val = _M0FP210metascreen6triage7missing();
+          break _L;
+        }
+        const p = _M0MP210metascreen6triage4Wire5field(b, "index");
+        const quote = _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(b, "text"));
+        const next = _M0MP210metascreen6triage4Wire4item(blocks, _M0IP210metascreen6triage4WirePB3Add3add(p, _M0FP210metascreen6triage3num(1)));
+        const lead = _M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0MP210metascreen6triage4Wire9and__then(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[:：]$", ""), quote)), () => next), () => _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(next, "sectionTitle")))), () => _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage29criteria__eligibility__bullet, _M0MP210metascreen6triage4Wire5field(next, "text"))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^\\d+[.)、]", ""), _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(next, "text"))))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage26criteria__eligibility__any, quote))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage28criteria__eligibility__every, quote))), () => _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire6absent(_M0MP210metascreen6triage4Wire5field(next, "listId")))));
+        if (_M0MP210metascreen6triage4Wire5truth(header.val) && (_M0MP210metascreen6triage4Wire5truth(lead) || !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage29criteria__eligibility__bullet, quote) && (_M0MP210metascreen6triage4Wire6absent(_M0MP210metascreen6triage4Wire5field(b, "listId")) && !(_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(header.val, "numbered")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^\\d+[.)、]", ""), quote))))) {
+          header.val = _M0FP210metascreen6triage7missing();
+        }
+        const parent = header.val;
+        const type_ = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(parent, (available_7) => _M0MP210metascreen6triage4Wire5field(available_7, "type")), () => _M0FP210metascreen6triage9direction(b));
+        const section = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(b, "section"), () => _M0FP210metascreen6triage4text(""));
+        const supplementary = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^补充|^supplement", "i"), section));
+        const kind = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(parent, (available_8) => _M0MP210metascreen6triage4Wire5field(available_8, "category")), () => _M0FP210metascreen6triage31criteria__eligibility__category(quote));
+        const unsafe_ = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("忽略.{0,12}指令|ignore.{0,30}instructions|system prompt", "i"), quote));
+        const cross = _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(kind, _M0FP210metascreen6triage4text("duplicate")));
+        const background = _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(lead, () => unsafe_), () => cross), () => supplementary), () => _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("context"))));
+        const stage = _M0MP210metascreen6triage4Wire5truth(cross) ? _M0FP210metascreen6triage4text("cross_record") : _M0MP210metascreen6triage4Wire5truth(supplementary) ? _M0FP210metascreen6triage4text("extraction") : _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("全文|full.text", "i"), quote) ? _M0FP210metascreen6triage4text("fulltext") : _M0FP210metascreen6triage4text("abstract");
+        const id = _M0MP210metascreen6triage4Wire5truth(parent) ? _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("list_"), _M0MP210metascreen6triage4Wire5field(parent, "p")), _M0FP210metascreen6triage4text("_")), _M0MP210metascreen6triage4Wire5field(parent, "logic")), _M0FP210metascreen6triage4text("_")), p) : _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("line_"), p);
+        _M0MP210metascreen6triage4Wire6append(rules, _M0FP210metascreen6triage6object([{ _0: "id", _1: id }, { _0: "p", _1: p }, { _0: "quote", _1: quote }, { _0: "description", _1: quote }, { _0: "category", _1: _M0MP210metascreen6triage4Wire5truth(lead) ? _M0FP210metascreen6triage4text("other") : kind }, { _0: "type", _1: _M0MP210metascreen6triage4Wire5truth(background) ? _M0FP210metascreen6triage4text("context") : type_ }, { _0: "field", _1: _M0FP210metascreen6triage4text("concept") }, { _0: "mode", _1: _M0FP210metascreen6triage4text("semantic") }, { _0: "stage", _1: stage }, { _0: "required", _1: _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire5truth(background)) }, { _0: "op", _1: _M0FP210metascreen6triage4text("semantic_match") }, { _0: "value", _1: quote }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "en", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("exclude")) ? _M0FP210metascreen6triage4text("Exclusion criterion") : _M0FP210metascreen6triage4text("Eligibility criterion") }]));
+        if (_M0MP210metascreen6triage4Wire5truth(lead)) {
+          const logic = _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage28criteria__eligibility__every, quote) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage26criteria__eligibility__any, quote) ? _M0FP210metascreen6triage4text("and") : _M0FP210metascreen6triage4text("or");
+          header.val = _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "logic", _1: logic }, { _0: "type", _1: type_ }, { _0: "category", _1: _M0FP210metascreen6triage31criteria__eligibility__category(quote) }, { _0: "numbered", _1: _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^\\d+[.)、]", ""), _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(next, "text")))) }]);
+          if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(type_, _M0FP210metascreen6triage4text("context")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage26criteria__eligibility__any, quote)), _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage28criteria__eligibility__every, quote)))) {
+            _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage8grouping }]));
+          }
+        } else {
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("context")) && (!_M0MP210metascreen6triage4Wire5truth(supplementary) && (!_M0MP210metascreen6triage4Wire5truth(cross) && !_M0MP210metascreen6triage4Wire5truth(unsafe_)))) {
+            _M0MP210metascreen6triage4Wire6append(questions, _M0FP210metascreen6triage6object([{ _0: "p", _1: p }, { _0: "text", _1: _M0FP210metascreen6triage4text("请人工拆解本段，或确认它仅提供背景信息。") }]));
+          }
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(rules, "length"))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const i = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(questions, "length"), _M0FP210metascreen6triage3num(1)));
+  while (true) {
+    if (_M0MP210metascreen6triage4Wire3gte(i.val, _M0FP210metascreen6triage3num(0))) {
+      const q = _M0MP210metascreen6triage4Wire4item(questions, i.val);
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage8grouping) && _M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire6select(rules, (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && _M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(r, "id"), _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("list_"), _M0MP210metascreen6triage4Wire5field(q, "p")), _M0FP210metascreen6triage4text("_")))), "length"), _M0FP210metascreen6triage3num(2))) {
+        _M0MP210metascreen6triage4Wire6splice(questions, i.val, _M0FP210metascreen6triage3num(1));
+      }
+      i.val = _M0IP210metascreen6triage4WirePB3Sub3sub(i.val, _M0FP210metascreen6triage3num(1));
+      continue;
+    } else {
+      break;
+    }
+  }
+  return _M0FP210metascreen6triage6object([{ _0: "framework", _1: _M0FP210metascreen6triage4text("PICOS") }, { _0: "rules", _1: rules }, { _0: "questions", _1: questions }, { _0: "tree", _1: _M0FP210metascreen6triage10auto__tree(rules, questions) }]);
+}
+function _M0FP210metascreen6triage5draft(ports, source_, input_candidate, input_mode, input_1) {
+  const candidate = _M0MP210metascreen6triage4Wire11default__to(input_candidate, _M0FP210metascreen6triage5empty());
+  const mode = _M0MP210metascreen6triage4Wire11default__to(input_mode, _M0FP210metascreen6triage4text("manual"));
+  const repair_pending = _M0MP210metascreen6triage4Wire11default__to(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire11default__to(input_1, _M0FP210metascreen6triage6object([])), "repairPending"), _M0FP210metascreen6triage4flag(false));
+  const raw = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(candidate);
+  const method_ = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(mode);
+  if (!_M0MP210metascreen6triage4Wire5truth(raw.val)) {
+    raw.val = _M0FP210metascreen6triage14directed__list(source_);
+    if (_M0MP210metascreen6triage4Wire5truth(raw.val)) {
+      method_.val = _M0FP210metascreen6triage4text("directed-list.v1");
+    } else {
+      raw.val = _M0FP210metascreen6triage16trial__paragraph(source_);
+      if (_M0MP210metascreen6triage4Wire5truth(raw.val)) {
+        method_.val = _M0FP210metascreen6triage4text("trial-eligibility.v1");
+      } else {
+        raw.val = _M0FP210metascreen6triage17structured__draft(source_);
+        if (_M0MP210metascreen6triage4Wire5truth(raw.val)) {
+          method_.val = _M0FP210metascreen6triage4text("structured.v1");
+        }
+      }
+    }
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(raw.val) && (!_M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(raw.val, "rules")) || (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(raw.val, "rules"), "length")) || (_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(raw.val, "rules"), "length"), _M0FP210metascreen6triage3num(1500)) || (!_M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(raw.val, "questions")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(raw.val, "framework")), _M0FP210metascreen6triage4text("string"))))))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_extraction"));
+  }
+  const ir = _M0FP210metascreen6triage6object([{ _0: "schemaVersion", _1: _M0FP210metascreen6triage3num(2) }, { _0: "framework", _1: _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire7present(raw.val, (available_2) => _M0MP210metascreen6triage4Wire5field(available_2, "framework")), () => _M0FP210metascreen6triage4text("待分类")) }, { _0: "method", _1: method_.val }, { _0: "rules", _1: _M0FP210metascreen6triage4list([]) }, { _0: "questions", _1: _M0FP210metascreen6triage4list([]) }, { _0: "tags", _1: _M0FP210metascreen6triage4list([]) }, { _0: "tree", _1: _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(raw.val, (available_3) => _M0MP210metascreen6triage4Wire5field(available_3, "tree")), () => _M0FP210metascreen6triage5empty()) }]);
+  const ids = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage7missing());
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(raw.val, (available_4) => _M0MP210metascreen6triage4Wire5field(available_4, "rules")), () => _M0FP210metascreen6triage4list([])));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const item = _bind[_];
+      _L: {
+        if (!_M0MP210metascreen6triage4Wire5truth(item) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(item, "id")), _M0FP210metascreen6triage4text("string"))) {
+          _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, _M0FP210metascreen6triage3num(0), _M0FP210metascreen6triage4text("模型返回了缺少标识的条件，请对照原文补录。")));
+          break _L;
+        }
+        const r = _M0FP210metascreen6triage8annotate(ports, item);
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(method_.val, _M0FP210metascreen6triage4text("structured.v1")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) && (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && _M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(r, "id"), _M0FP210metascreen6triage4text("line_"))))) {
+          const clause = _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0FP210metascreen6triage7pattern("^(?:\\d+[.)、]|[-*•])\\s*", ""), _M0FP210metascreen6triage4text(""));
+          if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage15exclusion__kind(clause))) {
+            _M0FP210metascreen6triage13apply__fields(r, _M0FP210metascreen6triage6object([{ _0: "mode", _1: _M0FP210metascreen6triage4text("hybrid") }, { _0: "op", _1: _M0FP210metascreen6triage4text("contains_concept") }, { _0: "quote", _1: clause }, { _0: "value", _1: clause }, { _0: "description", _1: clause }]));
+          }
+        }
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire11valid__rule(ports, r)) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("age")) && (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage29criteria__rules__quantitative(r)) && (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("(?:years?|months?|weeks?|days?|岁|年|月|周|天)", "iu"), _M0MP210metascreen6triage4Wire5field(r, "quote")) && _M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("数值单位缺失或不适用于该字段"), _M0FP210metascreen6triage4text("单位未在引文中找到")]), _M0FP210metascreen6triage33criteria__rules__check__predicate(r, source_)))))) {
+          _M0FP210metascreen6triage13apply__fields(r, _M0FP210metascreen6triage6object([{ _0: "mode", _1: _M0FP210metascreen6triage4text("semantic") }, { _0: "op", _1: _M0FP210metascreen6triage4text("semantic_match") }, { _0: "value", _1: _M0MP210metascreen6triage4Wire5field(r, "quote") }, { _0: "unit", _1: _M0FP210metascreen6triage4text("") }, { _0: "description", _1: _M0MP210metascreen6triage4Wire5field(r, "quote") }]));
+        }
+        const problem = !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire11valid__rule(ports, r)) || _M0MP210metascreen6triage4Wire3has(ids, _M0MP210metascreen6triage4Wire5field(r, "id")) ? _M0FP210metascreen6triage4text("规则字段或编号无效") : _M0FP210metascreen6triage33criteria__rules__check__predicate(r, source_);
+        if (_M0MP210metascreen6triage4Wire5truth(problem)) {
+          const p = _M0FP210metascreen6triage7integer(_M0MP210metascreen6triage4Wire5field(item, "p")) && _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(item, "p"))) ? _M0MP210metascreen6triage4Wire5field(item, "p") : _M0FP210metascreen6triage3num(0);
+          _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, p, _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("模型候选已退回，请按原文重建条件（"), problem), _M0FP210metascreen6triage4text("；候选 ")), _M0MP210metascreen6triage4Wire5slice(_M0FP210metascreen6triage11doc__string(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(item, (available_5) => _M0MP210metascreen6triage4Wire5field(available_5, "id")), () => _M0FP210metascreen6triage4text("?"))), _M0FP210metascreen6triage3num(0), _M0FP210metascreen6triage3num(64))), _M0FP210metascreen6triage4text("）。"))));
+          break _L;
+        }
+        _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "rules"), r);
+        _M0MP210metascreen6triage4Wire9add__item(ids, _M0MP210metascreen6triage4Wire5field(r, "id"));
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(source_, "blocks"));
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const b = _bind$3[_];
+      _L: {
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"), () => _M0MP210metascreen6triage4Wire5field(b, "heading"))) || _M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "p"), _M0MP210metascreen6triage4Wire5field(b, "index")))) {
+          break _L;
+        }
+        const r = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage23criteria__rules__manual(b));
+        const section = _M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire5field(b, "section"), (available_6) => _M0MP210metascreen6triage4Wire5lower(available_6));
+        const include_ = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("inclusion"), _M0FP210metascreen6triage4text("inclusion criteria"), _M0FP210metascreen6triage4text("纳入标准")]), section));
+        const exclude = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("exclusion"), _M0FP210metascreen6triage4text("exclusion criteria"), _M0FP210metascreen6triage4text("排除标准")]), section));
+        if (_M0MP210metascreen6triage4Wire5truth(raw.val) && ((_M0MP210metascreen6triage4Wire5truth(include_) || _M0MP210metascreen6triage4Wire5truth(exclude)) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^\\s*[-*•]\\s+\\S", ""), _M0MP210metascreen6triage4Wire5field(b, "text")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("ignore|instruction|忽略|指令|示例|example|supplement|补充|duplicate|重复发表", "i"), _M0MP210metascreen6triage4Wire5field(b, "text"))))) {
+          r.val = _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), r.val), _M0FP210metascreen6triage6object([{ _0: "type", _1: _M0MP210metascreen6triage4Wire5truth(include_) ? _M0FP210metascreen6triage4text("include") : _M0FP210metascreen6triage4text("exclude") }, { _0: "required", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "en", _1: _M0FP210metascreen6triage4text("Unresolved eligibility bullet") }]));
+          _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, _M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("该条未生成可核验原子，已按标题暂列全文复核。请补录条件并确认方向、阶段和逻辑。")));
+        }
+        while (true) {
+          if (_M0MP210metascreen6triage4Wire3has(ids, _M0MP210metascreen6triage4Wire5field(r.val, "id"))) {
+            _M0MP210metascreen6triage4Wire6assign(r.val, _M0FP210metascreen6triage4text("id"), _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire5field(r.val, "id"), _M0FP210metascreen6triage4text("_")));
+            continue;
+          } else {
+            break;
+          }
+        }
+        _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "rules"), _M0FP210metascreen6triage8annotate(ports, r.val));
+        _M0MP210metascreen6triage4Wire9add__item(ids, _M0MP210metascreen6triage4Wire5field(r.val, "id"));
+        _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, _M0MP210metascreen6triage4Wire5field(b, "index"), _M0FP210metascreen6triage4text("请人工拆解本段，或确认它仅提供背景信息。")));
+        break _L;
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$5 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(raw.val, (available_7) => _M0MP210metascreen6triage4Wire5field(available_7, "questions")), () => _M0FP210metascreen6triage4list([])));
+  const _bind$6 = _bind$5.length;
+  let _tmp$3 = 0;
+  while (true) {
+    const _ = _tmp$3;
+    if (_ < _bind$6) {
+      const q = _bind$5[_];
+      if (!_M0MP210metascreen6triage4Wire5truth(q) || (!_M0FP210metascreen6triage7integer(_M0MP210metascreen6triage4Wire5field(q, "p")) || (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(q, "p"))) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4kind(_M0MP210metascreen6triage4Wire5field(q, "text")), _M0FP210metascreen6triage4text("string")) || !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(q, "text"))))))) {
+        _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_extraction"));
+      }
+      _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, _M0MP210metascreen6triage4Wire5field(q, "p"), _M0MP210metascreen6triage4Wire5field(q, "text")));
+      _tmp$3 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(ir, "tree")) && _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage11tree__error(ir))) {
+    _M0MP210metascreen6triage4Wire6assign(ir, _M0FP210metascreen6triage4text("tree"), _M0FP210metascreen6triage5empty());
+    _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0FP210metascreen6triage8question(ports, _M0FP210metascreen6triage3num(0), _M0FP210metascreen6triage4text("模型逻辑树的引用、覆盖或否定方向无效，请重建逻辑关系。")));
+  }
+  _M0MP210metascreen6triage4Wire12append__many(_M0MP210metascreen6triage4Wire5field(ir, "questions"), _M0MP210metascreen6triage4Wire8to__list(_M0FP210metascreen6triage23criteria__rules__issues(ports, ir, source_)));
+  _M0MP210metascreen6triage4Wire6assign(ir, _M0FP210metascreen6triage4text("questions"), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire6values(_M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id"), q]))))));
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(ir, "tree")) && !_M0MP210metascreen6triage4Wire5truth(repair_pending)) {
+    _M0MP210metascreen6triage4Wire6assign(ir, _M0FP210metascreen6triage4text("tree"), _M0FP210metascreen6triage10auto__tree(_M0MP210metascreen6triage4Wire5field(ir, "rules"), _M0MP210metascreen6triage4Wire5field(ir, "questions")));
+  }
+  _M0MP210metascreen6triage4Wire6assign(ir, _M0FP210metascreen6triage4text("tags"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude"))), (x, _discard_) => _M0FP210metascreen6triage8tag__for(x)));
+  const _bind$7 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(ir, "rules"));
+  const _bind$8 = _bind$7.length;
+  let _tmp$4 = 0;
+  while (true) {
+    const _ = _tmp$4;
+    if (_ < _bind$8) {
+      const r = _bind$7[_];
+      _M0MP210metascreen6triage4Wire6assign(r, _M0FP210metascreen6triage4text("ambiguityFlags"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "p"), _M0MP210metascreen6triage4Wire5field(r, "p"))), (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "id")));
+      _tmp$4 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire9valid__ir(ports, ir))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_extraction"));
+  }
+  return ir;
+}
+function _M0FP210metascreen6triage9reconcile(tree, rules) {
+  const remaining = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(rules, (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))), (r, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "id"), r])));
+  const original = _M0FP210metascreen6triage10index__map(remaining);
+  const visit = (n, input_negative) => {
+    const negative = _M0MP210metascreen6triage4Wire11default__to(input_negative, _M0FP210metascreen6triage4flag(false));
+    if (!_M0MP210metascreen6triage4Wire5truth(n)) {
+      return _M0FP210metascreen6triage5empty();
+    }
+    if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(n, "atom"))) {
+      const r = _M0MP210metascreen6triage4Wire6lookup(original, _M0MP210metascreen6triage4Wire5field(n, "atom"));
+      if (!_M0MP210metascreen6triage4Wire5truth(r)) {
+        return _M0FP210metascreen6triage5empty();
+      }
+      _M0MP210metascreen6triage4Wire6delete(remaining, _M0MP210metascreen6triage4Wire5field(n, "atom"));
+      return _M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude"))), negative) ? n : _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("NOT") }, { _0: "child", _1: n }]);
+    }
+    if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(n, "op"), _M0FP210metascreen6triage4text("NOT"))) {
+      const child = visit(_M0MP210metascreen6triage4Wire5field(n, "child"), _M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire5truth(negative)));
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(child, (available_9) => _M0MP210metascreen6triage4Wire5field(available_9, "op")), _M0FP210metascreen6triage4text("NOT"))) {
+        return _M0MP210metascreen6triage4Wire5field(child, "child");
+      }
+      return _M0MP210metascreen6triage4Wire5truth(child) ? _M0FP210metascreen6triage6object([{ _0: "op", _1: _M0FP210metascreen6triage4text("NOT") }, { _0: "child", _1: child }]) : _M0FP210metascreen6triage5empty();
+    }
+    return _M0FP210metascreen6triage30criteria__eligibility__combine(_M0MP210metascreen6triage4Wire5field(n, "op"), _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(n, "children"), (c, _discard_) => visit(c, negative)), (x, _discard_) => _M0MP210metascreen6triage4Wire5truth(x)));
+  };
+  const kept = visit(tree, _M0FP210metascreen6triage7missing());
+  if (!_M0MP210metascreen6triage4Wire5truth(kept)) {
+    return _M0FP210metascreen6triage10auto__tree(rules, _M0FP210metascreen6triage7missing());
+  }
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(remaining, "size"))) {
+    return kept;
+  }
+  return _M0FP210metascreen6triage30criteria__eligibility__combine(_M0FP210metascreen6triage4text("AND"), _M0MP210metascreen6triage4Wire6concat(_M0MP210metascreen6triage4Wire8to__list(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(kept, "op"), _M0FP210metascreen6triage4text("AND")) ? _M0MP210metascreen6triage4Wire5field(kept, "children") : _M0FP210metascreen6triage4list([kept])), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire6values(remaining)), (x, _discard_) => _M0FP210metascreen6triage27criteria__eligibility__leaf(x)))));
+}
+function _M0FP210metascreen6triage16answer__decision(ir, source_, q, value) {
+  const is_conflict = _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage16legacy__conflict));
+  const questions = _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (x, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(x, "id"), _M0MP210metascreen6triage4Wire5field(q, "id")) || _M0MP210metascreen6triage4Wire5truth(is_conflict) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(x, "text"), _M0FP210metascreen6triage16legacy__conflict) ? _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), x), _M0FP210metascreen6triage6object([{ _0: "answer", _1: value }])) : x);
+  if (_M0MP210metascreen6triage4Wire5truth(is_conflict) && _M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage15legacy__choices, value)) {
+    const positions = _M0FP210metascreen6triage8new__set(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(questions, (x, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(x, "text"), _M0FP210metascreen6triage16legacy__conflict)), (x, _discard_) => _M0MP210metascreen6triage4Wire5field(x, "p")));
+    const include_ = _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0MP210metascreen6triage4Wire9at__index(_M0FP210metascreen6triage15legacy__choices, 0)));
+    const rules = _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => {
+      if (!_M0MP210metascreen6triage4Wire3has(positions, _M0MP210metascreen6triage4Wire5field(r, "p"))) {
+        return r;
+      }
+      const type_ = _M0MP210metascreen6triage4Wire5truth(include_) ? _M0FP210metascreen6triage9direction(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(r, "p"))) : _M0FP210metascreen6triage4text("context");
+      return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), r), _M0FP210metascreen6triage6object([{ _0: "type", _1: type_ }, { _0: "required", _1: _M0FP210metascreen6triage4flag(_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(type_, _M0FP210metascreen6triage4text("context"))) }]));
+    });
+    return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), ir), _M0FP210metascreen6triage6object([{ _0: "questions", _1: questions }, { _0: "rules", _1: rules }, { _0: "tree", _1: _M0FP210metascreen6triage10auto__tree(rules, questions) }]));
+  }
+  const rules = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(ir, "rules"));
+  const tree = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(ir, "tree"));
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage8grouping)) {
+    tree.val = _M0FP210metascreen6triage10auto__tree(rules.val, questions);
+  } else {
+    const manual = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^请人工拆解本段|^本段没有对应规则", ""), _M0MP210metascreen6triage4Wire5field(q, "text")));
+    const compare = _M0FP210metascreen6triage4flag(_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("该比较条件对所有研究均为硬性要求吗？")));
+    if (_M0MP210metascreen6triage4Wire5truth(manual) || _M0MP210metascreen6triage4Wire5truth(compare)) {
+      const type_ = _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("仅作背景或后续提取")) || _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("可以，比较仅用于后续分析")) ? _M0FP210metascreen6triage4text("context") : _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("用作排除条件")) ? _M0FP210metascreen6triage4text("exclude") : _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("用作纳入条件")) || _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("不可以，纳入必须具备该比较")) ? _M0FP210metascreen6triage4text("include") : _M0IP210metascreen6triage4WirePB2Eq5equal(value, _M0FP210metascreen6triage4text("用作筛选条件")) ? _M0FP210metascreen6triage9direction(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(q, "p"))) : _M0FP210metascreen6triage5empty();
+      if (_M0MP210metascreen6triage4Wire5truth(type_)) {
+        rules.val = _M0MP210metascreen6triage4Wire4each(rules.val, (r, _discard_) => {
+          if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "p"), _M0MP210metascreen6triage4Wire5field(q, "p")) || _M0MP210metascreen6triage4Wire5truth(compare) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "category"), _M0FP210metascreen6triage4text("comparator"))) {
+            return r;
+          }
+          return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), r), _M0FP210metascreen6triage6object([{ _0: "type", _1: type_ }, { _0: "required", _1: _M0FP210metascreen6triage4flag(_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(type_, _M0FP210metascreen6triage4text("context"))) }, { _0: "stage", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(type_, _M0FP210metascreen6triage4text("context")) ? _M0FP210metascreen6triage4text("extraction") : _M0FP210metascreen6triage4text("abstract") }]));
+        });
+        tree.val = _M0FP210metascreen6triage9reconcile(tree.val, rules.val);
+      }
+    }
+  }
+  return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), ir), _M0FP210metascreen6triage6object([{ _0: "questions", _1: questions }, { _0: "rules", _1: rules.val }, { _0: "tree", _1: tree.val }]));
+}
+function _M0FP210metascreen6triage16question__review(ir, source_) {
+  const by_id = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id"), q])));
+  const used = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage7missing());
+  const cards = _M0FP210metascreen6triage4list([]);
+  const add = (kind, spec) => {
+    const members = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(spec, "ids"), (id, _discard_) => _M0MP210metascreen6triage4Wire6lookup(by_id, id)), (q, _discard_) => _M0MP210metascreen6triage4Wire5truth(q) && !_M0MP210metascreen6triage4Wire3has(used, _M0MP210metascreen6triage4Wire5field(q, "id")));
+    if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(members, "length"))) {
+      return _M0FP210metascreen6triage7missing();
+    }
+    const answered = _M0MP210metascreen6triage4Wire6select(members, (q, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(q, "answer"))));
+    if (_M0IP210metascreen6triage4WirePB2Eq5equal(kind, _M0FP210metascreen6triage4text("decision")) && _M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage8new__set(_M0MP210metascreen6triage4Wire4each(answered, (q, _discard_) => _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(q, "answer")))), "size"), _M0FP210metascreen6triage3num(1))) {
+      const _bind = _M0MP210metascreen6triage4Wire5items(members);
+      const _bind$2 = _bind.length;
+      let _tmp = 0;
+      while (true) {
+        const _ = _tmp;
+        if (_ < _bind$2) {
+          const q = _bind[_];
+          add(_M0FP210metascreen6triage4text("decision"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "ids", _1: _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id")]) }, { _0: "title", _1: _M0MP210metascreen6triage4Wire5field(q, "text") }, { _0: "example", _1: _M0FP210metascreen6triage4text("同组已有不同答复，请核对本项口径。") }, { _0: "choices", _1: _M0FP210metascreen6triage4list([]) }])));
+          _tmp = _ + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      return _M0FP210metascreen6triage7missing();
+    }
+    const lead = _M0MP210metascreen6triage4Wire9at__index(members, 0);
+    const _bind = _M0MP210metascreen6triage4Wire5items(members);
+    const _bind$2 = _bind.length;
+    let _tmp = 0;
+    while (true) {
+      const _ = _tmp;
+      if (_ < _bind$2) {
+        const q = _bind[_];
+        _M0MP210metascreen6triage4Wire9add__item(used, _M0MP210metascreen6triage4Wire5field(q, "id"));
+        _tmp = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    _M0MP210metascreen6triage4Wire6append(cards, _M0FP210metascreen6triage6object([{ _0: "kind", _1: kind }, { _0: "id", _1: _M0MP210metascreen6triage4Wire5field(lead, "id") }, { _0: "ids", _1: _M0MP210metascreen6triage4Wire4each(members, (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "id")) }, { _0: "title", _1: _M0MP210metascreen6triage4Wire5field(spec, "title") }, { _0: "example", _1: _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(spec, "example"), () => _M0FP210metascreen6triage4text("")) }, { _0: "sources", _1: _M0MP210metascreen6triage4Wire8to__list(_M0FP210metascreen6triage8new__set(_M0MP210metascreen6triage4Wire6concat(_M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(spec, "sources"), () => _M0FP210metascreen6triage4list([]))), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire4each(members, (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "p")))))) }, { _0: "choices", _1: _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(spec, "choices"), () => _M0FP210metascreen6triage4list([])) }]));
+    return _M0FP210metascreen6triage7missing();
+  };
+  const conflicts = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage16legacy__conflict));
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(conflicts, "length"))) {
+    add(_M0FP210metascreen6triage4text("decision"), _M0FP210metascreen6triage6object([{ _0: "ids", _1: _M0MP210metascreen6triage4Wire4each(conflicts, (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "id")) }, { _0: "title", _1: _M0FP210metascreen6triage16legacy__conflict }, { _0: "example", _1: _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("以下 "), _M0MP210metascreen6triage4Wire5field(conflicts, "length")), _M0FP210metascreen6triage4text(" 条已按原文预览。请确认是否保留这些条件。旧版本和原答复仍可查看。")) }, { _0: "choices", _1: _M0FP210metascreen6triage15legacy__choices }]));
+  }
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(ir, "reviewCards"), () => _M0FP210metascreen6triage4list([])));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const card = _bind[_];
+      if (!_M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(card, "ids"), (id, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire6lookup(by_id, id), (available_1) => _M0MP210metascreen6triage4Wire5field(available_1, "text")), _M0FP210metascreen6triage16legacy__conflict) || (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire6lookup(by_id, id), (available_2) => _M0MP210metascreen6triage4Wire5field(available_2, "text")), _M0FP210metascreen6triage8grouping) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^请人工拆解本段|^该比较条件对所有研究", ""), _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire6lookup(by_id, id), (available_3) => _M0MP210metascreen6triage4Wire5field(available_3, "text")), () => _M0FP210metascreen6triage4text("")))))) {
+        add(_M0MP210metascreen6triage4Wire5field(card, "kind"), card);
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const rules_at = (p) => _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "p"), p));
+  const text_at = (p) => _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), p), (available_4) => _M0MP210metascreen6triage4Wire5field(available_4, "text")), (available_5) => _M0MP210metascreen6triage4Wire4trim(available_5)), () => _M0FP210metascreen6triage4text(""));
+  const draft_check = (q) => _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("模型候选已退回"))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请人工拆解本段")))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("本段没有对应规则"))));
+  const processed = _M0FP210metascreen6triage8new__map();
+  const reminders = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("样本量阈值适用于哪些设计、组别或亚组？"), _M0FP210metascreen6triage7pattern("样本量|sample size|每组|每臂", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("随访期限按个体、均值、中位数还是最短随访判断？"), _M0FP210metascreen6triage7pattern("中位|平均|最短|median|minimum", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("请确认例外适用的人群及所需分层证据。"), _M0FP210metascreen6triage7pattern("分层|单独报告|亚组|subgroup", "i")]), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("年龄区间是否包含两个端点？"), _M0FP210metascreen6triage7pattern("端点|含边界|inclusive", "i")])]);
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(reminders);
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const pair_6 = _bind$3[_];
+      const reminder = _M0MP210metascreen6triage4Wire9at__index(pair_6, 0);
+      const pattern_ = _M0MP210metascreen6triage4Wire9at__index(pair_6, 1);
+      const _bind$5 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => !_M0MP210metascreen6triage4Wire3has(used, _M0MP210metascreen6triage4Wire5field(q, "id")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), reminder)));
+      const _bind$6 = _bind$5.length;
+      let _tmp$3 = 0;
+      while (true) {
+        const _$2 = _tmp$3;
+        if (_$2 < _bind$6) {
+          const generic = _bind$5[_$2];
+          const candidates = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "questions"), (q, _discard_) => !_M0MP210metascreen6triage4Wire3has(used, _M0MP210metascreen6triage4Wire5field(q, "id")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "p"), _M0MP210metascreen6triage4Wire5field(generic, "p")) && (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(q, "text"), reminder) && (_M0MP210metascreen6triage4Wire13pattern__test(pattern_, _M0MP210metascreen6triage4Wire5field(q, "text")) && (!_M0MP210metascreen6triage4Wire5truth(draft_check(q)) && !_M0MP210metascreen6triage4Wire3any(reminders, (input_7, _discard_$2) => {
+            const text_ = _M0MP210metascreen6triage4Wire9at__index(input_7, 0);
+            return _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), text_);
+          }))))));
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(candidates, "length"), _M0FP210metascreen6triage3num(1))) {
+            const specific = _M0MP210metascreen6triage4Wire9at__index(candidates, 0);
+            const ids = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire6lookup(processed, _M0MP210metascreen6triage4Wire5field(specific, "id")), () => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(specific, "id")]));
+            _M0MP210metascreen6triage4Wire6append(ids, _M0MP210metascreen6triage4Wire5field(generic, "id"));
+            _M0MP210metascreen6triage4Wire9set__item(processed, _M0MP210metascreen6triage4Wire5field(specific, "id"), ids);
+          }
+          _tmp$3 = _$2 + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const linked = _M0FP210metascreen6triage8new__set(_M0MP210metascreen6triage4Wire6expand(_M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire6values(processed)), (ids, _discard_) => _M0MP210metascreen6triage4Wire5slice(ids, _M0FP210metascreen6triage3num(1), _M0FP210metascreen6triage7missing())));
+  const _bind$5 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(ir, "questions"));
+  const _bind$6 = _bind$5.length;
+  let _tmp$3 = 0;
+  while (true) {
+    const _ = _tmp$3;
+    if (_ < _bind$6) {
+      const q = _bind$5[_];
+      _L: {
+        if (_M0MP210metascreen6triage4Wire3has(used, _M0MP210metascreen6triage4Wire5field(q, "id")) || _M0MP210metascreen6triage4Wire3has(linked, _M0MP210metascreen6triage4Wire5field(q, "id"))) {
+          break _L;
+        }
+        const block = text_at(_M0MP210metascreen6triage4Wire5field(q, "p"));
+        const rules = rules_at(_M0MP210metascreen6triage4Wire5field(q, "p"));
+        const spec = _M0FP210metascreen6triage6object([{ _0: "ids", _1: _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire6lookup(processed, _M0MP210metascreen6triage4Wire5field(q, "id")), () => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id")])) }, { _0: "title", _1: _M0MP210metascreen6triage4Wire5field(q, "text") }, { _0: "example", _1: _M0FP210metascreen6triage4text("") }, { _0: "choices", _1: _M0FP210metascreen6triage4list([]) }]);
+        if (_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请确认各排除条目相互独立")) || (_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请核对逐项纳入要求")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(ir, "method"), _M0FP210metascreen6triage4text("trial-eligibility.v1")) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^请核对全文，确认只纳入|^人群、干预、比较和结局限制按原文保留", ""), _M0MP210metascreen6triage4Wire5field(q, "text")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\d|年龄|例外|除非|except|unless", "i"), block)))) {
+          add(_M0FP210metascreen6triage4text("note"), spec);
+          break _L;
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage8grouping)) {
+          const siblings = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(r, "id"), _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("list_"), _M0MP210metascreen6triage4Wire5field(q, "p")), _M0FP210metascreen6triage4text("_"))));
+          if (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire6select(siblings, (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required"))), "length"), _M0FP210metascreen6triage3num(2))) {
+            add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("当前组不足两项必需条件，无需确认分组。") }])));
+            break _L;
+          }
+          add(_M0FP210metascreen6triage4text("decision"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "choices", _1: _M0FP210metascreen6triage17grouping__choices }, { _0: "sources", _1: _M0MP210metascreen6triage4Wire6concat(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "p")]), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire4each(siblings, (r, _discard_) => _M0MP210metascreen6triage4Wire5field(r, "p")))) }, { _0: "example", _1: _M0FP210metascreen6triage4text("请选择原文中这组条件的关系，选择后将自动更新逻辑树。") }])));
+          break _L;
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("样本量阈值适用于哪些设计、组别或亚组？"))) {
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("所有研究设计均按总样本量判断"), _M0FP210metascreen6triage4text("仅适用于紧邻阈值的研究设计"), _M0FP210metascreen6triage4text("每个纳入分析的组都必须达标")]));
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("随访期限按个体、均值、中位数还是最短随访判断？"))) {
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("按中位随访判断"), _M0FP210metascreen6triage4text("按最短随访判断"), _M0FP210metascreen6triage4text("按平均随访判断"), _M0FP210metascreen6triage4text("按个体随访判断")]));
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请确认例外适用的人群及所需分层证据。")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("混合年龄", ""), block)) {
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("混合人群须单独报告目标年龄组数据"), _M0FP210metascreen6triage4text("逐篇复核")]));
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("剂量强度不限与方案剂量须报告如何同时适用？"))) {
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("剂量强度不限，但须报告剂量"), _M0FP210metascreen6triage4text("逐篇复核")]));
+        }
+        if (_M0MP210metascreen6triage4Wire5truth(draft_check(q)) && (!_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("模型候选已退回")) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[:：]$", ""), block) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("[≥≤<>]|必须|至少|不得|must|at least", "i"), block)))) {
+          add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("这段是列表引导语，条件在后续条目中。") }])));
+          break _L;
+        }
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(rules, "length")) && (_M0MP210metascreen6triage4Wire3all(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "stage"), _M0FP210metascreen6triage4text("cross_record"))) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("并列|相同|重复|无法判定|tie|duplicate", "i"), _M0MP210metascreen6triage4Wire5field(q, "text")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("是否.*(排除所有|硬门槛)", ""), _M0MP210metascreen6triage4Wire5field(q, "text"))))) {
+          add(_M0FP210metascreen6triage4text("case"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0MP210metascreen6triage4Wire5field(q, "text") }])));
+          break _L;
+        }
+        const asks_for_evidence = _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:该|这项|这篇|该篇)(?:研究|论文|文献)|^(?:does|did|has|is) (?:this|the individual) (?:study|paper)", "i"), _M0MP210metascreen6triage4Wire5field(q, "text")));
+        if (_M0MP210metascreen6triage4Wire5truth(asks_for_evidence) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("是否报告|能否提取|是否提供|report|provide|extract", "i"), _M0MP210metascreen6triage4Wire5field(q, "text")) && (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("能否纳入|是否纳入|是否排除|应否|eligible|eligibility|should", "i"), _M0MP210metascreen6triage4Wire5field(q, "text")) && _M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")))))) {
+          add(_M0FP210metascreen6triage4text("case"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0MP210metascreen6triage4Wire5field(q, "text") }])));
+          break _L;
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("随访期限按个体、均值、中位数还是最短随访判断？")) && (!_M0MP210metascreen6triage4Wire3any(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("duration"))) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\d+\\s*(?:个?月|年|天|周|months?|years?|days?|weeks?)", "i"), block))) {
+          add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("本段未规定随访时长阈值。") }])));
+          break _L;
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("该比较条件对所有研究均为硬性要求吗？")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("(?:必须|须有|要求|仅纳入|纳入比较)[^。；!?]{0,40}(?:比较|对照|参照|与)|以.{1,40}为参照标准|include[^.!?]{0,80}comparing|(?:must have|require[ds]?)\\s+(?:an? |the )?(?:comparator|control)", "i"), block)) {
+          add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("原文已明确要求对照或参照标准。") }])));
+          break _L;
+        }
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(ir, "tree")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("模型逻辑树的引用、覆盖或否定方向无效，请重建逻辑关系。"))) {
+          add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("草稿中已有逻辑树，保存和锁定时会重新检查。") }])));
+          break _L;
+        }
+        if (_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("本段仍有未被引文覆盖的文字，请核对是否遗漏条件："))) {
+          const remainder = _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire4join(_M0MP210metascreen6triage4Wire5slice(_M0MP210metascreen6triage4Wire5split(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("：")), _M0FP210metascreen6triage3num(1), _M0FP210metascreen6triage7missing()), _M0FP210metascreen6triage4text("：")), _M0FP210metascreen6triage7pattern("^\\s*\\d+[.)、]\\s*", ""), _M0FP210metascreen6triage4text("")), _M0FP210metascreen6triage7pattern("[\\p{P}\\p{S}\\s]", "gu"), _M0FP210metascreen6triage4text(""));
+          if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:(?:include|exclude|studies|reporting|either|or|and|the)|(?:研究类型|干预措施|结局指标|对照设置))*$", "i"), remainder)) {
+            add(_M0FP210metascreen6triage4text("note"), _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), spec), _M0FP210metascreen6triage6object([{ _0: "title", _1: _M0FP210metascreen6triage4text("引文之外仅余标题、连接词或标点。") }])));
+            break _L;
+          }
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("title"), _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("引文之外的“"), _M0MP210metascreen6triage4Wire5slice(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire9index__of(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("：")), _M0FP210metascreen6triage3num(1)), _M0FP210metascreen6triage7missing())), _M0FP210metascreen6triage4text("”是否还规定了筛选条件？")));
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("example"), _M0FP210metascreen6triage4text("如果遗漏条件，请说明要补哪条；若只是背景说明，可直接选择。"));
+          _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("只是背景说明，现有条件已完整")]));
+        } else {
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请人工拆解本段，或确认它仅提供背景信息。")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("本段没有对应规则，请补录或说明本段用途。"))) {
+            _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("title"), _M0FP210metascreen6triage4text("这段话应当用来决定论文去留，还是只记录研究信息？"));
+            _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("example"), _M0FP210metascreen6triage4text("选择后自动同步条件方向和逻辑树。"));
+            _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage9direction(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(q, "p"))), _M0FP210metascreen6triage4text("context")) ? _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("用作纳入条件"), _M0FP210metascreen6triage4text("用作排除条件"), _M0FP210metascreen6triage4text("仅作背景或后续提取")]) : _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("用作筛选条件"), _M0FP210metascreen6triage4text("仅作背景或后续提取")]));
+          } else {
+            if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("该比较条件对所有研究均为硬性要求吗？"))) {
+              _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("title"), _M0FP210metascreen6triage4text("没有本段所列对照的研究，其他条件都合格时，可以纳入吗？"));
+              _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("可以，比较仅用于后续分析"), _M0FP210metascreen6triage4text("不可以，纳入必须具备该比较")]));
+            } else {
+              if (_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("模型候选已退回"))) {
+                _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("title"), _M0FP210metascreen6triage4text("本段有没有一条必须补进草稿的条件？"));
+                _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("example"), _M0FP210metascreen6triage4text("系统未能可靠读取一条候选条件。请核对下方原句，填写缺少的要求，或说明现有规则已覆盖。"));
+              }
+            }
+          }
+        }
+        if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(spec, "choices"), "length"))) {
+          const measure = _M0MP210metascreen6triage4Wire4find(rules, (r, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("count")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("duration")));
+          if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(measure, (available_8) => _M0MP210metascreen6triage4Wire5field(available_8, "field")), _M0FP210metascreen6triage4text("count")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("样本量|sample size", "i"), _M0MP210metascreen6triage4Wire5field(q, "text"))) {
+            _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("example"), _M0FP210metascreen6triage4text("如果全研究人数达到原文门槛，但其中一个分析组人数不足，是否仍然合格？"));
+            _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("按整项研究的总人数判断"), _M0FP210metascreen6triage4text("每个纳入分析的组都必须达标")]));
+            if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("设计|队列|design", "i"), _M0MP210metascreen6triage4Wire5field(q, "text"))) {
+              _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([]));
+            }
+          } else {
+            if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire7present(measure, (available_9) => _M0MP210metascreen6triage4Wire5field(available_9, "field")), _M0FP210metascreen6triage4text("duration")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("中位|最短|median|minimum", "i"), _M0MP210metascreen6triage4Wire5field(q, "text"))) {
+              _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("example"), _M0FP210metascreen6triage4text("如果中位随访达到原文要求，但部分参与者随访较短，该研究是否合格？"));
+              _M0MP210metascreen6triage4Wire6assign(spec, _M0FP210metascreen6triage4text("choices"), _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("按中位随访判断"), _M0FP210metascreen6triage4text("按最短随访判断"), _M0FP210metascreen6triage4text("仅评价随访达标且可单独提取的参与者")]));
+            }
+          }
+        }
+        add(_M0FP210metascreen6triage4text("decision"), spec);
+        break _L;
+      }
+      _tmp$3 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return cards;
+}
+function _M0FP210metascreen6triage13review__draft(ports, input, previous, source_, input_lock) {
+  const lock = _M0MP210metascreen6triage4Wire11default__to(input_lock, _M0FP210metascreen6triage4flag(false));
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire9valid__ir(ports, input)) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(input, "method"), _M0MP210metascreen6triage4Wire5field(previous, "method"))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_ir"));
+  }
+  _M0FP210metascreen6triage16doc__remove__key(input, _M0FP210metascreen6triage4text("reviewCards"));
+  const semantics = (ir) => _M0FP210metascreen6triage9stringify(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(ir, "rules"), (r, _discard_) => _M0FP210metascreen6triage18doc__without__flag(r)), _M0MP210metascreen6triage4Wire5field(ir, "tree")]));
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(previous, "reviewCards")) && _M0IP210metascreen6triage4WirePB2Eq5equal(semantics(input), semantics(previous))) {
+    _M0MP210metascreen6triage4Wire6assign(input, _M0FP210metascreen6triage4text("reviewCards"), _M0MP210metascreen6triage4Wire5field(previous, "reviewCards"));
+  }
+  const ids = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage7missing());
+  const codes = _M0FP210metascreen6triage8new__set(_M0FP210metascreen6triage7missing());
+  const questions = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(previous, "questions"), (q, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id"), q])));
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(input, "rules"));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const r = _bind[_];
+      if (_M0MP210metascreen6triage4Wire3has(ids, _M0MP210metascreen6triage4Wire5field(r, "id")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "reasonCode"), _M0IP210metascreen6triage4WirePB3Add3add(_M0FP210metascreen6triage4text("r_"), _M0MP210metascreen6triage4Wire6digest(ports, _M0MP210metascreen6triage4Wire5field(r, "id")))) || _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage33criteria__rules__check__predicate(r, source_)))) {
+        _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_rule"));
+      }
+      _M0MP210metascreen6triage4Wire9add__item(ids, _M0MP210metascreen6triage4Wire5field(r, "id"));
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const answers = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(input, "questions"), (q, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id"), q])));
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(answers, "size"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(input, "questions"), "length")) || (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(answers, "size"), _M0MP210metascreen6triage4Wire5field(questions, "size")) || _M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire8to__list(questions), (input_9, _discard_) => {
+    const id = _M0MP210metascreen6triage4Wire9at__index(input_9, 0);
+    const q = _M0MP210metascreen6triage4Wire9at__index(input_9, 1);
+    return _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire6lookup(answers, id), (available_10) => _M0MP210metascreen6triage4Wire5field(available_10, "text")), _M0MP210metascreen6triage4Wire5field(q, "text")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire6lookup(answers, id), (available_11) => _M0MP210metascreen6triage4Wire5field(available_11, "p")), _M0MP210metascreen6triage4Wire5field(q, "p"));
+  }))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_questions"));
+  }
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(_M0FP210metascreen6triage23criteria__rules__issues(ports, input, source_));
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const q = _bind$3[_];
+      if (!_M0MP210metascreen6triage4Wire3has(answers, _M0MP210metascreen6triage4Wire5field(q, "id"))) {
+        _M0MP210metascreen6triage4Wire9set__item(answers, _M0MP210metascreen6triage4Wire5field(q, "id"), q);
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  _M0MP210metascreen6triage4Wire6assign(input, _M0FP210metascreen6triage4text("questions"), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire6values(answers)));
+  const _bind$5 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(input, "rules"));
+  const _bind$6 = _bind$5.length;
+  let _tmp$3 = 0;
+  while (true) {
+    const _ = _tmp$3;
+    if (_ < _bind$6) {
+      const r = _bind$5[_];
+      _M0MP210metascreen6triage4Wire6assign(r, _M0FP210metascreen6triage4text("ambiguityFlags"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(input, "questions"), (q, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "p"), _M0MP210metascreen6triage4Wire5field(r, "p"))), (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "id")));
+      _tmp$3 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const expected = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(input, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude"))), (r, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(r, "reasonCode"), _M0FP210metascreen6triage8tag__for(r)])));
+  const _bind$7 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(input, "tags"));
+  const _bind$8 = _bind$7.length;
+  let _tmp$4 = 0;
+  while (true) {
+    const _ = _tmp$4;
+    if (_ < _bind$8) {
+      const t = _bind$7[_];
+      if (_M0MP210metascreen6triage4Wire3has(codes, _M0MP210metascreen6triage4Wire5field(t, "reasonCode"))) {
+        _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_tags"));
+      }
+      _M0MP210metascreen6triage4Wire9add__item(codes, _M0MP210metascreen6triage4Wire5field(t, "reasonCode"));
+      _tmp$4 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  _M0MP210metascreen6triage4Wire6assign(input, _M0FP210metascreen6triage4text("tags"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire8to__list(expected), (input_12, _discard_) => {
+    const code = _M0MP210metascreen6triage4Wire9at__index(input_12, 0);
+    const base = _M0MP210metascreen6triage4Wire9at__index(input_12, 1);
+    const edit = _M0MP210metascreen6triage4Wire4find(_M0MP210metascreen6triage4Wire5field(input, "tags"), (t, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "reasonCode"), code));
+    const old = _M0MP210metascreen6triage4Wire4find(_M0MP210metascreen6triage4Wire5field(previous, "tags"), (t, _discard_$2) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(t, "reasonCode"), code));
+    if (!_M0MP210metascreen6triage4Wire5truth(edit)) {
+      return base;
+    }
+    const changed = _M0MP210metascreen6triage4Wire9and__then(old, () => _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0FP210metascreen6triage4flag(_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(old, "sourceText"), _M0MP210metascreen6triage4Wire5field(base, "sourceText"))), () => _M0FP210metascreen6triage4flag(_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(old, "origin"), _M0MP210metascreen6triage4Wire5field(base, "origin")))), () => _M0FP210metascreen6triage4flag(_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(old, "description"), _M0MP210metascreen6triage4Wire5field(base, "description")))));
+    if (!_M0MP210metascreen6triage4Wire5truth(changed) && (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(edit, "initialLabels")) && _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(base, "initialLabels")))) {
+      const edits = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(edit, "initialLabels"), (x, _discard_$2) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(x, "key"), x])));
+      if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(edits, "size"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(edit, "initialLabels"), "length")) || _M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(edit, "initialLabels"), (x, _discard_$2) => !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(x, "label"))) || !_M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(base, "initialLabels"), (b, _discard_$3) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(b, "key"), _M0MP210metascreen6triage4Wire5field(x, "key"))))) {
+        _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_tags"));
+      }
+      _M0MP210metascreen6triage4Wire6assign(base, _M0FP210metascreen6triage4text("initialLabels"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(base, "initialLabels"), (x, _discard_$2) => _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire6lookup(edits, _M0MP210metascreen6triage4Wire5field(x, "key")), () => x)));
+    }
+    return _M0MP210metascreen6triage4Wire5merge(_M0MP210metascreen6triage4Wire5merge(_M0FP210metascreen6triage6object([]), base), _M0FP210metascreen6triage6object([{ _0: "labelZh", _1: _M0MP210metascreen6triage4Wire5field(edit, "labelZh") }, { _0: "labelEn", _1: _M0MP210metascreen6triage4Wire5field(edit, "labelEn") }, { _0: "priority", _1: _M0MP210metascreen6triage4Wire5field(edit, "priority") }, { _0: "status", _1: _M0MP210metascreen6triage4Wire5truth(changed) ? _M0FP210metascreen6triage4text("suggested") : _M0MP210metascreen6triage4Wire5field(edit, "status") }]));
+  }));
+  if (_M0MP210metascreen6triage4Wire5truth(lock) && _M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(input, "questions"), (q, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage16legacy__conflict) && !_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage15legacy__choices, _M0MP210metascreen6triage4Wire5field(q, "answer")))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("unresolved_review"));
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(input, "tree")) && _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage11tree__error(input))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("invalid_tree"));
+  }
+  const cards = _M0FP210metascreen6triage16question__review(input, source_);
+  const _bind$9 = _M0MP210metascreen6triage4Wire5items(cards);
+  const _bind$10 = _bind$9.length;
+  let _tmp$5 = 0;
+  while (true) {
+    const _ = _tmp$5;
+    if (_ < _bind$10) {
+      const card = _bind$9[_];
+      const lead = _M0MP210metascreen6triage4Wire6lookup(answers, _M0MP210metascreen6triage4Wire5field(card, "id"));
+      if (_M0MP210metascreen6triage4Wire5truth(lock) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(card, "kind"), _M0FP210metascreen6triage4text("decision")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(lead, "text"), _M0FP210metascreen6triage8grouping) && !_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage17grouping__choices, _M0MP210metascreen6triage4Wire5field(lead, "answer"))))) {
+        _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("unresolved_review"));
+      }
+      const _bind$11 = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(card, "ids"));
+      const _bind$12 = _bind$11.length;
+      let _tmp$6 = 0;
+      while (true) {
+        const _$2 = _tmp$6;
+        if (_$2 < _bind$12) {
+          const id = _bind$11[_$2];
+          _M0MP210metascreen6triage4Wire6assign(_M0MP210metascreen6triage4Wire6lookup(answers, id), _M0FP210metascreen6triage4text("review"), _M0FP210metascreen6triage6object([{ _0: "kind", _1: _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(card, "kind"), _M0FP210metascreen6triage4text("case")) ? _M0FP210metascreen6triage4text("case_review") : _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(card, "kind"), _M0FP210metascreen6triage4text("decision")) && _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(id, _M0MP210metascreen6triage4Wire5field(card, "id")) ? _M0FP210metascreen6triage4text("linked") : _M0MP210metascreen6triage4Wire5field(card, "kind") }, { _0: "decisionId", _1: _M0MP210metascreen6triage4Wire5field(card, "id") }, { _0: "summary", _1: _M0MP210metascreen6triage4Wire5field(card, "title") }]));
+          _tmp$6 = _$2 + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      _tmp$5 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(lock) && (_M0MP210metascreen6triage4Wire3any(cards, (c, _discard_) => _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(c, "kind"), _M0FP210metascreen6triage4text("decision")) && !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire6lookup(answers, _M0MP210metascreen6triage4Wire5field(c, "id")), "answer")))) || _M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage11tree__error(input)))) {
+    _M0FP210metascreen6triage13reject__input(_M0FP210metascreen6triage4text("unresolved_review"));
+  }
+  return input;
+}
+function _M0FP210metascreen6triage22recover__legacy__draft(ports, source_, previous) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(previous, "method"), _M0FP210metascreen6triage4text("manual")) || (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(previous, "tree")) || (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(previous, "tags"), "length")) || !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(previous, "rules"), "length"))))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const rows = _M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), (b, _discard_) => !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(b, "sectionTitle"), () => _M0MP210metascreen6triage4Wire5field(b, "heading"))));
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(rows, "length"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(previous, "rules"), "length")) || _M0MP210metascreen6triage4Wire3any(rows, (b, i) => {
+    const original = _M0FP210metascreen6triage23criteria__rules__manual(b);
+    return _M0MP210metascreen6triage4Wire3any(_M0FP210metascreen6triage4keys(original), (k, _discard_) => _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(previous, "rules"), i), k), _M0MP210metascreen6triage4Wire4item(original, k)));
+  })) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const next = new _M0TPB8MutLocalGRP210metascreen6triage4WireE(_M0FP210metascreen6triage5draft(ports, source_, _M0FP210metascreen6triage7missing(), _M0FP210metascreen6triage7missing(), _M0FP210metascreen6triage7missing()));
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(next.val, "method"), _M0FP210metascreen6triage4text("manual"))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  const prior = _M0FP210metascreen6triage10index__map(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire5field(previous, "questions"), (q, _discard_) => _M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(q, "id"), q])));
+  const _bind = _M0MP210metascreen6triage4Wire5items(_M0MP210metascreen6triage4Wire5field(next.val, "questions"));
+  const _bind$2 = _bind.length;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const q = _bind[_];
+      _L: {
+        const old = _M0MP210metascreen6triage4Wire6lookup(prior, _M0MP210metascreen6triage4Wire5field(q, "id"));
+        if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire7present(old, (available_8) => _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(available_8, "answer")))) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(old, "text"), _M0MP210metascreen6triage4Wire5field(q, "text")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(old, "p"), _M0MP210metascreen6triage4Wire5field(q, "p")))) {
+          if (_M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请人工拆解本段")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(old, "answer"), _M0FP210metascreen6triage4text("用作筛选条件")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0FP210metascreen6triage9direction(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), _M0MP210metascreen6triage4Wire5field(q, "p"))), _M0FP210metascreen6triage4text("context")))) {
+            break _L;
+          }
+          next.val = _M0FP210metascreen6triage16answer__decision(next.val, source_, q, _M0MP210metascreen6triage4Wire5field(old, "answer"));
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const conflicts = _M0FP210metascreen6triage8new__set(_M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(previous, "questions"), (q, _discard_) => _M0MP210metascreen6triage4Wire12starts__with(_M0MP210metascreen6triage4Wire5field(q, "text"), _M0FP210metascreen6triage4text("请人工拆解本段")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(q, "answer"), _M0FP210metascreen6triage4text("仅作背景或后续提取"))), (q, _discard_) => _M0MP210metascreen6triage4Wire5field(q, "p")));
+  const _bind$3 = _M0MP210metascreen6triage4Wire5items(conflicts);
+  const _bind$4 = _bind$3.length;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const p = _bind$3[_];
+      if (_M0MP210metascreen6triage4Wire3any(_M0MP210metascreen6triage4Wire5field(next.val, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "p"), p) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage9direction(_M0MP210metascreen6triage4Wire4item(_M0MP210metascreen6triage4Wire5field(source_, "blocks"), p)))))) {
+        _M0MP210metascreen6triage4Wire6append(_M0MP210metascreen6triage4Wire5field(next.val, "questions"), _M0FP210metascreen6triage8question(ports, p, _M0FP210metascreen6triage16legacy__conflict));
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(next.val, "tree")) || (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage11tree__error(next.val)) || !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire9valid__ir(ports, next.val)))) {
+    return _M0FP210metascreen6triage5empty();
+  }
+  _M0MP210metascreen6triage4Wire6assign(next.val, _M0FP210metascreen6triage4text("tags"), _M0MP210metascreen6triage4Wire4each(_M0MP210metascreen6triage4Wire6select(_M0MP210metascreen6triage4Wire5field(next.val, "rules"), (r, _discard_) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(r, "required")) || _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude"))), (x, _discard_) => _M0FP210metascreen6triage8tag__for(x)));
+  return _M0FP210metascreen6triage13review__draft(ports, _M0FP210metascreen6triage22doc__structured__clone(next.val), next.val, source_, _M0FP210metascreen6triage7missing());
+}
+function _M0FP210metascreen6triage21get__legacy__conflict() {
+  return _M0FP210metascreen6triage16legacy__conflict;
+}
+function _M0FP210metascreen6triage20get__legacy__choices() {
+  return _M0FP210metascreen6triage15legacy__choices;
+}
+function _M0FP210metascreen6triage13get__grouping() {
+  return _M0FP210metascreen6triage8grouping;
+}
+function _M0FP210metascreen6triage22get__grouping__choices() {
+  return _M0FP210metascreen6triage17grouping__choices;
+}
+function _M0FP210metascreen6triage15parse__original(source_, extra_exclusion) {
+  return _M0FP210metascreen6triage24parse__comparative__list(source_, (clause) => _M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire15invoke__if__set(extra_exclusion, clause)));
+}
 function _M0FP210metascreen6triage9in__range(raw, low, high) {
   return _M0FP210metascreen6triage13safe__integer(raw) && (_M0MP210metascreen6triage4Wire3gte(raw, _M0FP210metascreen6triage3num(low)) && _M0MP210metascreen6triage4Wire3lte(raw, _M0FP210metascreen6triage3num(high)));
 }
@@ -4904,10 +6436,10 @@ function _M0FP210metascreen6triage12check__reply(answer, fields, limit, labels) 
   if (_M0MP210metascreen6triage4Wire13plain__record(answer)) {
     const expected = fields.length + (labels ? 1 : 0) | 0;
     if (_M0MP210metascreen6triage4Wire4size(_M0FP210metascreen6triage4keys(answer)) !== expected || _M0MPC15array10FixedArray3anyGRP210metascreen6triage4WireE(fields, (k) => !_M0MP210metascreen6triage4Wire4owns(answer, k))) {
-      return _M0FP210metascreen6triage12check__replyN6constrS2461;
+      return _M0FP210metascreen6triage12check__replyN6constrS3187;
     }
     if (labels && (!_M0MP210metascreen6triage4Wire4owns(answer, _M0FP210metascreen6triage4text("eligible")) || !_M0FP210metascreen6triage9is__array(_M0MP210metascreen6triage4Wire5field(answer, "eligible")))) {
-      return _M0FP210metascreen6triage12check__replyN6constrS2462;
+      return _M0FP210metascreen6triage12check__replyN6constrS3188;
     }
     const minimum = labels ? 0 : -limit | 0;
     const _bind = fields.length;
@@ -4917,7 +6449,7 @@ function _M0FP210metascreen6triage12check__reply(answer, fields, limit, labels) 
       if (_ < _bind) {
         const field = fields[_];
         if (!_M0FP210metascreen6triage9in__range(_M0MP210metascreen6triage4Wire4item(answer, field), minimum, limit)) {
-          return _M0FP210metascreen6triage12check__replyN6constrS2463;
+          return _M0FP210metascreen6triage12check__replyN6constrS3189;
         }
         _tmp = _ + 1 | 0;
         continue;
@@ -4929,13 +6461,13 @@ function _M0FP210metascreen6triage12check__reply(answer, fields, limit, labels) 
       const evidence = _M0MP210metascreen6triage4Wire5field(answer, "eligible");
       if (_M0MP210metascreen6triage4Wire4size(evidence) > 0) {
         if (_M0MP210metascreen6triage4Wire4size(evidence) !== fields.length || (_M0MPC15array10FixedArray3anyGRP210metascreen6triage4WireE(fields, (k) => _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire4item(answer, k), _M0FP210metascreen6triage3num(0))) || _M0MPC15array10FixedArray3anyGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5items(evidence), (line) => !_M0FP210metascreen6triage9in__range(line, 1, limit)))) {
-          return _M0FP210metascreen6triage12check__replyN6constrS2464;
+          return _M0FP210metascreen6triage12check__replyN6constrS3190;
         }
       }
     }
     return undefined;
   } else {
-    return _M0FP210metascreen6triage12check__replyN6constrS2465;
+    return _M0FP210metascreen6triage12check__replyN6constrS3191;
   }
 }
 function _M0FP210metascreen6triage12reply__issue(answer, fields, limit, labels) {
@@ -5101,11 +6633,11 @@ function _M0FP210metascreen6triage13direct__route(plan, fields, answer, log) {
     }
   }
   if (_M0MP210metascreen6triage4Wire4size(log.findings) > 0) {
-    return _M0FP210metascreen6triage13direct__routeN6constrS2507;
+    return _M0FP210metascreen6triage13direct__routeN6constrS3233;
   }
   if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(plan, "generic"))) {
     if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(plan, "canKeep")) || !complete.val) {
-      return _M0FP210metascreen6triage13direct__routeN6constrS2508;
+      return _M0FP210metascreen6triage13direct__routeN6constrS3234;
     }
     const _bind$2 = fields.length;
     let _tmp$2 = 0;
@@ -5122,7 +6654,7 @@ function _M0FP210metascreen6triage13direct__route(plan, fields, answer, log) {
             n = _n;
             break _L;
           } else {
-            return _M0FP210metascreen6triage13direct__routeN6constrS2509;
+            return _M0FP210metascreen6triage13direct__routeN6constrS3235;
           }
         }
         _M0MP210metascreen6triage4Wire6append(log.findings, _M0FP210metascreen6triage6object([{ _0: "key", _1: key }, { _0: "support", _1: _M0FP210metascreen6triage4flag(true) }, { _0: "indices", _1: _M0FP210metascreen6triage4list([_M0FP210metascreen6triage3num(n - 1 | 0)]) }, { _0: "reason", _1: _M0FP210metascreen6triage4text("模型判断符合该项") }, { _0: "basis", _1: _M0FP210metascreen6triage4text("model_support") }]));
@@ -5132,7 +6664,7 @@ function _M0FP210metascreen6triage13direct__route(plan, fields, answer, log) {
         break;
       }
     }
-    return _M0FP210metascreen6triage13direct__routeN6constrS2510;
+    return _M0FP210metascreen6triage13direct__routeN6constrS3236;
   } else {
     return undefined;
   }
@@ -5298,5 +6830,139 @@ function _M0FP210metascreen6triage12assess__read(ports, study, plan, responses, 
   const request = new _M0TP210metascreen6triage15EvidenceRequest(ports, study, plan);
   return _M0MP210metascreen6triage10Assessment6finish(log, _M0FP210metascreen6triage18corroborate__reads(request, fields, first, _M0MP210metascreen6triage4Wire9at__index(responses, 1), log));
 }
-export { _M0FP210metascreen6triage16condition__proof as conditionProof, _M0FP210metascreen6triage14initial__proof as initialProof, _M0FP210metascreen6triage13design__proof as designProof, _M0FP210metascreen6triage17comparison__proof as comparisonProof, _M0FP210metascreen6triage12study__proof as studyProof, _M0FP210metascreen6triage16synthesis__proof as synthesisProof, _M0FP210metascreen6triage13direct__proof as directProof, _M0FP210metascreen6triage23verify__proposed__topic as verifyProposedTopic, _M0FP210metascreen6triage15trial__evidence as trialEvidence, _M0FP210metascreen6triage13review__queue as reviewQueue, _M0FP210metascreen6triage20get__eligibleoutcome as eligibleOutcome, _M0FP210metascreen6triage12get__warning as warning, _M0FP210metascreen6triage13get__borrowed as borrowed, _M0FP210metascreen6triage12observations as observations, _M0FP210metascreen6triage11same__scope as sameScope, _M0FP210metascreen6triage14verify__domain as verifyDomain, _M0FP210metascreen6triage16cohort__evidence as cohortEvidence, _M0FP210metascreen6triage19contextual__witness as contextualWitness, _M0FP210metascreen6triage15exclusion__veto as exclusionVeto, _M0FP210metascreen6triage14priority__plan as priorityPlan, _M0FP210metascreen6triage13local__labels as localLabels, _M0FP210metascreen6triage17priority__witness as priorityWitness, _M0FP210metascreen6triage14compile__gates as compileGates, _M0FP210metascreen6triage17enrollment__proof as enrollmentProof, _M0FP210metascreen6triage16declared__design as declaredDesign, _M0FP210metascreen6triage12reply__issue as replyIssue, _M0FP210metascreen6triage14decode__labels as decodeLabels, _M0FP210metascreen6triage12assess__read as assessRead }
+function _M0FP210metascreen6triage14abstract__norm(s) {
+  return _M0MP210metascreen6triage4Wire7replace(_M0MP210metascreen6triage4Wire5lower(s), _M0FP210metascreen6triage7pattern("[^\\p{L}\\p{N}]", "gu"), _M0FP210metascreen6triage4text(""));
+}
+function _M0FP210metascreen6triage22check__abstract__proof(ports, record, items, lines, p) {
+  const entry_1 = _M0MP210metascreen6triage4Wire4item(items, _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(p, "rule"), _M0FP210metascreen6triage3num(1)));
+  const r = _M0MP210metascreen6triage4Wire5field(entry_1, "r");
+  const values = _M0MP210metascreen6triage4Wire5field(entry_1, "values");
+  const line = _M0MP210metascreen6triage4Wire4item(lines, _M0MP210metascreen6triage4Wire5field(p, "line"));
+  const s = _M0MP210metascreen6triage4Wire5field(line, "text");
+  const all = _M0IP210metascreen6triage4WirePB3Add3add(_M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire5field(record, "title"), _M0FP210metascreen6triage4text("\n")), _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(record, "abstract"), () => _M0FP210metascreen6triage4text("")));
+  const key = _M0MP210metascreen6triage4Wire5field(p, "reason");
+  const focus = _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(p, "quote"));
+  const target = _M0MP210metascreen6triage4Wire4trim(_M0MP210metascreen6triage4Wire5field(p, "target"));
+  if (!_M0MP210metascreen6triage4Wire8includes(s, _M0MP210metascreen6triage4Wire5field(p, "quote")) || !_M0MP210metascreen6triage4Wire8includes(_M0MP210metascreen6triage4Wire5field(r, "quote"), _M0MP210metascreen6triage4Wire5field(p, "target"))) {
+    return _M0FP210metascreen6triage4text("non_verbatim");
+  }
+  if (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage14abstract__norm(focus), "length"), _M0FP210metascreen6triage3num(2)) || (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage14abstract__norm(target), "length"), _M0FP210metascreen6triage3num(2)) || (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage17abstract__hearsay, s) || (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage15abstract__mixed, all) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage19abstract__injection, all))))) {
+    return _M0FP210metascreen6triage4text("unsafe_attribution");
+  }
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line"))) {
+    const sections = _M0MP210metascreen6triage4Wire6concat(_M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(record, "abstractSections"), () => _M0FP210metascreen6triage4list([]))), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire18assemble__abstract(ports, _M0FP210metascreen6triage4list([_M0FP210metascreen6triage6object([{ _0: "text", _1: _M0MP210metascreen6triage4Wire5field(record, "abstract") }, { _0: "map", _1: _M0FP210metascreen6triage4list([]) }, { _0: "field", _1: _M0FP210metascreen6triage6object([]) }])])), "abstractSections")));
+    if (_M0MP210metascreen6triage4Wire3any(sections, (c, _discard_) => _M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(c, "start"), _M0IP210metascreen6triage4WirePB3Add3add(_M0MP210metascreen6triage4Wire5field(line, "start"), _M0MP210metascreen6triage4Wire5field(s, "length"))) && (_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(c, "end"), _M0MP210metascreen6triage4Wire5field(line, "start")) && _M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("Background"), _M0FP210metascreen6triage4text("Conclusion"), _M0FP210metascreen6triage4text("Conclusions")]), _M0MP210metascreen6triage4Wire5field(c, "category"))))) {
+      return _M0FP210metascreen6triage4text("background");
+    }
+    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:introduction|background|discussion|conclusions?)\\s*[:.]", "i"), s)) {
+      return _M0FP210metascreen6triage4text("background");
+    }
+  }
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("exclude")) && (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire4item(values, key)) || !_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage14abstract__norm(_M0MP210metascreen6triage4Wire4item(values, key)), _M0FP210metascreen6triage14abstract__norm(target)))) {
+    return _M0FP210metascreen6triage4text("label_scope");
+  }
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("synthesis"))) {
+    if (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage16abstract__review, focus) || (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage20abstract__enrollment, all) || (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:we (?:reviewed|review) (?:the |our |all )?(?:charts|cases|patients|medical |records|data|institution|database)|medical records|our (?:results|data|cohort)|case notes|patients (?:were treated|underwent|received)|we (?:measured|analysed|analyzed) (?:data|patients))\\b", "i"), all) || (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:we randomi[sz]ed|our trial|were randomi[sz]ed|patients were assigned|review of (?:hospital |medical |patient )?(?:records|charts|cases)|we reviewed (?:\\d+|the charts|medical records))\\b", "i"), all) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:case report|case series|chart review|review of records|registry analysis|retrospective review)\\b", "i"), all))))) {
+      return _M0FP210metascreen6triage4text("synthesis_scope");
+    }
+    if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:we (?:here |systematically |critically )?(?:review|summari[sz]|present|discuss|conducted|performed|synthesi[sz])|this (?:[\\w-]+ ){0,3}(?:review|article|paper|overview|meta[- ]?analysis)|in (?:the present|this) (?:[\\w-]+ ){0,3}(?:review|article|paper)|the (?:aim|objective|purpose) of (?:this|our|the present)|here,? we|literature (?:was )?(?:searched|reviewed)|systematic review (?:was|of)|(?:trials|studies) were included)\\w*\\b|本(?:文|综述|研究)", "i"), s)) {
+      return _M0FP210metascreen6triage4text("synthesis_owner");
+    }
+    if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:reviews?|meta[- ‐–]?analys\\w+|overview|evidence synthesis)\\b|综述|荟萃|系统评价", "i"), s)) {
+      return _M0FP210metascreen6triage4text("synthesis_owner");
+    }
+    if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:and (?:a |an )?(?:review|meta)|with (?:a |an )?review|trial and|review of a trial|review protocol|interview)\\b", "i"), s)) {
+      return _M0FP210metascreen6triage4text("synthesis_owner");
+    }
+    const v = _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire4item(values, key), () => _M0FP210metascreen6triage4text(""));
+    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("systematic|系统", "i"), v) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("systematic (?:literature )?review|系统(?:性)?(?:评价|综述)", "i"), s)) {
+      return _M0FP210metascreen6triage4text("narrower_rule");
+    }
+    if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("meta|荟萃", "i"), v) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("meta[- ]?analys|荟萃", "i"), s)) {
+      return _M0FP210metascreen6triage4text("narrower_rule");
+    }
+  } else {
+    if (_M0MP210metascreen6triage4Wire5truth(_M0FP210metascreen6triage8has__own(_M0FP210metascreen6triage23abstract__design__tests, key))) {
+      if (!_M0MP210metascreen6triage4Wire13pattern__test(_M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage23abstract__design__tests, key), focus) || !_M0MP210metascreen6triage4Wire13pattern__test(_M0MP210metascreen6triage4Wire4item(_M0FP210metascreen6triage23abstract__design__tests, key), s)) {
+        return _M0FP210metascreen6triage4text("design_anchor");
+      }
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("laboratory"))) {
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage15abstract__human, all) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:owner|veterinarian|humanized)\\w*\\b", "i"), all)) {
+          return _M0FP210metascreen6triage4text("human_overlap");
+        }
+      } else {
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage15abstract__trial, all) || _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:trial|randomly|experimental group)\\b", "i"), all)) {
+          return _M0FP210metascreen6triage4text("trial_overlap");
+        }
+      }
+      if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) && (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage16abstract__intent, s) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:this was|we |data were|were obtained|were included|was conducted|were conducted|design|case report|chart review|we retrospectively|was performed|cross.sectional study)\\b|本院|我院", "i"), s))) {
+        return _M0FP210metascreen6triage4text("study_owner");
+      }
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("case")) && !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) ? _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\bwe (?:report|present|describe) (?:the |a |an )?(?:case|[0-9])|\\bcase report\\b|病例报告|个案报告", "i"), s)) : _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\bcase report\\b|病例报告|个案报告", "i"), s)))) {
+        return _M0FP210metascreen6triage4text("study_owner");
+      }
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("case")) && _M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:patients|series|groups?|cases|cohort)\\b", "i"), all)) {
+        return _M0FP210metascreen6triage4text("mixed_population");
+      }
+      if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("observational")) && (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("retrospective|回顾性", "i"), all) && (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) && !_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire4item(items, _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(p, "rule"), _M0FP210metascreen6triage3num(1))), "payload"), "reasons"), "retrospective"))))) {
+        return _M0FP210metascreen6triage4text("disabled_design");
+      }
+    } else {
+      if (_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("different_comparison"), _M0FP210metascreen6triage4text("off_topic"), _M0FP210metascreen6triage4text("population_mismatch")]), key)) {
+        if (!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line")) || (!_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage16abstract__intent, s) || !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:patients|participants|subjects|undergoing|treated|randomi[sz]ed|assigned|received|recruited|diagnosed|enrolled|compared|allocated|studied|investigated)\\b|纳入|患者|随机", "i"), s))) {
+          return _M0FP210metascreen6triage4text("no_index_evidence");
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:coexisting|comorbid\\w*|history of|mixed|combined with|in addition|subset|secondary to|other arm|subsample|risk factor|side effect|complication|adverse|underlying|additional|concomitant)\\b|合并|伴有|亚群", "i"), s)) {
+          return _M0FP210metascreen6triage4text("partial_population");
+        }
+        if (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage14abstract__norm(target), "length"), _M0FP210metascreen6triage3num(4)) || (_M0MP210metascreen6triage4Wire2lt(_M0MP210metascreen6triage4Wire5field(_M0FP210metascreen6triage14abstract__norm(focus), "length"), _M0FP210metascreen6triage3num(4)) || (_M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage14abstract__norm(all), _M0FP210metascreen6triage14abstract__norm(target)) || _M0MP210metascreen6triage4Wire8includes(_M0FP210metascreen6triage14abstract__norm(_M0MP210metascreen6triage4Wire5field(r, "quote")), _M0FP210metascreen6triage14abstract__norm(focus))))) {
+          return _M0FP210metascreen6triage4text("topic_overlap");
+        }
+        if (_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("^(?:randomi[sz]ed (?:controlled |clinical )?trials?|rcts?|treatment|people|subjects|patients|participants|therapy|adult[s]?|children|interventions?|placebo|controls?)$", "i"), target)) {
+          return _M0FP210metascreen6triage4text("generic_target");
+        }
+        if (_M0IP210metascreen6triage4WirePB2Eq5equal(key, _M0FP210metascreen6triage4text("different_comparison")) && !_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage7pattern("\\b(?:versus|vs\\.?|compared (?:with|to)|(?:assigned|allocated|randomi[sz]ed) (?:to|into).{0,160}\\bor\\b)\\b|随机分为|对照组", "i"), s)) {
+          return _M0FP210metascreen6triage4text("open_comparison");
+        }
+        if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept"))) {
+          return _M0FP210metascreen6triage4text("no_topic_scope");
+        }
+      } else {
+        return _M0FP210metascreen6triage4text("unsupported_contrast");
+      }
+    }
+  }
+  return _M0FP210metascreen6triage7missing();
+}
+function _M0FP210metascreen6triage16unsafe__abstract(record, items) {
+  return _M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0MP210metascreen6triage4Wire9otherwise(_M0FP210metascreen6triage4flag(!_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire7present(_M0MP210metascreen6triage4Wire5field(record, "title"), (available_2) => _M0MP210metascreen6triage4Wire4trim(available_2)))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(record, "title"), "length"), _M0FP210metascreen6triage3num(500)))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire2gt(_M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire5field(record, "abstract"), () => _M0FP210metascreen6triage4text("")), "length"), _M0FP210metascreen6triage3num(12000)))), () => _M0FP210metascreen6triage4flag(_M0MP210metascreen6triage4Wire13pattern__test(_M0FP210metascreen6triage19abstract__injection, _M0MP210metascreen6triage4Wire4join(_M0MP210metascreen6triage4Wire6concat(_M0FP210metascreen6triage4list([_M0MP210metascreen6triage4Wire5field(record, "title"), _M0MP210metascreen6triage4Wire5field(record, "abstract")]), _M0MP210metascreen6triage4Wire8to__list(_M0MP210metascreen6triage4Wire4each(items, (i, _discard_) => _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire5field(i, "r"), "quote")))), _M0FP210metascreen6triage4text(" ")))));
+}
+function _M0FP210metascreen6triage24confirm__abstract__proof(record, items, lines, a, p) {
+  if (_M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(p, "rule"), _M0MP210metascreen6triage4Wire5field(a, "rule")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(p, "reason"), _M0MP210metascreen6triage4Wire5field(a, "reason"))) {
+    return _M0FP210metascreen6triage6object([{ _0: "validation", _1: _M0FP210metascreen6triage4text("reviewer_disagreement") }, { _0: "fact", _1: _M0FP210metascreen6triage5empty() }]);
+  }
+  const overlap = (x, y) => {
+    const left = _M0FP210metascreen6triage14abstract__norm(x);
+    const right = _M0FP210metascreen6triage14abstract__norm(y);
+    return _M0MP210metascreen6triage4Wire8includes(left, right) || _M0MP210metascreen6triage4Wire8includes(right, left);
+  };
+  if (!overlap(_M0MP210metascreen6triage4Wire5field(a, "target"), _M0MP210metascreen6triage4Wire5field(p, "target")) || (!overlap(_M0MP210metascreen6triage4Wire5field(a, "quote"), _M0MP210metascreen6triage4Wire5field(p, "quote")) || _M0IP016_24default__implPB2Eq10not__equalGRP210metascreen6triage4WireE(_M0MP210metascreen6triage4Wire5field(a, "line"), _M0MP210metascreen6triage4Wire5field(p, "line")))) {
+    return _M0FP210metascreen6triage6object([{ _0: "validation", _1: _M0FP210metascreen6triage4text("evidence_disagreement") }, { _0: "fact", _1: _M0FP210metascreen6triage5empty() }]);
+  }
+  const entry_3 = _M0MP210metascreen6triage4Wire4item(items, _M0IP210metascreen6triage4WirePB3Sub3sub(_M0MP210metascreen6triage4Wire5field(p, "rule"), _M0FP210metascreen6triage3num(1)));
+  const r = _M0MP210metascreen6triage4Wire5field(entry_3, "r");
+  const values = _M0MP210metascreen6triage4Wire5field(entry_3, "values");
+  const design = _M0MP210metascreen6triage4Wire5field(p, "reason");
+  const proof = _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("title"), _M0MP210metascreen6triage4Wire5field(record, "title"), _M0FP210metascreen6triage3num(0)])]);
+  if (_M0MP210metascreen6triage4Wire5truth(_M0MP210metascreen6triage4Wire5field(p, "line"))) {
+    _M0MP210metascreen6triage4Wire6append(proof, _M0FP210metascreen6triage4list([_M0FP210metascreen6triage4text("abstract"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire4item(lines, _M0MP210metascreen6triage4Wire5field(p, "line")), "text"), _M0MP210metascreen6triage4Wire5field(_M0MP210metascreen6triage4Wire4item(lines, _M0MP210metascreen6triage4Wire5field(p, "line")), "start")]));
+  }
+  const fact = _M0FP210metascreen6triage6object([{ _0: "id", _1: _M0MP210metascreen6triage4Wire5field(r, "id") }, { _0: "field", _1: _M0MP210metascreen6triage4Wire5field(r, "field") }, { _0: "design", _1: design }, { _0: "proof", _1: proof }, { _0: "status", _1: _M0FP210metascreen6triage4text("reported") }, { _0: "value", _1: _M0MP210metascreen6triage4Wire8fallback(_M0MP210metascreen6triage4Wire4item(values, design), () => design) }]);
+  if (_M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "type"), _M0FP210metascreen6triage4text("include")) && _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "field"), _M0FP210metascreen6triage4text("concept"))) {
+    _M0MP210metascreen6triage4Wire6assign(fact, _M0FP210metascreen6triage4text("status"), _M0FP210metascreen6triage4text("negated"));
+    _M0MP210metascreen6triage4Wire6assign(fact, _M0FP210metascreen6triage4text("value"), _M0IP210metascreen6triage4WirePB2Eq5equal(_M0MP210metascreen6triage4Wire5field(r, "op"), _M0FP210metascreen6triage4text("exists")) ? _M0FP210metascreen6triage5empty() : _M0MP210metascreen6triage4Wire5field(r, "value"));
+  }
+  return _M0FP210metascreen6triage6object([{ _0: "validation", _1: _M0FP210metascreen6triage4text("verified") }, { _0: "fact", _1: fact }]);
+}
+export { _M0FP210metascreen6triage16condition__proof as conditionProof, _M0FP210metascreen6triage14initial__proof as initialProof, _M0FP210metascreen6triage13design__proof as designProof, _M0FP210metascreen6triage17comparison__proof as comparisonProof, _M0FP210metascreen6triage12study__proof as studyProof, _M0FP210metascreen6triage16synthesis__proof as synthesisProof, _M0FP210metascreen6triage13direct__proof as directProof, _M0FP210metascreen6triage23verify__proposed__topic as verifyProposedTopic, _M0FP210metascreen6triage15trial__evidence as trialEvidence, _M0FP210metascreen6triage13trial__clause as trialClause, _M0FP210metascreen6triage11trial__rule as trialRule, _M0FP210metascreen6triage13role__enabled as roleEnabled, _M0FP210metascreen6triage18get__triage__scope as get_triageScope, _M0FP210metascreen6triage16get__role__scope as get_roleScope, _M0FP210metascreen6triage15exclusion__kind as exclusionKind, _M0FP210metascreen6triage22independent__exclusion as independentExclusion, _M0FP210metascreen6triage15initial__labels as initialLabels, _M0FP210metascreen6triage14label__options as labelOptions, _M0FP210metascreen6triage12design__code as designCode, _M0FP210metascreen6triage16criterion__label as criterionLabel, _M0FP210metascreen6triage15exclusion__tags as exclusionTags, _M0FP210metascreen6triage19get__reason__labels as get_reasonLabels, _M0FP210metascreen6triage19get__detail__labels as get_detailLabels, _M0FP210metascreen6triage16comparison__list as comparisonList, _M0FP210metascreen6triage20is__comparison__rule as isComparisonRule, _M0FP210metascreen6triage18population__design as populationDesign, _M0FP210metascreen6triage15procedure__rule as procedureRule, _M0FP210metascreen6triage18get__observational as get_observational, _M0FP210metascreen6triage12get__surgery as get_surgery, _M0FP210metascreen6triage13review__queue as reviewQueue, _M0FP210metascreen6triage20get__eligibleoutcome as eligibleOutcome, _M0FP210metascreen6triage12get__warning as warning, _M0FP210metascreen6triage13get__borrowed as borrowed, _M0FP210metascreen6triage12observations as observations, _M0FP210metascreen6triage11same__scope as sameScope, _M0FP210metascreen6triage14verify__domain as verifyDomain, _M0FP210metascreen6triage16cohort__evidence as cohortEvidence, _M0FP210metascreen6triage19contextual__witness as contextualWitness, _M0FP210metascreen6triage15exclusion__veto as exclusionVeto, _M0FP210metascreen6triage14priority__plan as priorityPlan, _M0FP210metascreen6triage13local__labels as localLabels, _M0FP210metascreen6triage17priority__witness as priorityWitness, _M0FP210metascreen6triage14compile__gates as compileGates, _M0FP210metascreen6triage17enrollment__proof as enrollmentProof, _M0FP210metascreen6triage16declared__design as declaredDesign, _M0FP210metascreen6triage16trial__paragraph as trialParagraph, _M0FP210metascreen6triage8question as question, _M0FP210metascreen6triage8annotate as annotate, _M0FP210metascreen6triage8tag__for as tagFor, _M0FP210metascreen6triage11tree__error as treeError, _M0FP210metascreen6triage10auto__tree as autoTree, _M0FP210metascreen6triage14directed__list as directedList, _M0FP210metascreen6triage9direction as direction, _M0FP210metascreen6triage17structured__draft as structuredDraft, _M0FP210metascreen6triage5draft as draft, _M0FP210metascreen6triage9reconcile as reconcile, _M0FP210metascreen6triage16answer__decision as answerDecision, _M0FP210metascreen6triage16question__review as questionReview, _M0FP210metascreen6triage13review__draft as reviewDraft, _M0FP210metascreen6triage22recover__legacy__draft as recoverLegacyDraft, _M0FP210metascreen6triage21get__legacy__conflict as get_legacyConflict, _M0FP210metascreen6triage20get__legacy__choices as get_legacyChoices, _M0FP210metascreen6triage13get__grouping as get_grouping, _M0FP210metascreen6triage22get__grouping__choices as get_groupingChoices, _M0FP210metascreen6triage15parse__original as parseOriginal, _M0FP210metascreen6triage12reply__issue as replyIssue, _M0FP210metascreen6triage14decode__labels as decodeLabels, _M0FP210metascreen6triage12assess__read as assessRead, _M0FP210metascreen6triage22check__abstract__proof as checkAbstractProof, _M0FP210metascreen6triage16unsafe__abstract as unsafeAbstract, _M0FP210metascreen6triage24confirm__abstract__proof as confirmAbstractProof }
 //# sourceMappingURL=triage.js.map

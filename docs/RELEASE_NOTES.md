@@ -1,10 +1,10 @@
-# MetaScreen 0.9.0-rc.20 · Windows 桌面预览
+# MetaScreen 0.9.0-rc.21 · Windows 桌面预览
 
-**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.20/MetaScreen-0.9.0-rc.20-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.20/MetaScreen-0.9.0-rc.20-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.20/docs/USER_MANUAL.md)
+**[下载 Windows x64 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.21/MetaScreen-0.9.0-rc.21-win-x64.exe)**　·　[SHA-256](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.21/MetaScreen-0.9.0-rc.21-win-x64.exe.sha256)　·　[操作手册](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.21/docs/USER_MANUAL.md)
 
-本版使用 `moonc 1.0.0-rc3+59b6157b9` 重新编译三个模块，集成独立引擎 0.1.1。保留原有纳排标准、题名与摘要初筛模式、预算确认及人工改判流程。新增接口测试覆盖样本量临界值、证据错配、重复字段及无效阶段。详见[构建与回归验证](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.20/docs/ACCEPTANCE.md)。项目源码采用 Apache-2.0，第三方依赖仍按各自许可证分发。
+本版把纳排标准解析、逻辑树、问题归组、排除标签和摘要证据核验迁到 MoonBit。独立引擎 0.2.0 新增重复题录候选分组，保留原有分组编号和人工确认流程。保留既有筛选条件、模型设置和预算。GitHub Actions 已增加 macOS arm64 原生引擎测试。桌面 EXE 仍适用于 Windows x64，详见[构建与回归验证](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.21/docs/ACCEPTANCE.md)。
 
-开发者可用 `moon add microscope0332-star/metascreen@0.1.1` 安装独立规则库。桌面用户无需单独安装。详见 [API 示例](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.20/packages/moonbit-core/moon/README.mbt.md) 和 [公开题录回归对照](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.20/docs/PHASE_11.md)。
+开发者可用 `moon add microscope0332-star/metascreen@0.2.0` 安装独立规则库。桌面用户无需单独安装。详见 [API 示例](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.21/packages/moonbit-core/moon/README.mbt.md) 和 [公开题录回归对照](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.21/docs/PHASE_11.md)。
 
 [图文使用教程](https://github.com/microscope0332-star/MetaScreen/blob/main/docs/USER_MANUAL.md) · [六条合成题录](https://github.com/microscope0332-star/MetaScreen/blob/main/examples/screening-demo.ris)
 
@@ -22,4 +22,4 @@
 
 **使用前请注意**　需要 .NET Framework 4.8 和 [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。此预览版本未做代码签名。旧 ZIP 工作目录不会自动迁移，请保留原库和备份。直接模式可能误排，应抽查自动排除的研究。
 
-![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.20/docs/images/library.png)
+![MetaScreen 文献库合成示例](https://raw.githubusercontent.com/microscope0332-star/MetaScreen/v0.9.0-rc.21/docs/images/library.png)

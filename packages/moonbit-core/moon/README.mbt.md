@@ -4,9 +4,9 @@ Use the same three-valued rule engine as the [MetaScreen workbench](https://gith
 
 ## Run the example
 
-Version 0.1.1 is tested with moonc 1.0.0-rc3 on JavaScript, Wasm, Wasm GC and Linux native. This patch preserves the 0.1.0 public interface and adds regression tests for the JSON interface used by the desktop workbench.
+Version 0.2.0 adds native duplicate candidate grouping and retains the screening API from 0.1.1. The CI matrix uses moonc 1.0.0-rc3 with JavaScript, Wasm, Wasm GC and native builds on Linux and macOS.
 
-Install with `moon add microscope0332-star/metascreen@0.1.1`. In a main package, add this import to `moon.pkg`.
+Install with `moon add microscope0332-star/metascreen@0.2.0`. In a main package, add this import to `moon.pkg`.
 
 ```text
 import {
@@ -58,3 +58,22 @@ From a source checkout, enter `packages/moonbit-core/moon`, run `moon test --tar
 The module implements deterministic eligibility and bibliographic matching. The desktop application supplies file import, free-text interpretation, interactive review and optional model integration. Validate rules and inspect exclusions before use in a systematic review.
 
 Apache-2.0 · Copyright 2026 MetaScreen contributors.
+
+## Finding duplicate reports
+
+Use the same normalization conventions for every data source. Supply the normalized title, complete author key, lead author, year, journal, DOI and PMID. An unknown year is zero and missing identifiers are empty strings. Pass the actual conference flag, follow-up marker and any known identifier conflict. No study is removed by this operation.
+
+```text
+fn main {
+  let first : @screen.CitationKey = {
+    title: "longitudinalstudy", authors: "lee|chen", lead: "lee", year: 2024,
+    journal: "example", doi: "10.0000/example", pmid: "",
+    conflict: false, conference: false, followup: "",
+  }
+  let second = { ..first, conference: true }
+  let groups = @screen.duplicate_candidates([first, second])
+  println(groups[0].kind)
+}
+```
+
+Run `moon run cmd/duplicates --target wasm-gc` in the module directory. The example returns `RELATED_REPORT` for input positions 0 and 1. Rows with conflicting identifiers take priority over shared identifiers. The engine considers exact DOI, PMID and title groups before comparing up to eight subsequent titles in each author or journal/year block. A similarity score, when present, ranges from 0 to 1000. Confirm each candidate before merging records. Never assume that overlapping candidate groups identify the same study.

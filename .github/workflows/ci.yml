@@ -15,8 +15,18 @@ concurrency:
 
 jobs:
   standalone:
-    name: Native MoonBit library and demo
-    runs-on: ubuntu-24.04
+    name: Native MoonBit library and demo (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            archive: moonbit-linux-x86_64.tar.gz
+            sha256: 578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74
+          - os: macos-15
+            archive: moonbit-darwin-aarch64.tar.gz
+            sha256: a9cd546ac6b2580eb84a897d47e4796089521678b9ff52c2a1f753619238bcda
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,6 +35,9 @@ jobs:
       - name: Build and exercise the standalone package without Node
         shell: bash
         working-directory: packages/moonbit-core/moon
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          COMPILER_SHA256: ${{ matrix.sha256 }}
         run: |
           set -euo pipefail
           export MOON_HOME="$RUNNER_TEMP/moon"
@@ -33,10 +46,10 @@ jobs:
           base=https://cli.moonbitlang.com
           mkdir -p "$MOON_HOME"
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 "$base/binaries/$version/moonbit-linux-x86_64.tar.gz" -o compiler.tgz
+          curl -fsSL --retry 3 "$base/binaries/$version/$ARCHIVE" -o compiler.tgz
           curl -fsSL --retry 3 "$base/cores/core-$version.zip" -o core.zip
-          echo '578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74  compiler.tgz' | sha256sum -c -
-          echo 'c296c4cc51ad9f683c655687c7675af5aee628d781f499fe08b64330d9dc01ff  core.zip' | sha256sum -c -
+          echo "$COMPILER_SHA256  compiler.tgz" | shasum -a 256 -c -
+          echo 'c296c4cc51ad9f683c655687c7675af5aee628d781f499fe08b64330d9dc01ff  core.zip' | shasum -a 256 -c -
           tar -xzf compiler.tgz -C "$MOON_HOME"
           chmod +x "$MOON_HOME"/bin/moon*
           unzip -qo core.zip -d "$MOON_HOME/lib"
@@ -44,12 +57,15 @@ jobs:
           cd "$GITHUB_WORKSPACE/packages/moonbit-core/moon"
           moon version --all
           moonc -v 2>&1 | grep -F 'v1.0.0-rc3+59b6157b9 '
+          moon fmt --check
           moon check --target native --deny-warn
           moon test --target native
           moon test --target native --release
           moon build --target native
           moon run cmd/demo --target native > "$RUNNER_TEMP/result"
           printf 'KEEP\nREVIEW_REQUIRED\nEXCLUDE_SUGGESTED\n' | diff -u - "$RUNNER_TEMP/result"
+          moon run cmd/duplicates --target native > "$RUNNER_TEMP/duplicates"
+          printf 'RELATED_REPORT\n' | diff -u - "$RUNNER_TEMP/duplicates"
 
   verify:
     name: MoonBit and application tests
