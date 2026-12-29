@@ -5,6 +5,14 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      macos_image:
+        description: macOS ARM64 runner for the native engine
+        type: choice
+        options:
+          - macos-26
+          - macos-15
+        default: macos-26
 
 permissions:
   contents: read
@@ -23,7 +31,7 @@ jobs:
           - os: ubuntu-24.04
             archive: moonbit-linux-x86_64.tar.gz
             sha256: 578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74
-          - os: macos-15
+          - os: ${{ inputs.macos_image == 'macos-15' && 'macos-15' || 'macos-26' }}
             archive: moonbit-darwin-aarch64.tar.gz
             sha256: a9cd546ac6b2580eb84a897d47e4796089521678b9ff52c2a1f753619238bcda
     runs-on: ${{ matrix.os }}
