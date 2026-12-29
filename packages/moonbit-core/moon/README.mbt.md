@@ -4,9 +4,9 @@ Use the same three-valued rule engine as the [MetaScreen workbench](https://gith
 
 ## Run the example
 
-Version 0.2.0 adds native duplicate candidate grouping and retains the screening API from 0.1.1. The CI matrix uses moonc 1.0.0-rc3 with JavaScript, Wasm, Wasm GC and native builds on Linux and macOS.
+Version 0.3.0 adds an opt-in design exercise and retains the 0.2.0 grouping and screening APIs. The CI matrix uses moonc 1.0.0-rc3 with JavaScript, Wasm, Wasm GC and native builds on Linux and macOS.
 
-Install with `moon add microscope0332-star/metascreen@0.2.0`. In a main package, add this import to `moon.pkg`.
+Install with `moon add microscope0332-star/metascreen@0.3.0`. In a main package, add this import to `moon.pkg`.
 
 ```text
 import {
@@ -77,3 +77,34 @@ fn main {
 ```
 
 Run `moon run cmd/duplicates --target wasm-gc` in the module directory. The example returns `RELATED_REPORT` for input positions 0 and 1. Rows with conflicting identifiers take priority over shared identifiers. The engine considers exact DOI, PMID and title groups before comparing up to eight subsequent titles in each author or journal/year block. A similarity score, when present, ranges from 0 to 1000. Confirm each candidate before merging records. Never assume that overlapping candidate groups identify the same study.
+
+## Try a design screen without a model
+
+Run `moon run cmd/design --target wasm-gc` from the module directory. To embed the same exercise, use the import above.
+
+```text
+fn main {
+  let trials = @screen.design_gate() catch { _ => abort("bad design") }
+  let broad = @screen.design_gate(cohorts=true) catch {
+    _ => abort("bad design")
+  }
+  let paper = "Sleep in a retrospective cohort"
+  println(trials.assess(paper, "").status)
+  println(broad.assess(paper, "").status)
+  println(broad.assess("Sleep", "").status)
+}
+```
+
+The same title returns `EXCLUDE_SUGGESTED` then `KEEP` as the allowed designs change. The last result is `REVIEW_REQUIRED`. The optional `qualitative=true` flag is independent of `cohorts=true`. This English-language exercise recognizes a small set of design declarations in title suffixes and abstract openings. It does not check other eligibility requirements. Plans, conflicting declarations, missing evidence and oversized inputs require review. For each declaration, slice the original field at the half-open UTF-16 range `[start, end)` and compare it to `quote`.
+
+## Compare triage with final reference labels
+
+`triage_audit` pools matrices by record count. Each matrix has reference-excluded then reference-included rows. The columns are kept, suggested for exclusion and awaiting review. The caller must avoid duplicate records across matrices.
+
+```text
+let audit = @screen.triage_audit([[[0, 2, 6], [1, 0, 1]]]).unwrap()
+println(audit.positive_pending) // 1
+println(audit.pending) // 7
+```
+
+A malformed matrix, negative count or overflow returns `None`. The methods `miss_rate()` and `review_rate()` return fractions, or `None` if the relevant denominator is zero. An included study awaiting review is still unresolved. See the [public benchmark](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.22/docs/PERFORMANCE.md) for denominators and limitations.

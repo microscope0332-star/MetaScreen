@@ -39,7 +39,7 @@ internal sealed class Workbench : Form {
             if(loading.Visible)await OpenHome(browser.CoreWebView2);
             else browser.Reload();
         });
-        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.21   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\nApache-2.0 · 第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
+        menu.Items.Add("关于",null,(s,e)=>MessageBox.Show(this,"MetaScreen   0.9.0-rc.22   |   Windows x64\n\n本地文献初筛工作台 · 研究预览\n题名摘要初筛不替代全文复筛。模型可能误排，请抽查。\n\nApache-2.0 · 第三方许可与文档位于\n"+Program.Runtime,"关于 MetaScreen"));
         Controls.Add(browser);Controls.Add(loading);Controls.Add(menu);MainMenuStrip=menu;
         loading.BringToFront();
         Shown+=async (s,e)=>{try{await StartAsync();}catch(Exception ex){
@@ -171,7 +171,29 @@ internal sealed class Workbench : Form {
         throw new TimeoutException(expression);
     }
     async Task Exercise(CoreWebView2 core){
-        await Until(core,"document.querySelectorAll('nav a').length===9");
+        await Until(core,@"['overview','criteria','library','screen','review','tags','statistics','demo','integrations','settings']
+            .every(k=>document.querySelector('nav a[href=""#/'+k+'""]'))");
+        // Separate scripted downloads by session. WebView2 blocks a second
+        // automatic download without a user gesture.
+        if(restart){
+            await core.ExecuteScriptAsync("document.querySelector('nav a[href=\"#/demo\"]').click()");
+            await Until(core,"document.querySelectorAll('.lab-list button').length===6 && !!document.querySelector('.lab-detail .EXCLUDE_SUGGESTED')");
+            await core.ExecuteScriptAsync("document.querySelector('.lab-rules input').click()");
+            await Until(core,"!!document.querySelector('.lab-detail .KEEP')");
+            string practice=Path.Combine(Program.Home,"practice.csv");
+            EventHandler<CoreWebView2DownloadStartingEventArgs> save=(s,e)=>{e.ResultFilePath=practice;e.Handled=true;};
+            core.DownloadStarting+=save;
+            try{
+                await core.ExecuteScriptAsync("document.querySelector('.lab-intro .lab-dark').click()");
+                for(int n=0;n<120 && !File.Exists(practice);n++)await Task.Delay(100);
+                await Task.Delay(500);
+                if(!File.Exists(practice)||!File.ReadAllText(practice).Contains("retrospective cohort"))
+                    throw new InvalidDataException("Practice CSV export failed");
+            }finally{core.DownloadStarting-=save;}
+            await core.ExecuteScriptAsync("document.querySelector('.lab-top a').click()");
+            await Until(core,"!!document.querySelector('#projects input')");
+            Console.WriteLine("Offline demo, rule change and practice CSV verified");
+        }
         if(!restart){
             await Until(core,"!!document.querySelector('#projects input')");
             using(var file=File.Create(Path.Combine(Program.Home,"welcome.png")))

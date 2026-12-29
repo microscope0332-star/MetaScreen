@@ -1,6 +1,6 @@
 {
   "name": "metascreen",
-  "version": "0.9.0-rc.21",
+  "version": "0.9.0-rc.22",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -11,9 +11,10 @@
     "node": ">=24.18 <25"
   },
   "scripts": {
+    "build:pages": "vite build apps/web/demo --base ./ --outDir ../../../dist/pages --emptyOutDir --logLevel error && node scripts/pages-notice.mjs",
     "build": "npm run build -w @metascreen/web",
     "start": "node --env-file-if-exists=.env apps/server/main.mjs",
-    "test": "node --test tests/phase_09/*.test.mjs tests/phase_10/*.test.mjs tests/phase_13/*.test.mjs",
+    "test": "node --test tests/phase_09/*.test.mjs tests/phase_10/*.test.mjs tests/phase_13/*.test.mjs tests/phase_14/*.test.mjs",
     "build:desktop": "python desktop/build.py",
     "build:core": "pwsh -NoProfile -File scripts/build-core.ps1"
   },

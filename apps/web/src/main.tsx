@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { Component, useEffect, useState } from 'react';
 import {
+  FlaskConical,
   Layers,
   LayoutDashboard,
   NotebookTabs,
@@ -38,6 +39,7 @@ import {
   type Version,
 } from './ui';
 import './style.css';
+import { Demo } from './Demo';
 const icons = {
   overview: LayoutDashboard,
   criteria: NotebookTabs,
@@ -46,6 +48,7 @@ const icons = {
   review: BookOpenCheck,
   tags: Tags,
   statistics: ChartNoAxesCombined,
+  demo: FlaskConical,
   integrations: Plug,
   settings: Settings,
 };
@@ -395,6 +398,7 @@ function App() {
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
+  if (page === 'demo') return <Demo desktop />;
   const all = projects.data ?? [],
     p = all.find((x) => x.id === id) ?? all[0],
     base = p ? '/api/projects/' + p.id : '';
@@ -425,6 +429,7 @@ function App() {
         <header>
           <h1>{routes[page]}</h1>
           <div className="bar">
+            {page === 'overview' && <a className="button" href="#/demo"><FlaskConical />体验离线筛选</a>}
             {p && page !== 'criteria' && (
               <select
                 aria-label="当前项目"

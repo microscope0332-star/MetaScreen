@@ -1,8 +1,8 @@
 # MetaScreen 从安装到导出
 
-适用于 **Windows x64 桌面版 0.9.0-rc.21**。本教程按一次真实操作的先后顺序编写。第一次使用可以先跑完 6 条合成题录，全程离线。需要接入 DeepSeek 时，再按第 6 节做一次小范围试跑。
+适用于 **Windows x64 桌面版 0.9.0-rc.22**。本教程按一次真实操作的先后顺序编写。第一次使用可以先跑完 6 条合成题录，全程离线。需要接入 DeepSeek 时，再按第 6 节做一次小范围试跑。
 
-[下载桌面版](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.21/MetaScreen-0.9.0-rc.21-win-x64.exe) · [校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.21/MetaScreen-0.9.0-rc.21-win-x64.exe.sha256) · [返回项目主页](../README.md)
+[下载桌面版](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.22/MetaScreen-0.9.0-rc.22-win-x64.exe) · [校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.22/MetaScreen-0.9.0-rc.22-win-x64.exe.sha256) · [返回项目主页](../README.md)
 
 > **从旧版升级后想继续上次的任务？** 先按第 1 节替换 EXE，再去「智能筛选 → 任务记录」选择原任务。核对暂停原因、任务范围、预算和服务商，再决定是否点击「继续」。新建相同范围的任务可能重复产生费用。
 
@@ -19,16 +19,29 @@
 截图使用合成记录。NoteExpress 连接、已配置模型、示例用量及部分模型回复由本地测试程序模拟。离线练习的处理数字来自实际运行。截图里的项目名称、版本号和任务时间供定位控件使用。
 
 <a id="install"></a>
+## 先体验一次，无需配置
+
+在桌面版「项目概览」点「体验离线筛选」，或从侧栏选择「离线演示」。也可以直接打开 [GitHub Pages 演示](https://microscope0332-star.github.io/MetaScreen/)，网页与桌面练习使用相同规则。首次打开网页需联网，加载后可以断网练习。
+
+![练习区与第 03 条的证据](images/offline-lab.png)
+
+- 第 03 条默认建议排除，勾选「回顾性队列」后会变成初筛纳入。左侧统计从 1 / 3 / 2 变为 2 / 2 / 2，顺序是纳入、排除、复核。
+- 在右侧点「复核」，关闭「回顾性队列」。原文上方显示最新机器建议，左侧列表保留人工决定。点「撤销」后恢复当前机器结果。
+- 选「试填一条」并直接提交默认的病例报告题名，观察无摘要时的判断。再次试填会替换第 07 条。只用虚构资料。此练习只识别少数英文设计声明，遇到证据不足会交给人。
+- 「导出 CSV」保存当前练习。重置、刷新或返回工作台后，练习内容不写入项目。页面底部可展开[固定公开评测](PERFORMANCE.md)，练习区改判不会改变这份结果。
+
+要处理真实文献，请返回工作台，从下文第 1 节开始。第 3 节会将同一组题录导入正式项目，检查更多条件，所以结果不同。
+
 ## 1 下载与启动
 
 ### 第一次安装
 
-1. 在 [Releases](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.21) 展开 **Assets**，下载 `MetaScreen-0.9.0-rc.21-win-x64.exe`。`.sha256` 文件用来核对下载，`Source code` 压缩包供开发者使用。
+1. 在 [Releases](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.22) 展开 **Assets**，下载 `MetaScreen-0.9.0-rc.22-win-x64.exe`。`.sha256` 文件用来核对下载，`Source code` 压缩包供开发者使用。
 2. 把 EXE 放在桌面或方便找到的本地目录。确认电脑为 Windows x64，安装了 .NET Framework 4.8 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。桌面版已包含本地服务、规则引擎和图形前端。
 3. 本研究预览版尚未签名。请先核对下载来源和校验值。在下载目录打开 PowerShell，可运行下列命令。
 
 ```powershell
-$exe = '.\MetaScreen-0.9.0-rc.21-win-x64.exe'
+$exe = '.\MetaScreen-0.9.0-rc.22-win-x64.exe'
 $expected = ((Get-Content -LiteralPath "$exe.sha256" -Raw).Trim() -split '\s+')[0]
 (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -315,7 +328,7 @@ $expected = ((Get-Content -LiteralPath "$exe.sha256" -Raw).Trim() -split '\s+')[
 | --- | --- | --- |
 | 本任务调用次数 | 智能筛选 → 任务进度 | 任务暂停后核对已用次数，设置新的总上限 |
 | 本任务 Token 预算 | 新建任务或已暂停的任务卡 | 根据已计入量和剩余题录调整本次总预算 |
-| 本机运行目录累计用量 | 系统设置 → LLM 与任务配置 | 0.9.0-rc.21 桌面版默认上限 6,000,000 tokens，同一目录里的项目共享，升级保留原用量 |
+| 本机运行目录累计用量 | 系统设置 → LLM 与任务配置 | 0.9.0-rc.22 桌面版默认上限 6,000,000 tokens，同一目录里的项目共享，升级保留原用量 |
 
 此外，服务商账户的余额、限流和计费规则单独生效。**本机额度是软件的请求限制，不能抵扣服务商费用。** 每次请求前需要预留足够的额度。收到明确用量后再结算。若用量未知，预留可能保留。即使剩余额度大于零，也可能不足以发起下一次请求。
 

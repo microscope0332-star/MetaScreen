@@ -6,6 +6,7 @@ export const routes = {
   review: '人工复核',
   tags: '标签管理',
   statistics: '筛选统计',
+  demo: '离线演示',
   integrations: '软件集成',
   settings: '系统设置',
 } as const;

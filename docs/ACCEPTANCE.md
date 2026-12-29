@@ -1,6 +1,12 @@
-# MetaScreen rc.21 构建与验收复现
+# MetaScreen rc.22 构建与验收复现
 
-桌面工作台用于系统综述的文献初筛。下面两条路径都使用合成数据或离线测试，无需模型密钥和个人文献库。
+桌面工作台用于系统综述的文献初筛。下面的演示和自动化测试使用合成数据或公开汇总结果，无需模型密钥和个人文献库。
+
+## 先验收可见行为
+
+1. 打开 [Pages 演示](https://microscope0332-star.github.io/MetaScreen/)或桌面「离线演示」。核对初始计数 1 / 3 / 2。断网后允许回顾性队列，第 03 条应转为纳入。改判、撤销、试填、导出和重置见[操作手册](USER_MANUAL.md)。
+2. 展开下方的公开评测，核对[三组 SYNERGY+ 结果与复现脚本](PERFORMANCE.md)。复核率和误排数分别报告。练习数据仅驻留页面内存，公开演示不连接工作台，不需要服务器或模型。
+3. 构建工作台后，可在 Windows 的 Edge 上执行 `npm.cmd run build:pages` 和 `node tests/phase_14/browser.mjs`。测试使用临时内存数据库，检查桌面入口、网页宽屏与窄屏下的断网交互及 CSV 内容。Pages 只在 main 推送且三平台测试成功后部署 `dist/pages`。
 
 ## 单独运行 MoonBit 引擎
 
@@ -15,14 +21,17 @@ moon test --target wasm-gc
 moon test --target wasm-gc --release
 moon run cmd/demo --target wasm-gc
 moon run cmd/duplicates --target wasm-gc
+moon run cmd/design --target wasm-gc
 Pop-Location
 ```
 
 编译器应显示 `v1.0.0-rc3+59b6157b9`。[示例](../packages/moonbit-core/moon/cmd/demo/main.mbt)要求样本量至少 10 人并排除综述。42 人且明确为队列研究时输出 `KEEP`，只有人数时为 `REVIEW_REQUIRED`，明确仅有 8 人时为 `EXCLUDE_SUGGESTED`。示例直接使用结构化观察值，实际研究仍需核对证据。
 
+[设计示例](../packages/moonbit-core/moon/cmd/design/main.mbt)对同一队列题名先限制再允许回顾性队列，最后传入无设计信息的题名。应依次看到 `EXCLUDE_SUGGESTED`、`KEEP`、`REVIEW_REQUIRED`。
+
 [查重示例](../packages/moonbit-core/moon/cmd/duplicates/main.mbt)中同一 DOI 对应期刊与会议两份报告，输出 `RELATED_REPORT`。这是供人核对的候选，程序不会自动合并。Linux x64 和 macOS arm64 用户装好对应的 rc3 编译器和标准库后，可在模块目录中将上述命令的目标改为 `native`。
 
-执行 `./scripts/check-engine.ps1 -Registry` 会从 [Mooncakes](https://mooncakes.io/docs/microscope0332-star/metascreen) 安装清单指定的版本，在新的消费项目里核对 JS、Wasm GC 和 Wasm 的两个示例的输出。去掉 `-Registry` 可测试本地打包内容。
+执行 `./scripts/check-engine.ps1 -Registry` 会从 [Mooncakes](https://mooncakes.io/docs/microscope0332-star/metascreen) 安装清单指定的版本，在新的消费项目里核对 JS、Wasm GC 和 Wasm 的三个示例的输出。去掉 `-Registry` 可测试本地打包内容。
 
 ## 复现工作台与自动化测试
 
@@ -41,9 +50,9 @@ npm.cmd start
 
 ## 如何核对实现
 
-- [公开提交历史](https://github.com/microscope0332-star/MetaScreen/commits/main/)与 [CI 运行记录](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml) 可按提交号对照。三个系统均校验编译器与标准库的 SHA-256。Linux 和 macOS 运行原生库和两个示例，Windows 重建三个 JS 模块并核对产物，另测独立库两种 Wasm 后端。
-- [规则引擎](../packages/moonbit-core/moon)负责协议编译、三值判定、证据与理由，[初筛模块](../packages/moonbit-core/triage)处理初筛判定。按[源码统计脚本](../scripts/measure-core.mjs)的去空白字节口径，MoonBit 占筛选核心 402,470 / 516,155（77.97%），含基础设施的后端占比为 63.76%。GitHub 语言栏按全仓库另计。
-- 三个模块在 JS 调试与发布模式下各运行同一组 38 项测试。独立库的 22 项包含在这 38 项内。[JSON 接口回归](../packages/moonbit-core/moon/bridge_wbtest.mbt)验证证据归属、引文和阈值。应用层另有 42 项测试。线上模型表现不在这组测试范围内。
+- [公开提交历史](https://github.com/microscope0332-star/MetaScreen/commits/main/)与 [CI 运行记录](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml) 可按提交号对照。三个系统均校验编译器与标准库的 SHA-256。Linux 和 macOS 运行原生库和三个示例，Windows 重建三个 JS 模块并核对产物，另测独立库两种 Wasm 后端。
+- [规则引擎](../packages/moonbit-core/moon)负责协议编译、三值判定、证据与理由，[初筛模块](../packages/moonbit-core/triage)处理初筛判定。按[源码统计脚本](../scripts/measure-core.mjs)的去空白字节口径，MoonBit 占筛选核心 408,438 / 522,123（78.23%，不计命令行示例），含基础设施的后端占比为 64.10%。GitHub 语言栏按全仓库另计。
+- 三个模块在 JS 调试与发布模式下各运行同一组 47 项测试。独立库的 31 项包含在这 47 项内。[JSON 接口回归](../packages/moonbit-core/moon/bridge_wbtest.mbt)验证证据归属、引文和阈值。应用层另有 45 项测试。线上模型表现不在这组测试范围内。
 - 使用 [Phase 11 同一公开样本与复现步骤](PHASE_11.md) 重跑 849 条研究设计规则，摘要值仍为 `676bac51ced57a64356ff61a2a08b62d4608d463b9b59c84a393ca7be212d851`。6 条参考纳入均转复核，843 条参考排除中建议排除 28 条、复核 815 条。这只能验证该规则在本次升级前后的结果一致性。
 - 仓库与独立包均采用 [Apache-2.0](../LICENSE.txt)。桌面版随附第三方许可，分发时需保留。开发过程使用 AI 辅助编写代码、测试和技术说明。
 

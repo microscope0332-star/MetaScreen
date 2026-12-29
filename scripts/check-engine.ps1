@@ -32,8 +32,9 @@ try {
   $examples = [ordered]@{
     demo = 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'
     duplicates = 'RELATED_REPORT'
+    design = 'EXCLUDE_SUGGESTED,KEEP,REVIEW_REQUIRED'
   }
-  # A checkout may give both main.mbt files identical timestamps. Keep
+  # A checkout may give multiple main.mbt files identical timestamps. Keep
   # independent package paths so the incremental compiler never reuses a
   # different example's executable when switching between entry points.
   foreach($example in $examples.Keys){

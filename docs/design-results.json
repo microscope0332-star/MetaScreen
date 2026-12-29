@@ -1,0 +1,95 @@
+{
+  "Oud_2018": {
+    "records": 973,
+    "missing_abstract": 729,
+    "predictions_sha256": "d70b19cbc6c19604a66b11066774b05a07c645cd29b669ad49fbd38c6fbf7b26",
+    "matrix": {
+      "workbench": [
+        [
+          1,
+          17,
+          935
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "exercise": [
+        [
+          17,
+          21,
+          915
+        ],
+        [
+          3,
+          0,
+          17
+        ]
+      ]
+    }
+  },
+  "Muthu_2020": {
+    "records": 2710,
+    "missing_abstract": 1786,
+    "predictions_sha256": "9f5752d8f90b827a895c0940221898dde6149a3bff9c934bf24e2c507ea3fdef",
+    "matrix": {
+      "workbench": [
+        [
+          26,
+          19,
+          2595
+        ],
+        [
+          0,
+          0,
+          70
+        ]
+      ],
+      "exercise": [
+        [
+          86,
+          6,
+          2548
+        ],
+        [
+          2,
+          0,
+          68
+        ]
+      ]
+    }
+  },
+  "Ramiro_2015": {
+    "records": 1055,
+    "missing_abstract": 715,
+    "predictions_sha256": "4620674935bc66be2504336a38c499990e94f1983abe22475089c46380da672a",
+    "matrix": {
+      "workbench": [
+        [
+          1,
+          60,
+          970
+        ],
+        [
+          0,
+          0,
+          24
+        ]
+      ],
+      "exercise": [
+        [
+          4,
+          20,
+          1007
+        ],
+        [
+          0,
+          0,
+          24
+        ]
+      ]
+    }
+  }
+}

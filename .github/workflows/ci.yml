@@ -72,6 +72,8 @@ jobs:
           moon build --target native
           moon run cmd/demo --target native > "$RUNNER_TEMP/result"
           printf 'KEEP\nREVIEW_REQUIRED\nEXCLUDE_SUGGESTED\n' | diff -u - "$RUNNER_TEMP/result"
+          moon run cmd/design --target native > "$RUNNER_TEMP/design"
+          printf 'EXCLUDE_SUGGESTED\nKEEP\nREVIEW_REQUIRED\n' | diff -u - "$RUNNER_TEMP/design"
           moon run cmd/duplicates --target native > "$RUNNER_TEMP/duplicates"
           printf 'RELATED_REPORT\n' | diff -u - "$RUNNER_TEMP/duplicates"
 
@@ -128,3 +130,31 @@ jobs:
 
       - name: Run application tests against the rebuilt modules
         run: npm.cmd test
+
+      - name: Build static demo and test offline interaction in Edge
+        run: |
+          npm.cmd run build:pages
+          if ($LASTEXITCODE) { throw "Static demo failed" }
+          node tests/phase_14/browser.mjs
+
+      - name: Upload static assets only
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/pages
+
+  deploy:
+    name: Publish tested demo to Pages
+    needs: [standalone, verify]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
