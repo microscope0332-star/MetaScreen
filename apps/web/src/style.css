@@ -774,3 +774,17 @@ section h2 svg {
 .steps span {font-size:13px;color:var(--muted);grid-column:1/-1}
 #projects form label {flex:1;max-width:460px}
 #projects form input {width:100%}
+
+.workload {
+  margin-top: 14px;
+  padding: 14px 17px;
+  background: #f1f8f7;
+  border: 1px solid #c4e2dd;
+  border-left: 4px solid #08766d;
+  border-radius: 8px;
+  color: #174653;
+}
+.workload p {margin: 6px 0}
+.workload strong {color: #075f58}
+.workload details {padding: 0; border: none; margin: 8px 0 0}
+.workload summary {cursor: pointer}

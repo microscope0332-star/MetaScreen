@@ -32,6 +32,7 @@ try {
   $examples = [ordered]@{
     demo = 'KEEP,REVIEW_REQUIRED,EXCLUDE_SUGGESTED'
     duplicates = 'RELATED_REPORT'
+    online = '10,7,2'
     design = 'EXCLUDE_SUGGESTED,KEEP,REVIEW_REQUIRED'
   }
   # A checkout may give multiple main.mbt files identical timestamps. Keep

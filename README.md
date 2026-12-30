@@ -4,11 +4,19 @@
 
 面向系统综述和 Meta 分析团队的 Windows 桌面应用。导入题录与研究方案，按项目设置纳排标准，在同一窗口完成**题名与摘要初筛、原因标注、人工复核和分组导出**。
 
-**[直接试用在线演示](https://microscope0332-star.github.io/MetaScreen/)**　·　[4,738 条公开数据评测](docs/PERFORMANCE.md)　·　[构建与验收复现](docs/ACCEPTANCE.md)
+**[直接试用在线演示](https://microscope0332-star.github.io/MetaScreen/)**　·　[完整标准与 DeepSeek 在线实测](docs/PERFORMANCE.md)　·　[构建与验收复现](docs/ACCEPTANCE.md)
 
-**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.22/MetaScreen-0.9.0-rc.22-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.22/MetaScreen-0.9.0-rc.22-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.22)　·　[操作手册](docs/USER_MANUAL.md)
+**[下载 Windows x64 桌面版 EXE](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.23/MetaScreen-0.9.0-rc.23-win-x64.exe)**　·　[SHA-256 校验文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.23/MetaScreen-0.9.0-rc.23-win-x64.exe.sha256)　·　[版本说明](https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.23)　·　[操作手册](docs/USER_MANUAL.md)
 
-**0.9.0-rc.22 · 研究预览**　新建在线任务默认允许 18,000 次调用、30,000,000 tokens。本机累计上限默认 6,000,000 tokens，可在启动前勾选并确认提高。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+**0.9.0-rc.23 · 研究预览**　新建在线任务默认允许 18,000 次调用、30,000,000 tokens。本机累计上限默认 6,000,000 tokens，可在启动前勾选并确认提高。　单文件下载，双击运行。内置前端和本地服务，无需自行安装 Node.js 或运行命令。模型默认关闭。
+
+## 在线初筛与结果核查
+
+正式使用时，先在桌面版设置 DeepSeek 密钥，再导入项目和纳排标准。工作台优先使用本地规则和启用的标签，未决题录再调用模型。一次命中排除条件就能产生排除建议，初筛纳入需满足全部适用的初筛条件。此模式按题名、摘要、适用条件和标签判断，评测参考答案不参与初筛。调用会产生服务商费用。
+
+- 在「智能筛选 → 任务记录」查看整批复核率、有效 API 覆盖和在线子集复核率。只有收到通过校验的回复且产生决定才计入在线子集。缓存、失败及未完成单列。
+- 在「人工复核 → 队列过滤」选择「排除抽查 · 有摘要但仅引用题名」，核对模型是否忽略了摘要中的人群、干预或结局。该列表不修改原判定，其他排除仍需抽查。
+- [三项综述的在线实测](docs/PERFORMANCE.md)共 6,686 条，整批人工复核率 49.34%。其中有摘要的 2,655 条复核率为 21.58%。可按主题查看工作量、API 覆盖与参考纳入保留率。
 
 ## 一分钟体验初筛，免注册、免密钥
 
@@ -20,15 +28,15 @@
 
 [![练习区中，题录列表与第 03 条的高亮证据并排展示](docs/images/offline-lab.png)](https://microscope0332-star.github.io/MetaScreen/)
 
-练习区实时运行独立的 MoonBit 研究设计规则，只检查一项条件，不读取工作台项目。下文的 RIS 导入教程使用正式项目流程，两者规则范围不同。**公开评测**中工作台关闭模型，4,738 条中建议排除 96 条，复核率 97.38%。114 条最终纳入均保留待复核，其中自动通过 0 条。详见[逐组结果、误排和局限](docs/PERFORMANCE.md)。
+练习区只在本机检查一项研究设计条件。要判断真实项目，请按下文导入文献与方案，选择「初筛 · 模型建议排除即排除」并开启在线模型。练习区的计数不用于评价在线性能。
 
 ## 在 MoonBit 中使用筛选引擎
 
-[Mooncakes 软件包](https://mooncakes.io/docs/microscope0332-star/metascreen) · [API 和完整示例](packages/moonbit-core/moon/README.mbt.md) · [Phase 14 构建与验收复现](docs/ACCEPTANCE.md) · [Phase 11 架构与公开题录对照](docs/PHASE_11.md) · [Apache-2.0](LICENSE.txt)
+[Mooncakes 软件包](https://mooncakes.io/docs/microscope0332-star/metascreen) · [API 和完整示例](packages/moonbit-core/moon/README.mbt.md) · [Phase 15 构建与验收复现](docs/ACCEPTANCE.md) · [Phase 11 架构与公开题录对照](docs/PHASE_11.md) · [Apache-2.0](LICENSE.txt)
 
 **Phase 13** 将纳排标准解析、逻辑树编辑、歧义问题归组、标签匹配及摘要证据核验迁到 MoonBit。独立引擎新增[查重示例](packages/moonbit-core/moon/cmd/duplicates/main.mbt)，可在 Linux 和 macOS 原生运行。桌面工作台仍面向 Windows x64。
 
-在已有 MoonBit 项目执行 `moon add microscope0332-star/metascreen@0.3.0`。独立库接受带出处的结构化事实，支持三值逻辑、条件矛盾检查、剂量单位换算、分阶段判断和可追溯理由。若从源码运行示例，进入 `packages/moonbit-core/moon` 并执行 `moon run cmd/demo --target wasm-gc`，预期依次显示 `KEEP`、`REVIEW_REQUIRED`、`EXCLUDE_SUGGESTED`。
+在已有 MoonBit 项目执行 `moon add microscope0332-star/metascreen@0.4.0`。独立库接受带出处的结构化事实，支持三值逻辑、条件矛盾检查、剂量单位换算、分阶段判断和可追溯理由。若从源码运行示例，进入 `packages/moonbit-core/moon` 并执行 `moon run cmd/demo --target wasm-gc`，预期依次显示 `KEEP`、`REVIEW_REQUIRED`、`EXCLUDE_SUGGESTED`。
 
 桌面用户直接下载上方 EXE 即可。工作台另含文件导入、题摘要医学语义处理、模型调用与人工复核界面。
 
@@ -67,7 +75,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ## 首次使用
 
-1. 下载上方的 `MetaScreen-0.9.0-rc.22-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
+1. 下载上方的 `MetaScreen-0.9.0-rc.23-win-x64.exe`，核对来源及校验值，双击运行。首次启动会在当前账户目录展开程序组件，此后可直接打开。
 2. 在「项目概览」输入项目名称并创建项目。每个项目单独保存题录、标准版本、标签和筛选记录。
 3. 打开「纳排标准」，导入 DOCX、TXT 或 Markdown。核对规则来源、适用阶段、单位、阈值和例外，处理歧义并锁定版本。
 4. 在「文献库 → 导入文献」选择 RIS、BibTeX、PubMed XML、CSV 或 TSV。检查重复组后，选择全部、指定批次或勾选的题录。
@@ -106,7 +114,7 @@ MetaScreen 把**原始题录、规则版本、判断依据和人工修订**放�
 
 ### 可以核对的结果
 
-在 0.9.0-rc.22 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
+在 0.9.0-rc.23 的独立空项目中，按照上述步骤实际运行后，6 条全部处理完成。**本地规则排除 1 条，初筛纳入 0 条，人工复核 5 条，筛选失败 0 条，API 调用 0 次。** 其中 4 条进入优先复核，1 条留待全文核查。
 
 第三条的摘要明确写出回顾性查阅病历，与本练习的设计限制冲突。末条只有题名，无法确认研究设计。其余未决题录中也包含人眼容易判断的综述和试验，说明离线规则只能覆盖部分表述。这个例子用于验证操作流程，不能推算真实项目的筛选准确率。页面顶部的文献库截图使用另一组合成数据和模拟回复，两组数字不同。
 
@@ -376,10 +384,10 @@ MetaScreen 先匹配当前项目启用的本地排除标签。得到明确结果
 
 **如何校验下载的 EXE？**
 
-在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.22/MetaScreen-0.9.0-rc.22-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
+在下载目录打开 PowerShell，运行下方命令，将结果和同版本的 [SHA-256 文件](https://github.com/microscope0332-star/MetaScreen/releases/download/v0.9.0-rc.23/MetaScreen-0.9.0-rc.23-win-x64.exe.sha256) 逐位比对。如果不同，请停止运行并重新检查下载来源。
 
 ```powershell
-Get-FileHash .\MetaScreen-0.9.0-rc.22-win-x64.exe -Algorithm SHA256
+Get-FileHash .\MetaScreen-0.9.0-rc.23-win-x64.exe -Algorithm SHA256
 ```
 
 ## 开发与测试
@@ -403,7 +411,7 @@ npm.cmd start
 
 ### 持续集成与本地复现
 
-[GitHub Actions](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml) 在推送、向 main 提交拉取请求或手动运行时检查代码。Linux x64 和 macOS arm64 分别编译原生引擎，运行调试与发布模式测试，并核对筛选、查重、研究设计三个示例。Windows 环境使用 Node.js 24.18.0 和 MoonBit 编译器 `1.0.0-rc3+59b6157b9`。CI 会校验编译器和标准库压缩包的 SHA-256。测试使用合成题录、临时数据库和模拟模型，无需配置 API 密钥。
+[GitHub Actions](https://github.com/microscope0332-star/MetaScreen/actions/workflows/ci.yml) 在推送、向 main 提交拉取请求或手动运行时检查代码。Linux x64 和 macOS arm64 分别编译原生引擎，运行调试与发布模式测试，并核对筛选、查重、研究设计、任务统计四个示例。Windows 环境使用 Node.js 24.18.0 和 MoonBit 编译器 `1.0.0-rc3+59b6157b9`。CI 会校验编译器和标准库压缩包的 SHA-256。测试使用合成题录、临时数据库和模拟模型，无需配置 API 密钥。
 
 在仓库根目录使用 PowerShell 7 复现。第一行将工具链解压到新的临时目录，只调整当前会话环境。已有相同版本时可以跳过。
 

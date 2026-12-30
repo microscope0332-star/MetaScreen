@@ -1,0 +1,82 @@
+{
+  "wound": {
+    "key": "Bakker-Jacobs_2022",
+    "files": {
+      "labels.csv": [
+        "670521",
+        "6297d1a71c430d9b4018e1edee965af450bba81ae3f2cd0d65fe3b934fdbd4fd"
+      ],
+      "metadata.json": [
+        "670075",
+        "728c9cbe1960843faa6095762d24faf5299517689fa161e9574d03cffd2bdc5b"
+      ],
+      "works_1.zip": [
+        "670242",
+        "2341c829e3c9040bc75e5969bef38fba9eb3de8b6a80499b44f074c74dd58ac9"
+      ]
+    },
+    "omit": [
+      233,
+      686,
+      739,
+      1320
+    ],
+    "input": "56b55d425abc8166de56d92e26042156bb0ea226f00721f15c576762bf29b81a",
+    "gates": "e7b1bfcb9fca708da949e34dda472d985df26af4093559668fe569b7275d2153"
+  },
+  "burn": {
+    "key": "Boersma-van_Dam_2024",
+    "files": {
+      "labels.csv": [
+        "670196",
+        "1746ac649da78f72736f98f4c42ed0db9008bcb3929fcb42495a55a1e6edb34a"
+      ],
+      "metadata.json": [
+        "670628",
+        "57ab06a2dfa2b976aa1ea4034605cb07c1348603336f8757b89a47c7a52dbab1"
+      ],
+      "works_1.zip": [
+        "670354",
+        "381af782c9f883a44ddaf3e31e23f2ba1cf28d2c9a4c3c86ec979b20dbbb60a3"
+      ]
+    },
+    "omit": [
+      438,
+      576,
+      946,
+      990,
+      1022,
+      1473,
+      1481,
+      1492,
+      1597,
+      1616,
+      1891
+    ],
+    "input": "ba7c7f98950bcf97ad01df6d307deb9faefdbac4222e8a7674e6117e0e6bc2e8",
+    "gates": "a8c57b7c46dfd8679933c70a460038c826f12a03f7bbb54f50660c986c428081"
+  },
+  "ecm": {
+    "key": "Fejza_2023",
+    "files": {
+      "labels.csv": [
+        "670367",
+        "08c6042e92a8dd839ed5fd73c8df65fcba30dac70776ebb5f28cfddca3e9b975"
+      ],
+      "metadata.json": [
+        "670343",
+        "c1a0b007a5dbef86b7badb803f75a46f5408511353437230de303e9e257d3ab0"
+      ],
+      "works_1.zip": [
+        "670464",
+        "25bed90e6b7fade3110927452bff4f1fcb013d2ef834ecff47195bb35a8c6f75"
+      ]
+    },
+    "omit": [
+      1619,
+      2111
+    ],
+    "input": "e8e8743a10061c06c54dfcf8bb78339d1733546668930bda3df8c5bdc3534c20",
+    "gates": "0c14c663075ba326ed97925c61337ccc7c5f51aecf487582e196c891d8c358b8"
+  }
+}

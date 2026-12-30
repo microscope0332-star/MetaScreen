@@ -205,6 +205,7 @@ export const names: Record<string, string> = {
   pending: '待人工审核',
   initial_review: '初筛优先复核',
   await_fulltext: '初筛未决 · 待全文核查',
+  title_citation: '排除抽查 · 有摘要但仅引用题名',
   confirmed: '人工已确认',
   unscreened: '未筛选',
   failed: '筛选失败',

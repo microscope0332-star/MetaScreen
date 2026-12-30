@@ -82,6 +82,8 @@ function Evidence({ s, highlight }: { s: Row; highlight: (v: Span) => void }) {
       {s.clinical?.scopeConfirmation && <p>{s.clinical.scopeConfirmation} 混龄且题摘未单报儿童数据可排除。</p>}
       {s.model?.skip==='local_label' && <p>本地命中排除标签，未调用 API。</p>}
       {s.clinical?.validation === 'model_direct' && <p><strong>模型直接排除</strong> · 已定位题名或摘要原句，未独立核验医学判断。请抽查误排。</p>}
+      {s.clinical?.validation==='model_direct' && s.record?.abstract?.trim() && d.evidence?.length>0 &&
+        d.evidence.every((e:Row)=>e.span?.field==='title') && <p><strong>请核对摘要</strong>　这条排除判断只引用了题名。题名没有提及某项条件，不能证明研究不符合该条件。</p>}
       {!!s.clinical?.domainResponses?.length && <details>
         <summary>API 分组核对 · {explain(s.clinical.validation)}</summary>
         <p>正数为支持证据，负数为反对证据，0 表示不确定。1 为题名，从 2 起按摘要原句编号。</p>
@@ -530,6 +532,7 @@ export function Review({ base }: Props) {
               'pending',
               'initial_review',
               'await_fulltext',
+              'title_citation',
               '',
               'REVIEW_REQUIRED',
               'EXCLUDE_SUGGESTED',
@@ -543,6 +546,7 @@ export function Review({ base }: Props) {
               </option>
             ))}
           </select>
+          {state==='title_citation' && <p>仅列出尚未人工确认的模型直接排除。请对照摘要，核查题名未提及的亚组、干预或结局。此筛选不改变机器决定。</p>}
           <form
             className="bar"
             onSubmit={(e) => {

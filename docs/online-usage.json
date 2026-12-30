@@ -1,0 +1,35 @@
+{
+  "wound": {
+    "sent": 2229,
+    "events": {
+      "ok": 2229
+    },
+    "tokens": 1587518,
+    "models": {
+      "deepseek-flash": 2229
+    }
+  },
+  "burn": {
+    "sent": 1969,
+    "events": {
+      "ok": 1947,
+      "rate_limit": 17,
+      "balance": 4,
+      "schema": 1
+    },
+    "tokens": 1601302,
+    "models": {
+      "deepseek-flash": 1948
+    }
+  },
+  "ecm": {
+    "sent": 2500,
+    "events": {
+      "ok": 2500
+    },
+    "tokens": 1625516,
+    "models": {
+      "deepseek-flash": 2500
+    }
+  }
+}

@@ -337,6 +337,27 @@ function useQuota(needed: number, enabled: boolean) {
   </div>;
   return {info, summary, apply};
 }
+function Workload({job}: {job:Row}) {
+  const w=job.workload;
+  if(!w)return null;
+  const pct=(rate:number|undefined)=>rate==null?'暂无结果':(100*rate).toFixed(2)+'%';
+  const done=job.total>0 && w.completed===job.total;
+  return <div className="workload">
+    <div className="spread"><strong>{done?'本次任务':'截至当前'} · 人工复核率 {pct(w.review_rate)}</strong>
+      <span>待复核 {job.review} / 已出结果 {w.completed} 篇</span></div>
+    {!done && <p>另有 {w.failed} 篇失败，{w.remaining} 篇未完成或已取消。两者均未计入复核率。</p>}
+    {job.config.allowModel ? <>
+      {w.live>0 ? <p>本次取得有效 API 回复并出结果 {w.live} 篇，覆盖已出结果的 {pct(w.coverage)}。
+        其中纳入 {w.live_decisions.keep} 篇，排除 {w.live_decisions.exclude} 篇，复核 {w.live_decisions.review} 篇（{pct(w.live_review_rate)}）。</p>
+        : <p>{job.calls?'已发出请求，尚无通过校验并出结果的在线题录。':'本次尚未调用 API。请核对本地规则和缓存命中情况。'}</p>}
+      <details><summary>查看统计口径和调用质量</summary>
+        <p>共请求 {job.calls} 次，返回通过结构校验 {job.validCalls} 次，结构不合格 {job.schemaErrors} 次。
+        同一篇多次请求只计一篇。缓存不算本次在线判断。结构校验通过不代表医学判断一定正确。</p>
+        <p>复核包括待全文核查。没有逐篇参考答案，无法计算召回率。建议抽查自动排除。</p>
+      </details>
+    </> : <p>本任务仅使用本地规则，未启用在线模型。</p>}
+  </div>;
+}
 function Job({ base, id, changed }: Props & { id: string; changed: () => void }) {
   const root = base + '/screening-jobs/' + id;
   const [poll, tick] = useState(1200),
@@ -389,9 +410,10 @@ function Job({ base, id, changed }: Props & { id: string; changed: () => void })
           人工复核: j.review,
           筛选失败: j.failed,
           纯规则解决: j.deterministic,
-          模型处理: j.modelItems,
+          尝试调用模型: j.modelItems,
         }}
       />
+      <Workload job={j} />
       <p>
         {j.config.modelDirect && j.config.allowModel && <>已启用模型直接排除，可在结果中查看标签和原句。<br /></>}
         {j.config.allStudyMinimum && <>已确认统一样本量下限，按移植项目标签优先排除。<br /></>}

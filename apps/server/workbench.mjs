@@ -53,6 +53,13 @@ function listing(db, p, q) {
   if (state) {
     const filters = {
       pending,
+      title_citation: automatic + ` AND w.machine='EXCLUDE_SUGGESTED'
+        AND length(trim(coalesce(r.abstract,'')))>0
+        AND EXISTS(SELECT 1 FROM screening_decisions d WHERE d.id=w.run
+          AND d.snapshot->>'$.clinical.validation'='model_direct'
+          AND json_array_length(d.snapshot,'$.decision.evidence')>0
+          AND NOT EXISTS(SELECT 1 FROM json_each(d.snapshot,'$.decision.evidence') ev
+            WHERE ev.value->>'$.span.field' IS NOT 'title'))`,
       initial_review: pending+" AND w.machine='REVIEW_REQUIRED' AND EXISTS(SELECT 1 FROM screening_decisions d WHERE d.id=w.run AND d.snapshot->>'$.triage.action'='review')",
       await_fulltext: pending+" AND w.machine='REVIEW_REQUIRED' AND EXISTS(SELECT 1 FROM screening_decisions d WHERE d.id=w.run AND d.snapshot->>'$.triage.action'='fulltext')",
       confirmed: "human IN ('keep','exclude','fulltext')",

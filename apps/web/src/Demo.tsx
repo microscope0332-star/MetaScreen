@@ -1,8 +1,8 @@
 import {useMemo,useState} from 'react';
 import {Layers, RotateCcw, Download, ArrowLeft, ArrowUpRight, BookOpen, Plus, ChevronRight, Check, X, Search, ShieldCheck, CircleHelp, Monitor, Undo2} from 'lucide-react';
 import ris from '../../../examples/screening-demo.ris?raw';
-import reports from '../../../docs/design-results.json';
-import {createDesignGate,poolTriage,screenDesign} from '../../../packages/moonbit-core/screening.generated.mjs';
+import reports from '../../../docs/online-results.json';
+import {createDesignGate,referenceMetrics,screenDesign} from '../../../packages/moonbit-core/screening.generated.mjs';
 import './demo.css';
 
 const names={KEEP:'初筛纳入',EXCLUDE_SUGGESTED:'建议排除',REVIEW_REQUIRED:'人工复核'};
@@ -24,19 +24,41 @@ function Evidence({text,cite}:{text:string;cite?:Cite}) {
   return <>{text.slice(0,cite.start)}<mark>{cite.quote}</mark>{text.slice(cite.end)}</>;
 }
 
+type Rate={estimate:number;upper:number;lower:number;numerator:number;denominator:number};
+const pct=(n:number)=>(100*n).toFixed(2)+'%';
+const rateText=(r?:Rate)=>r ? pct(r.estimate) : '无适用记录';
+const topics={wound:'成人伤口护理',burn:'烧伤后创伤应激',ecm:'肿瘤免疫'};
 function Audit({desktop}:{desktop:boolean}){
-  const entries=Object.values(reports);
-  const summary=(mode:'workbench'|'exercise')=>{
-    const data=JSON.parse(poolTriage(JSON.stringify(entries.map(x=>x.matrix[mode]))));
-    return <p key={mode}><b>{mode==='workbench'?'工作台离线规则':'练习区默认条件'}</b>　设计通过 {data.kept}，建议排除 {data.excluded}，复核 {data.pending}（{(100*data.pending/data.records).toFixed(2)}%）。
-      最终纳入的 {data.positives} 条中，{data.positive_excluded} 条误排，{data.positive_kept} 条通过，{data.positive_pending} 条待复核。</p>;
-  };
+  const [topic,setTopic]=useState('all'),[scope,setScope]=useState('all');
+  const sets=Object.entries(reports).filter(([key])=>key===topic||topic==='all').map(([,v])=>v);
+  const rows=sets.map(x=>scope==='live'?x.validAPI:scope==='title'?x.titleOnly:x.all);
+  const subtract=sets.map(x=>scope==='abstract'?x.titleOnly:[[0,0,0],[0,0,0]]);
+  const data=JSON.parse(referenceMetrics(JSON.stringify(rows),JSON.stringify(subtract)));
+  if(!data)return <p>评测数据不一致，无法显示。</p>;
+  const c=data.counts;
   return <details className="lab-report">
-    <summary>查看公开评测 · SYNERGY+ 三项综述，4,738 条题录</summary>
-    <p>下列结果来自固定的随机试验设计条件，独立于上方练习。3,230 条缺摘要。参考标签来自全文评审，复核不计为自动纳入。</p>
-    {summary('workbench')}{summary('exercise')}
-    <p>仅评估研究设计这一项，未测试在线模型。样本中未观察到误排，无法保证新数据的召回率。</p>
-    {!desktop&&<a href="https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.22/docs/PERFORMANCE.md">查看逐综述结果与复现方法 ↗</a>}
+    <summary>查看 DeepSeek 在线初筛实测 · SYNERGY+ 公开数据</summary>
+    <p>以下是已完成的在线验证。每个主题采用原综述的完整标准，初筛仅看题名与可用摘要。切换下列选项只在本机重新汇总，不会发送请求。</p>
+    <div className="lab-filters">
+      <label>研究主题<select value={topic} onChange={e=>setTopic(e.target.value)}>
+        <option value="all">全部综述</option>
+        {Object.entries(topics).filter(([k])=>k in reports).map(([key,v])=><option value={key} key={key}>{v}</option>)}
+      </select></label>
+      <label>统计范围<select value={scope} onChange={e=>setScope(e.target.value)}>
+        <option value="all">全部题录</option><option value="live">有效 API 回复</option>
+        <option value="title">仅有题名</option><option value="abstract">有摘要</option>
+      </select></label>
+    </div>
+    <div aria-live="polite">
+      <p>共 {c.records} 条　·　初筛纳入 {c.kept}　·　建议排除 {c.excluded}　·　待复核 {c.pending}</p>
+      <div className="lab-audit-rates">
+        <div>人工复核率<b>{rateText(data.review)}</b></div>
+        <div>参考纳入保留率<b>{rateText(data.retention)}</b></div>
+        <div>自动纳入召回率<b>{rateText(data.automatic_recall)}</b></div>
+      </div>
+      {data.retention&&<p>参考纳入保留率包括初筛纳入和待复核。其 95% Wilson 区间为 {pct(data.retention.lower)} 至 {pct(data.retention.upper)}。自动纳入召回率仅计直接纳入。</p>}
+    </div>
+    {!desktop&&<a href="https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.23/docs/PERFORMANCE.md">逐项结果与复现方法 ↗</a>}
   </details>;
 }
 
@@ -136,7 +158,7 @@ export function Demo({desktop=false}:{desktop?:boolean}) {
       <Audit desktop={desktop}/>
       <div className="lab-bottom"><div><strong>MoonBit 实时规则演示</strong>
         <p>只核对英文题名末尾或摘要开头明确声明的研究类型。练习使用独立规则，不调用模型，不写入项目。刷新后清空。</p></div>
-        {!desktop&&<a href="https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.22"><Monitor/>下载 Windows 版</a>}
+        {!desktop&&<a href="https://github.com/microscope0332-star/MetaScreen/releases/tag/v0.9.0-rc.23"><Monitor/>下载 Windows 版</a>}
         {!desktop&&<a href="./NOTICE.txt">开源许可</a>}
       </div>
     </div>

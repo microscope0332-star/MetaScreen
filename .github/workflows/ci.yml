@@ -72,6 +72,8 @@ jobs:
           moon build --target native
           moon run cmd/demo --target native > "$RUNNER_TEMP/result"
           printf 'KEEP\nREVIEW_REQUIRED\nEXCLUDE_SUGGESTED\n' | diff -u - "$RUNNER_TEMP/result"
+          moon run cmd/online --target native > "$RUNNER_TEMP/online"
+          printf '10\n7\n2\n' | diff -u - "$RUNNER_TEMP/online"
           moon run cmd/design --target native > "$RUNNER_TEMP/design"
           printf 'EXCLUDE_SUGGESTED\nKEEP\nREVIEW_REQUIRED\n' | diff -u - "$RUNNER_TEMP/design"
           moon run cmd/duplicates --target native > "$RUNNER_TEMP/duplicates"

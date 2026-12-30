@@ -4,9 +4,9 @@ Use the same three-valued rule engine as the [MetaScreen workbench](https://gith
 
 ## Run the example
 
-Version 0.3.0 adds an opt-in design exercise and retains the 0.2.0 grouping and screening APIs. The CI matrix uses moonc 1.0.0-rc3 with JavaScript, Wasm, Wasm GC and native builds on Linux and macOS.
+Version 0.4.0 adds live workload and paired recall audits and retains the 0.3.0 APIs. The CI matrix uses moonc 1.0.0-rc3 with JavaScript, Wasm, Wasm GC and native builds on Linux and macOS.
 
-Install with `moon add microscope0332-star/metascreen@0.3.0`. In a main package, add this import to `moon.pkg`.
+Install with `moon add microscope0332-star/metascreen@0.4.0`. In a main package, add this import to `moon.pkg`.
 
 ```text
 import {
@@ -108,3 +108,34 @@ println(audit.pending) // 7
 ```
 
 A malformed matrix, negative count or overflow returns `None`. The methods `miss_rate()` and `review_rate()` return fractions, or `None` if the relevant denominator is zero. An included study awaiting review is still unresolved. See the [public benchmark](https://github.com/microscope0332-star/MetaScreen/blob/v0.9.0-rc.22/docs/PERFORMANCE.md) for denominators and limitations.
+
+## Monitor online screening
+
+Run `moon run cmd/online --target wasm-gc`. This self-contained example needs no account.
+
+```text
+fn main {
+  let results : @screen.DecisionCounts = { keep: 1, exclude: 6, review: 3, }
+  let online : @screen.DecisionCounts = { keep: 1, exclude: 4, review: 2, }
+  let audit = @screen.workload(10, 0, results, online).unwrap()
+  println(audit.completed)
+  println(audit.live)
+  println(audit.live_decisions.review)
+}
+```
+
+Output is 10 completed records, 7 with a validated response in this run, and 2 of those awaiting review. Count one decision per record. The second set must be a subset of the first in every category. A cache hit is never a new request. `workload` rejects impossible counts. A zero denominator returns `None`. A failed item contributes to unresolved workload, not to the decision denominator.
+
+## Compare versions
+
+`compare_triage` takes an array of `PairedDecision` values aligned by publication. Each contains a Boolean `included` reference and the `before` and `after` actions. Each action is `Advance`, `SuggestExclusion` or `NeedsReview`. An included reference moving into exclusion increments `newly_missed`, even if a different one was rescued. Retention includes referrals. Automatic recall counts only advances.
+
+The string bridge `compare_triage_codes` accepts three aligned strings. Use 0 or 1 for the reference and K, E or R for each action. Mismatched lengths and unsupported actions yield the JSON literal null. Align records before using this interface. Never pass reference answers to a screening provider.
+
+## Reference metrics
+
+Use `audit.metrics()` on a validated `TriageAudit`. Every defined rate carries its numerator, denominator, observed fraction and a descriptive 95% Wilson interval. An undefined rate stays absent. The interval assumes independent observations and does not adjust for clustering within reviews.
+
+- Retention counts positive references advanced or referred for human review. Automatic recall only counts those advanced.
+- False omission uses all suggested exclusions as its denominator. A positive reference in that set is a miss even if another study was rescued.
+- `audit.without(subset)` subtracts the six cells independently. For example, subtract the title-only matrix to obtain results for records with abstracts. It returns `None` for an impossible subset.

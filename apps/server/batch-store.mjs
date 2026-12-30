@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {summarizeWorkload} from '../../packages/moonbit-core/screening.generated.mjs';
 import {compileCriteria} from '@metascreen/moonbit-core';
 import {transaction} from '@metascreen/database';
 import {audit} from '../../packages/database/hybrid.mjs';
@@ -104,7 +105,8 @@ function readProgress(db,project,id) {
   const counts=db.prepare(`SELECT count(*) total,count(i.decision_id) succeeded,
     count(*) FILTER(WHERE i.status='FAILED') failed,count(*) FILTER(WHERE i.status='CANCELLED') cancelled,
     count(*) FILTER(WHERE i.status='RUNNING') running,count(*) FILTER(WHERE i.status='QUEUED') queued,
-    count(*) FILTER(WHERE i.deterministic=1) deterministic,
+    count(*) FILTER(WHERE i.deterministic=1 OR
+      (i.cache_hit IS NULL AND d.snapshot->>'$.model.skip'='local_label')) deterministic,
     count(*) FILTER(WHERE i.cache_hit='facts') factHits,count(*) FILTER(WHERE i.cache_hit='decision') decisionHits,
     count(*) FILTER(WHERE d.snapshot->>'$.decision.status'='KEEP') keep,
     count(*) FILTER(WHERE d.snapshot->>'$.decision.status'='EXCLUDE_SUGGESTED') exclude,
@@ -113,11 +115,24 @@ function readProgress(db,project,id) {
     count(*) FILTER(WHERE d.snapshot->>'$.triage.action'='review') initialReview
     FROM screening_job_items i LEFT JOIN screening_decisions d ON d.id=i.decision_id WHERE i.job_id=?`).get(id);
   const usage=db.prepare(`SELECT coalesce(sum(input),0) inputTokens,coalesce(sum(output),0) outputTokens,
-    count(DISTINCT a.item_id) modelItems,count(*) FILTER(WHERE input IS NULL) unknownUsage,count(*) FILTER(WHERE c.status='UNCERTAIN') uncertain
+    count(DISTINCT a.item_id) modelItems,count(*) FILTER(WHERE c.status='ok') validCalls,
+    count(*) FILTER(WHERE c.status='schema') schemaErrors,count(*) FILTER(WHERE input IS NULL) unknownUsage,count(*) FILTER(WHERE c.status='UNCERTAIN') uncertain
     FROM model_calls c JOIN screening_attempts a ON c.attempt_id=a.id WHERE c.job_id=?`).get(id);
+  // Repeat calls and resumed attempts count once per completed record.
+  // A failed request or a cached decision cannot prove online screening.
+  const live=db.prepare(`WITH valid AS (
+    SELECT DISTINCT a.item_id FROM model_calls c JOIN screening_attempts a ON a.id=c.attempt_id
+    WHERE c.job_id=? AND c.status='ok')
+    SELECT count(*) FILTER(WHERE d.snapshot->>'$.decision.status'='KEEP') keep,
+      count(*) FILTER(WHERE d.snapshot->>'$.decision.status'='EXCLUDE_SUGGESTED') exclude,
+      count(*) FILTER(WHERE d.snapshot->>'$.decision.status'='REVIEW_REQUIRED') review
+    FROM valid v JOIN screening_job_items i ON i.id=v.item_id
+    JOIN screening_decisions d ON d.id=i.decision_id WHERE i.job_id=? AND i.cache_hit IS NULL`).get(id,id);
+  const {total,failed,keep,exclude,review}=counts;
+  const workload=JSON.parse(summarizeWorkload(JSON.stringify({total,failed,decisions:{keep,exclude,review},live})));
   const processed=counts.succeeded+counts.failed;
   return {id,status:job.status,reason:job.reason,createdAt:job.created_at,criteriaVersionId:job.criteria_version_id,
-    config:JSON.parse(job.config),profile:JSON.parse(job.profile),...counts,processed,unprocessed:counts.total-processed,
+    config:JSON.parse(job.config),profile:JSON.parse(job.profile),...counts,workload,processed,unprocessed:counts.total-processed,
     cacheHitRate:counts.succeeded?(counts.factHits+counts.decisionHits)/counts.succeeded:0,
     calls:job.calls,callBudget:job.call_limit,tokenBudget:job.token_limit,charged:job.charged,
     ...usage,tokens:usage.inputTokens+usage.outputTokens,

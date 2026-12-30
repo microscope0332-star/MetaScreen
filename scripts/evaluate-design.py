@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import http.client
+import time
 import urllib.request
 import zipfile
 
@@ -17,8 +19,15 @@ def checked_file(cache, file_id, digest, download):
     path = cache / file_id
     if not path.exists() and download:
         url = f"https://dataverse.nl/api/access/datafile/{file_id}?format=original"
-        with urllib.request.urlopen(url, timeout=180) as response:
-            data = response.read()
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(url, timeout=90) as response:
+                    data = response.read()
+                break
+            except (OSError, http.client.IncompleteRead):
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt)
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Unexpected download for {file_id}")
         path.write_bytes(data)

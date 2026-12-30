@@ -60,7 +60,13 @@ try{
     await click('重置');
     await counts('132');
     await p.locator('.lab-report summary').click();
-    assert.match(await p.locator('.lab-report').innerText(),/复核 4614/);
+    const report=p.locator('.lab-report');
+    assert.match(await report.innerText(),/参考纳入保留率/);
+    await report.getByLabel('研究主题').selectOption('ecm');
+    await report.getByLabel('统计范围').selectOption('abstract');
+    assert.match(await report.innerText(),/共 1522 条/);
+    assert.match(await report.innerText(),/86\.67%/);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(requests.slice(before),[]);
     assert.deepEqual(errors,[]);
     await p.context().setOffline(false);
